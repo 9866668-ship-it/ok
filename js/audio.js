@@ -1,22 +1,34 @@
 /* =========================================================
- * 声音系统：英文朗读(TTS) · 音效(WebAudio 合成) · 语音识别打分
+ * 声音系统 v2
+ *  · 朗读：优先用服务器的 Azure 神经语音（每个外国小伙伴有自己的标准口音童声），
+ *          没有服务器时自动改用浏览器语音并调高音高模拟童声
+ *  · 录音：16kHz 单声道 WAV，发给 /api/assess 做专业发音评测（准确度/流利度/逐词）
+ *  · 兜底：浏览器语音识别 + 编辑距离打分；都没有时进入“自评”模式
+ *  · 音效：WebAudio 合成，无需素材
  * ========================================================= */
 (function () {
   var A = {};
   window.Sound = A;
+  A.opts = { lang: "en-US", rate: 1, sfx: true, voiceMode: "auto" };
+  A.api = { server: false, ai: false, tts: false, assess: false };
 
-  /* ---------- 朗读 ---------- */
+  /* ---------- 能力探测 ---------- */
+  A.ready = fetch("api/status", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.server) A.api = j; return A.api; })
+    .catch(function () { return A.api; });
+
+  /* ---------- 浏览器语音（兜底） ---------- */
   var synth = window.speechSynthesis, voices = [];
   function loadVoices() { voices = synth ? synth.getVoices() : []; }
   if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
-
   var PREFER = {
-    "en-US": ["Samantha", "Google US English", "Microsoft Aria", "Microsoft Jenny", "Microsoft Ana", "Allison", "Ava", "Karen"],
-    "en-GB": ["Google UK English Female", "Microsoft Libby", "Microsoft Sonia", "Serena", "Kate", "Daniel", "Google UK English Male"]
+    "en-US": ["Microsoft Ana", "Microsoft Aria", "Microsoft Jenny", "Google US English", "Samantha", "Allison", "Ava"],
+    "en-GB": ["Microsoft Maisie", "Microsoft Libby", "Microsoft Sonia", "Google UK English Female", "Serena", "Kate", "Daniel"],
+    "en-AU": ["Microsoft Natasha", "Karen", "Google UK English Female"]
   };
   function pickVoice(lang) {
     if (!voices.length) loadVoices();
-    var list = PREFER[lang] || [];
+    var list = PREFER[lang] || PREFER["en-US"];
     for (var i = 0; i < list.length; i++) {
       var v = voices.find(function (x) { return x.name.indexOf(list[i]) === 0; });
       if (v) return v;
@@ -25,33 +37,62 @@
       voices.find(function (x) { return /^en/i.test(x.lang); }) || null;
   }
   A.canSpeak = !!synth;
-  A.opts = { lang: "en-US", rate: 0.9, sfx: true };
 
-  /* text: 要读的英文；o.onword(charIndex) 用于逐词高亮；o.onend */
+  /* ---------- 神经语音（服务器） ---------- */
+  var player = new Audio(), cache = {}, playing = null;
+  function clean(t) { return String(t).replace(/\p{Extended_Pictographic}/gu, "").replace(/_{2,}/g, " blank ").trim(); }
+  function neural(text, o) {
+    var ch = o.char || {};
+    var body = { text: text, voice: ch.voice || (A.opts.lang === "en-GB" ? "en-GB-MaisieNeural" : "en-US-AnaNeural"), pitch: ch.vpitch || "+0%",
+      rate: o.slow ? "-25%" : (A.opts.rate < 0.95 ? "-10%" : "+0%") };
+    var key = JSON.stringify(body);
+    var p = cache[key] || (cache[key] = fetch("api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: key })
+      .then(function (r) { if (!r.ok) throw new Error("tts " + r.status); return r.blob(); })
+      .then(function (b) { return URL.createObjectURL(b); }));
+    p.catch(function () { delete cache[key]; });
+    return p;
+  }
+
+  /* text: 英文；o: { char, slow, onend, onword } */
   A.say = function (text, o) {
     o = o || {};
-    if (!synth) { o.onend && setTimeout(o.onend, 400); return; }
+    text = clean(text);
+    A.stop();
+    var token = {}; playing = token;
+    var done = false, fin = function () { if (!done) { done = true; o.onend && o.onend(); } };
+    var talkFor = Math.min(7, 0.5 + text.length * 0.065 / (o.slow ? 0.7 : 1));
+    window.Momo3D && !o.char && Momo3D.talk(talkFor);
+    A.onTalk && A.onTalk(o.char, talkFor);
+    if (A.api.tts && A.opts.voiceMode !== "browser") {
+      neural(text, o).then(function (url) {
+        if (playing !== token) return;
+        player.src = url; player.onended = fin; player.onerror = function () { browserSay(text, o, fin); };
+        var pr = player.play(); if (pr && pr.catch) pr.catch(function () { browserSay(text, o, fin); });
+      }).catch(function () { if (playing === token) browserSay(text, o, fin); });
+    } else browserSay(text, o, fin);
+  };
+  function browserSay(text, o, fin) {
+    if (!synth) { setTimeout(fin, 400); return; }
     try {
       synth.cancel();
-      var u = new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}]/gu, ""));
-      u.lang = o.lang || A.opts.lang;
+      var ch = o.char || {};
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = ch.lang || A.opts.lang;
       var v = pickVoice(u.lang); if (v) u.voice = v;
-      u.rate = (o.rate || A.opts.rate) * (o.slow ? 0.7 : 1);
-      u.pitch = o.pitch || 1.08;
+      u.rate = (A.opts.rate || 1) * (o.slow ? 0.7 : 0.95);
+      u.pitch = ch.pitch || 1.15;
       if (o.onword) u.onboundary = function (e) { if (e.name === "word" || e.name == null) o.onword(e.charIndex); };
-      var done = false, fin = function () { if (!done) { done = true; o.onend && o.onend(); } };
       u.onend = fin; u.onerror = fin;
-      // 安全兜底：某些浏览器 onend 不触发
-      setTimeout(fin, 1200 + text.length * 110 / u.rate);
+      setTimeout(fin, 1500 + text.length * 120 / u.rate);
       synth.speak(u);
-      window.Momo3D && Momo3D.talk(Math.min(6, 0.5 + text.length * 0.065 / u.rate));
-    } catch (e) { o.onend && o.onend(); }
-  };
-  A.sayZh = function (text) {
+    } catch (e) { fin(); }
+  }
+  A.sayNative = function (text, lang) {
     if (!synth) return;
-    try { var u = new SpeechSynthesisUtterance(text); u.lang = "zh-CN"; u.rate = 1.05; var v = voices.find(function (x) { return /zh[-_]CN/i.test(x.lang); }); if (v) u.voice = v; synth.speak(u); } catch (e) {}
+    try { synth.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = lang || "zh-CN"; u.rate = 1.05;
+      var v = voices.find(function (x) { return x.lang && x.lang.replace("_", "-").indexOf(u.lang) === 0; }); if (v) u.voice = v; synth.speak(u); } catch (e) {}
   };
-  A.stop = function () { try { synth && synth.cancel(); } catch (e) {} };
+  A.stop = function () { playing = null; try { player.pause(); } catch (e) {} try { synth && synth.cancel(); } catch (e) {} };
 
   /* ---------- 音效 ---------- */
   var ctx = null;
@@ -77,42 +118,106 @@
     flip: function () { tone(500, 0, 0.08, "sine", 0.1, 900); },
     win: function () { [523, 659, 784, 1046, 784, 1046, 1318].forEach(function (f, i) { tone(f, i * 0.1, 0.22, "triangle", 0.15); }); },
     star: function () { tone(1568, 0, 0.12, "sine", 0.12); tone(2093, 0.08, 0.2, "sine", 0.1); },
-    whoosh: function () { tone(300, 0, 0.25, "sine", 0.06, 1200); }
+    combo: function () { [880, 1108, 1318, 1760].forEach(function (f, i) { tone(f, i * 0.06, 0.12, "triangle", 0.12); }); },
+    whoosh: function () { tone(300, 0, 0.25, "sine", 0.06, 1200); },
+    unlock: function () { tone(523, 0, 0.1, "square", 0.06); tone(784, 0.1, 0.1, "square", 0.06); tone(1046, 0.2, 0.3, "triangle", 0.12); }
   };
   A.fx = function (n) { if (!A.opts.sfx) return; try { FX[n] && FX[n](); } catch (e) {} };
 
-  /* ---------- 语音识别 ---------- */
+  /* ---------- 录音（WAV 16k）---------- */
+  A.canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext));
+  function recordWav(ms, onLevel) {
+    return navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
+      return new Promise(function (resolve) {
+        var C = window.AudioContext || window.webkitAudioContext, c = new C();
+        var src = c.createMediaStreamSource(stream), proc = c.createScriptProcessor(4096, 1, 1), bufs = [], silentFor = 0, heard = false, t0 = Date.now();
+        proc.onaudioprocess = function (e) {
+          var d = e.inputBuffer.getChannelData(0); bufs.push(new Float32Array(d));
+          var s = 0; for (var i = 0; i < d.length; i += 16) s += d[i] * d[i]; var lvl = Math.sqrt(s / (d.length / 16));
+          onLevel && onLevel(lvl);
+          if (lvl > 0.04) { heard = true; silentFor = 0; } else silentFor += d.length / c.sampleRate * 1000;
+          if (Date.now() - t0 > ms || (heard && silentFor > 1300 && Date.now() - t0 > 1200)) stop();
+        };
+        src.connect(proc); proc.connect(c.destination);
+        var stopped = false;
+        function stop() {
+          if (stopped) return; stopped = true;
+          try { proc.disconnect(); src.disconnect(); } catch (e) {}
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          var rate = c.sampleRate; c.close();
+          resolve({ wav: toWav(bufs, rate), heard: heard });
+        }
+        A._stopRec = stop;
+      });
+    });
+  }
+  A.stopRecording = function () { A._stopRec && A._stopRec(); };
+  function toWav(bufs, rate) {
+    var len = bufs.reduce(function (n, b) { return n + b.length; }, 0), all = new Float32Array(len), o = 0;
+    bufs.forEach(function (b) { all.set(b, o); o += b.length; });
+    var ratio = rate / 16000, n = Math.floor(len / ratio), pcm = new Int16Array(n);
+    for (var i = 0; i < n; i++) { var s = all[Math.floor(i * ratio)]; s = Math.max(-1, Math.min(1, s)); pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff; }
+    var buf = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(buf);
+    function w(p, s) { for (var k = 0; k < s.length; k++) v.setUint8(p + k, s.charCodeAt(k)); }
+    w(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, pcm.length * 2, true);
+    new Int16Array(buf, 44).set(pcm);
+    return new Blob([buf], { type: "audio/wav" });
+  }
+
+  /* ---------- 浏览器识别（兜底） ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   A.canListen = !!SR;
-  /* 返回 Promise<{text, score}>，score 0-100 */
-  A.listen = function (target, o) {
-    o = o || {};
+  function browserListen(target, o) {
     return new Promise(function (resolve, reject) {
-      if (!SR) return reject(new Error("unsupported"));
       var r, done = false;
       try { r = new SR(); } catch (e) { return reject(e); }
-      r.lang = A.opts.lang; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+      r.lang = (o.char && o.char.lang) || A.opts.lang; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
       r.onresult = function (e) {
         var best = { text: e.results[0][0].transcript, score: -1 };
         for (var i = 0; i < e.results[0].length; i++) {
-          var t = e.results[0][i].transcript, s = A.similarity(t, target);
+          var t = e.results[0][i].transcript, s = target ? A.similarity(t, target) : 80;
           if (s > best.score) best = { text: t, score: s };
         }
-        done = true; resolve(best);
+        done = true; resolve({ ok: true, text: best.text, score: best.score, engine: "browser" });
       };
       r.onerror = function (e) { if (!done) { done = true; reject(new Error(e.error || "error")); } };
       r.onend = function () { if (!done) { done = true; reject(new Error("no-speech")); } };
       try { r.start(); o.onstart && o.onstart(); } catch (e) { reject(e); }
+      A._stopRec = function () { try { r.stop(); } catch (e) {} };
       setTimeout(function () { try { r.stop(); } catch (e) {} }, o.timeout || 7000);
     });
+  }
+
+  /* 统一入口：听孩子说话并打分。返回 {ok, text, score(0-100), accuracy, fluency, words:[{word,score,error}], engine}
+   * target 为空表示自由说（仅识别）。 */
+  A.canHear = function () { return (A.api.assess && A.canRecord) || A.canListen; };
+  A.hear = function (target, o) {
+    o = o || {};
+    A.stop();
+    if (A.api.assess && A.canRecord && target) {
+      o.onstart && o.onstart();
+      return recordWav(o.timeout || 8000, o.onLevel).then(function (rec) {
+        if (!rec.heard) return { ok: false, text: "", score: 0, engine: "azure", reason: "silence" };
+        var lang = (o.char && o.char.lang) || A.opts.lang;
+        return fetch("api/assess?lang=" + encodeURIComponent(lang) + "&text=" + encodeURIComponent(clean(target)), { method: "POST", headers: { "Content-Type": "audio/wav" }, body: rec.wav })
+          .then(function (r) { if (!r.ok) throw new Error("assess " + r.status); return r.json(); })
+          .then(function (j) { j.engine = "azure"; if (j.ok) j.score = Math.round(j.score); return j; })
+          .catch(function () { return SR ? browserListen(target, o) : { ok: false, text: "", score: 0, reason: "error" }; });
+      });
+    }
+    if (SR) return browserListen(target, o);
+    return Promise.reject(new Error("unsupported"));
   };
 
-  /* 文本相似度：按单词的编辑距离，返回 0-100 */
-  var NUM = { "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten" };
+  /* 文本相似度：按单词编辑距离，0-100 */
+  var NUM = { "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "20": "twenty" };
   function norm(s) {
-    return String(s).toLowerCase().replace(/[’']/g, "'").replace(/i'm/g, "i am").replace(/it's/g, "it is").replace(/what's/g, "what is").replace(/let's/g, "let us").replace(/can't/g, "can not").replace(/don't/g, "do not")
+    return String(s).toLowerCase().replace(/[’']/g, "'").replace(/\bi'm\b/g, "i am").replace(/\b(it|what|that|he|she|there)'s\b/g, "$1 is").replace(/\blet's\b/g, "let us")
+      .replace(/\bcan't\b/g, "can not").replace(/\bcannot\b/g, "can not").replace(/n't\b/g, " not").replace(/'re\b/g, " are").replace(/'ll\b/g, " will").replace(/'ve\b/g, " have").replace(/'d\b/g, " would")
       .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean).map(function (w) { return NUM[w] || w; });
   }
+  A.norm = norm;
   function charCost(p, q) {
     if (p === q) return 0;
     var m = p.length, n = q.length, prev = [], cur, i, j;
@@ -124,11 +229,9 @@
     var x = norm(a), y = norm(b);
     if (!y.length) return 0;
     var m = x.length, n = y.length, d = [];
-    for (var i = 0; i <= m; i++) { d[i] = [i]; }
+    for (var i = 0; i <= m; i++) d[i] = [i];
     for (var j = 0; j <= n; j++) d[0][j] = j;
-    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + charCost(x[i - 1], y[j - 1]));
-    }
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + charCost(x[i - 1], y[j - 1]));
     return Math.max(0, Math.round((1 - d[m][n] / Math.max(m, n)) * 100));
   };
 })();
