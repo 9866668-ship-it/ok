@@ -1,0 +1,1282 @@
+{
+"max|Wow, great!": {
+"acc": 0.5,
+"heard": "Well, great."
+},
+"emma|Ready? Go!": {
+"acc": 0.5,
+"heard": "Ready's go!"
+},
+"oliver|Wow, great!": {
+"acc": 0.5,
+"heard": "Well great"
+},
+"mia|Perfect! You are a star!": {
+"acc": 0.6,
+"heard": "Perfect, you're a star."
+},
+"mia|Wow, great!": {
+"acc": 0.5,
+"heard": "Well, great."
+},
+"lily|I like hello too.": {
+"acc": 0.75,
+"heard": "I like a low too."
+},
+"lily|boy": {
+"acc": 0.0,
+"heard": "Bye!"
+},
+"zh|老师": {
+"acc": 0.5,
+"heard": "老实"
+},
+"zh|名字": {
+"acc": 0.5,
+"heard": "名词"
+},
+"zh|开心的": {
+"acc": 0.33,
+"heard": "开信德"
+},
+"lily|are": {
+"acc": 0.0,
+"heard": "Laura"
+},
+"max|Today let's talk about \"Colors\".": {
+"acc": 0.8,
+"heard": "Today, let's talk about calls."
+},
+"max|at": {
+"acc": 0.0,
+"heard": "And"
+},
+"max|I": {
+"acc": 0.0,
+"heard": "Zai"
+},
+"zh|一": {
+"acc": 0.0,
+"heard": "li"
+},
+"zh|二": {
+"acc": 0.0,
+"heard": "apppler"
+},
+"emma|I like two too.": {
+"acc": 0.75,
+"heard": "I like to too."
+},
+"emma|three": {
+"acc": 0.0,
+"heard": "3"
+},
+"emma|I like three too.": {
+"acc": 0.75,
+"heard": "I like 3 too."
+},
+"zh|四": {
+"acc": 0.0,
+"heard": "房子"
+},
+"emma|I like four too.": {
+"acc": 0.75,
+"heard": "I like 4 too."
+},
+"zh|五": {
+"acc": 0.0,
+"heard": "路"
+},
+"emma|I like five too.": {
+"acc": 0.75,
+"heard": "I like 5 too."
+},
+"emma|six": {
+"acc": 0.0,
+"heard": "Sics, huh?"
+},
+"emma|I like six too.": {
+"acc": 0.5,
+"heard": "I like 6'2."
+},
+"zh|七": {
+"acc": 0.0,
+"heard": "长气"
+},
+"emma|I like seven too.": {
+"acc": 0.75,
+"heard": "I like 7 too."
+},
+"emma|eight": {
+"acc": 0.0,
+"heard": "I eat"
+},
+"zh|八": {
+"acc": 0.0,
+"heard": "pubg"
+},
+"emma|I like eight too.": {
+"acc": 0.75,
+"heard": "I like 8 too."
+},
+"emma|I like nine too.": {
+"acc": 0.75,
+"heard": "I like nine twos."
+},
+"emma|ten": {
+"acc": 0.0,
+"heard": "10"
+},
+"emma|I like ten too.": {
+"acc": 0.75,
+"heard": "I like 10 too."
+},
+"emma|Let's count! One, two, three!": {
+"acc": 0.4,
+"heard": "Let's count 1, 2, 3."
+},
+"emma|Let's count!": {
+"acc": 0.5,
+"heard": "Let's counter."
+},
+"emma|One, two, three!": {
+"acc": 0.0,
+"heard": "1 2 3"
+},
+"emma|Four, five!": {
+"acc": 0.5,
+"heard": "Force five."
+},
+"emma|cat": {
+"acc": 0.0,
+"heard": "You can't do"
+},
+"emma|fish": {
+"acc": 0.0,
+"heard": "Fisher"
+},
+"emma|Six": {
+"acc": 0.0,
+"heard": "Sics, huh?"
+},
+"brown|I'm seven. I have two cats.": {
+"acc": 0.67,
+"heard": "I'm 7, I have 2 cats."
+},
+"kai|I like head too.": {
+"acc": 0.75,
+"heard": "I like head 2."
+},
+"kai|eye": {
+"acc": 0.0,
+"heard": "I"
+},
+"zh|眼睛": {
+"acc": 0.0,
+"heard": "燕景"
+},
+"kai|ear": {
+"acc": 0.0,
+"heard": "Leah"
+},
+"kai|I like ear too.": {
+"acc": 0.75,
+"heard": "I like Ea too."
+},
+"zh|嘴巴": {
+"acc": 0.5,
+"heard": "之嘴吧"
+},
+"zh|手": {
+"acc": 0.0,
+"heard": "show"
+},
+"kai|I like arm too.": {
+"acc": 0.75,
+"heard": "I like Om too."
+},
+"kai|I like leg too.": {
+"acc": 0.75,
+"heard": "I like leg 2."
+},
+"kai|foot": {
+"acc": 0.0,
+"heard": "VODER"
+},
+"zh|脚": {
+"acc": 0.0,
+"heard": "比较"
+},
+"zh|头发": {
+"acc": 0.5,
+"heard": "头烦"
+},
+"kai|OK! This is my head.": {
+"acc": 0.8,
+"heard": "Okay, this is my head."
+},
+"kai|OK!": {
+"acc": 0.0,
+"heard": "Okay"
+},
+"kai|at": {
+"acc": 0.0,
+"heard": "I know"
+},
+"kai|the": {
+"acc": 0.0,
+"heard": "Thigh"
+},
+"kai|It": {
+"acc": 0.0,
+"heard": "Edda"
+},
+"kai|one": {
+"acc": 0.0,
+"heard": "1"
+},
+"kai|big": {
+"acc": 0.0,
+"heard": "Bagel"
+},
+"kai|four": {
+"acc": 0.0,
+"heard": "VAR"
+},
+"zh|猫": {
+"acc": 0.0,
+"heard": "small"
+},
+"zh|狗": {
+"acc": 0.0,
+"heard": "go"
+},
+"lily|fish": {
+"acc": 0.0,
+"heard": "this"
+},
+"zh|鱼": {
+"acc": 0.0,
+"heard": "无语"
+},
+"lily|duck": {
+"acc": 0.0,
+"heard": "Doc"
+},
+"zh|猪": {
+"acc": 0.0,
+"heard": "群主"
+},
+"lily|I like panda too.": {
+"acc": 0.75,
+"heard": "I like Panda 2."
+},
+"zh|马": {
+"acc": 0.0,
+"heard": "the my"
+},
+"lily|Ha ha!": {
+"acc": 0.0,
+"heard": "If I find"
+},
+"lily|I": {
+"acc": 0.0,
+"heard": "Bye."
+},
+"lily|see": {
+"acc": 0.0,
+"heard": "C."
+},
+"lily|three": {
+"acc": 0.0,
+"heard": "3"
+},
+"zh|香蕉": {
+"acc": 0.0,
+"heard": "橡教"
+},
+"zh|梨": {
+"acc": 0.0,
+"heard": "李"
+},
+"mia|I like pear too.": {
+"acc": 0.5,
+"heard": "I like pair 2."
+},
+"mia|grape": {
+"acc": 0.0,
+"heard": "Grip"
+},
+"mia|peach": {
+"acc": 0.0,
+"heard": "Peter"
+},
+"mia|watermelon": {
+"acc": 0.0,
+"heard": "Warmelons"
+},
+"zh|西瓜": {
+"acc": 0.5,
+"heard": "细瓜"
+},
+"mia|I like watermelon too.": {
+"acc": 0.5,
+"heard": "I like Warmill in Two."
+},
+"mia|I like cherry too.": {
+"acc": 0.75,
+"heard": "I liked Cherry too."
+},
+"mia|A big peach!": {
+"acc": 0.67,
+"heard": "A big picture."
+},
+"mia|Do you like grapes?": {
+"acc": 0.75,
+"heard": "Do you like grabs?"
+},
+"mia|an": {
+"acc": 0.0,
+"heard": "Ellen."
+},
+"mia|I": {
+"acc": 0.0,
+"heard": "Sorry."
+},
+"oliver|I like ball too.": {
+"acc": 0.75,
+"heard": "I like ball tooth"
+},
+"zh|娃娃": {
+"acc": 0.0,
+"heard": "w a a a 玩"
+},
+"oliver|car": {
+"acc": 0.0,
+"heard": "cut"
+},
+"oliver|I like car too.": {
+"acc": 0.5,
+"heard": "I like cartoon."
+},
+"zh|火车": {
+"acc": 0.5,
+"heard": "货车"
+},
+"zh|小船": {
+"acc": 0.5,
+"heard": "哮船"
+},
+"zh|飞机": {
+"acc": 0.0,
+"heard": "废气"
+},
+"oliver|I like plane too.": {
+"acc": 0.75,
+"heard": "I like playing too."
+},
+"oliver|It's in the box.": {
+"acc": 0.75,
+"heard": "it's in the boxy"
+},
+"oliver|A": {
+"acc": 0.0,
+"heard": "nay"
+},
+"oliver|in": {
+"acc": 0.0,
+"heard": "When"
+},
+"oliver|the": {
+"acc": 0.0,
+"heard": "that"
+},
+"oliver|teddy": {
+"acc": 0.0,
+"heard": "saidy"
+},
+"oliver|on": {
+"acc": 0.0,
+"heard": "Laundry"
+},
+"zh|爷爷/外公": {
+"acc": 0.5,
+"heard": "也写外公"
+},
+"emma|home": {
+"acc": 0.0,
+"heard": "Howing me."
+},
+"zh|家": {
+"acc": 0.0,
+"heard": "理解啊"
+},
+"emma|Who's he?": {
+"acc": 0.5,
+"heard": "Who's here?"
+},
+"emma|He": {
+"acc": 0.0,
+"heard": "here"
+},
+"emma|tall": {
+"acc": 0.0,
+"heard": "Storler"
+},
+"emma|She": {
+"acc": 0.0,
+"heard": "See ya."
+},
+"max|ruler": {
+"acc": 0.0,
+"heard": "Real"
+},
+"max|I like ruler too.": {
+"acc": 0.5,
+"heard": "I like rule 2."
+},
+"zh|书": {
+"acc": 0.0,
+"heard": "rule"
+},
+"max|I like book too.": {
+"acc": 0.75,
+"heard": "I like book 2."
+},
+"max|schoolbag": {
+"acc": 0.0,
+"heard": "school bag"
+},
+"zh|书包": {
+"acc": 0.0,
+"heard": "数报"
+},
+"max|I like schoolbag too.": {
+"acc": 0.75,
+"heard": "I like school back too."
+},
+"max|eraser": {
+"acc": 0.0,
+"heard": "I rest"
+},
+"max|I like eraser too.": {
+"acc": 0.75,
+"heard": "I like a race too."
+},
+"max|scissors": {
+"acc": 0.0,
+"heard": "Sisza"
+},
+"zh|剪刀": {
+"acc": 0.5,
+"heard": "线刀"
+},
+"max|I like scissors too.": {
+"acc": 0.75,
+"heard": "I like this too."
+},
+"max|I like glue too.": {
+"acc": 0.75,
+"heard": "I like Glue 2."
+},
+"max|I have a ruler.": {
+"acc": 0.75,
+"heard": "I have a rule."
+},
+"max|Do you have an eraser?": {
+"acc": 0.8,
+"heard": "Do you have an a race?"
+},
+"max|Is this your ruler?": {
+"acc": 0.75,
+"heard": "Is this your rule?"
+},
+"max|I have an eraser.": {
+"acc": 0.75,
+"heard": "I have an"
+},
+"max|have": {
+"acc": 0.0,
+"heard": "Yes."
+},
+"mia|I like egg too.": {
+"acc": 0.75,
+"heard": "I like egg 2."
+},
+"mia|milk": {
+"acc": 0.0,
+"heard": "milky"
+},
+"mia|cake": {
+"acc": 0.0,
+"heard": "Can't you"
+},
+"mia|I like cake too.": {
+"acc": 0.5,
+"heard": "I like kick 2."
+},
+"mia|juice": {
+"acc": 0.0,
+"heard": "Juicer"
+},
+"zh|果汁": {
+"acc": 0.0,
+"heard": "过之"
+},
+"mia|water": {
+"acc": 0.0,
+"heard": "What?"
+},
+"mia|I like water too.": {
+"acc": 0.5,
+"heard": "I like War II."
+},
+"zh|鸡肉": {
+"acc": 0.5,
+"heard": "肌肉"
+},
+"mia|soup": {
+"acc": 0.0,
+"heard": "Silpy"
+},
+"zh|汤": {
+"acc": 0.0,
+"heard": "腿子疼"
+},
+"mia|seven": {
+"acc": 0.0,
+"heard": "7"
+},
+"mia|o'clock": {
+"acc": 0.0,
+"heard": "The clock."
+},
+"mia|for": {
+"acc": 0.0,
+"heard": "4"
+},
+"mia|We": {
+"acc": 0.0,
+"heard": "Boy"
+},
+"emma|hat": {
+"acc": 0.0,
+"heard": "How do you"
+},
+"emma|cap": {
+"acc": 0.0,
+"heard": "You can't be."
+},
+"emma|skirt": {
+"acc": 0.0,
+"heard": "It's good."
+},
+"emma|scarf": {
+"acc": 0.0,
+"heard": "It's gone."
+},
+"emma|OK. Where is my scarf?": {
+"acc": 0.8,
+"heard": "Okay, where is my scarf?"
+},
+"emma|OK.": {
+"acc": 0.0,
+"heard": "Okay"
+},
+"emma|It's": {
+"acc": 0.0,
+"heard": "answer"
+},
+"emma|are": {
+"acc": 0.0,
+"heard": "Bye."
+},
+"emma|cool": {
+"acc": 0.0,
+"heard": "can we relax?"
+},
+"zh|有风的": {
+"acc": 0.33,
+"heard": "又风呆"
+},
+"oliver|to": {
+"acc": 0.0,
+"heard": "two"
+},
+"oliver|a": {
+"acc": 0.0,
+"heard": "nay"
+},
+"oliver|see": {
+"acc": 0.0,
+"heard": "Save"
+},
+"oliver|are": {
+"acc": 0.0,
+"heard": "Light"
+},
+"kai|door": {
+"acc": 0.0,
+"heard": "Duh"
+},
+"kai|I like door too.": {
+"acc": 0.5,
+"heard": "I like DAW 2."
+},
+"kai|I like table too.": {
+"acc": 0.75,
+"heard": "I like table 2."
+},
+"zh|椅子": {
+"acc": 0.5,
+"heard": "意子"
+},
+"kai|I like chair too.": {
+"acc": 0.75,
+"heard": "I like chair 2."
+},
+"kai|I like lamp too.": {
+"acc": 0.75,
+"heard": "I like lamp 2."
+},
+"kai|Where is Mum?": {
+"acc": 0.67,
+"heard": "Where is mom?"
+},
+"kai|No, she isn't.": {
+"acc": 0.67,
+"heard": "Now she isn't."
+},
+"kai|a": {
+"acc": 0.0,
+"heard": "play"
+},
+"kai|room": {
+"acc": 0.0,
+"heard": "Rome"
+},
+"kai|near": {
+"acc": 0.0,
+"heard": "Naya"
+},
+"kai|bed": {
+"acc": 0.0,
+"heard": "battle"
+},
+"zh|渴的": {
+"acc": 0.0,
+"heard": "扯淡"
+},
+"lily|I like surprised too.": {
+"acc": 0.75,
+"heard": "I like surprise too."
+},
+"lily|plays": {
+"acc": 0.0,
+"heard": "Please."
+},
+"lily|At": {
+"acc": 0.0,
+"heard": "that"
+},
+"lily|eats": {
+"acc": 0.0,
+"heard": "8"
+},
+"lily|to": {
+"acc": 0.0,
+"heard": "Two"
+},
+"lily|bed": {
+"acc": 0.0,
+"heard": "But"
+},
+"max|I like run too.": {
+"acc": 0.75,
+"heard": "I like run 2."
+},
+"max|I like jump too.": {
+"acc": 0.75,
+"heard": "I like jump 2."
+},
+"max|I like sing too.": {
+"acc": 0.75,
+"heard": "I like Sing 2."
+},
+"zh|飞": {
+"acc": 0.0,
+"heard": "v"
+},
+"max|I like walk too.": {
+"acc": 0.75,
+"heard": "I like walk 2."
+},
+"zh|画画": {
+"acc": 0.0,
+"heard": "欢欢"
+},
+"max|I like draw too.": {
+"acc": 0.75,
+"heard": "I like draw 2."
+},
+"max|OK! One, two, three!": {
+"acc": 0.75,
+"heard": "Okay, one, two, three."
+},
+"max|OK!": {
+"acc": 0.0,
+"heard": "It's okay."
+},
+"max|One, two, three!": {
+"acc": 0.0,
+"heard": "1, 2, 3."
+},
+"max|to": {
+"acc": 0.0,
+"heard": "2"
+},
+"max|the": {
+"acc": 0.0,
+"heard": "There."
+},
+"max|The": {
+"acc": 0.0,
+"heard": "There."
+},
+"max|bird": {
+"acc": 0.0,
+"heard": "But"
+},
+"kai|tree": {
+"acc": 0.0,
+"heard": "try it"
+},
+"zh|树": {
+"acc": 0.0,
+"heard": "肉"
+},
+"kai|flower": {
+"acc": 0.0,
+"heard": "flour"
+},
+"zh|花": {
+"acc": 0.0,
+"heard": "图管"
+},
+"zh|星星": {
+"acc": 0.0,
+"heard": "性行"
+},
+"kai|I like star too.": {
+"acc": 0.75,
+"heard": "I like Star 2."
+},
+"kai|I like sky too.": {
+"acc": 0.75,
+"heard": "I like Sky 2."
+},
+"zh|云": {
+"acc": 0.0,
+"heard": "愚言"
+},
+"kai|I like river too.": {
+"acc": 0.75,
+"heard": "I like Riva too."
+},
+"zh|山": {
+"acc": 0.0,
+"heard": "软"
+},
+"kai|What can you see?": {
+"acc": 0.75,
+"heard": "What can you say?"
+},
+"kai|In": {
+"acc": 0.0,
+"heard": "and"
+},
+"kai|day": {
+"acc": 0.0,
+"heard": "Dally"
+},
+"kai|in": {
+"acc": 0.0,
+"heard": "and"
+},
+"kai|The": {
+"acc": 0.0,
+"heard": "thou thou"
+},
+"kai|are": {
+"acc": 0.0,
+"heard": "blind"
+},
+"kai|At": {
+"acc": 0.0,
+"heard": "other"
+},
+"kai|dark": {
+"acc": 0.0,
+"heard": "Doc."
+},
+"oliver|board": {
+"acc": 0.0,
+"heard": "Bored it"
+},
+"oliver|I like board too.": {
+"acc": 0.75,
+"heard": "I like board 2."
+},
+"oliver|I like door too.": {
+"acc": 0.75,
+"heard": "I like door 2."
+},
+"oliver|fan": {
+"acc": 0.0,
+"heard": "fun"
+},
+"zh|钟": {
+"acc": 0.0,
+"heard": "一种"
+},
+"oliver|I like clock too.": {
+"acc": 0.75,
+"heard": "I like clock 2."
+},
+"oliver|our": {
+"acc": 0.0,
+"heard": "Now it"
+},
+"oliver|It": {
+"acc": 0.0,
+"heard": "Later."
+},
+"oliver|forty": {
+"acc": 0.0,
+"heard": "40"
+},
+"oliver|it": {
+"acc": 0.0,
+"heard": "Later."
+},
+"oliver|The": {
+"acc": 0.0,
+"heard": "that"
+},
+"oliver|wall": {
+"acc": 0.0,
+"heard": "was"
+},
+"oliver|We": {
+"acc": 0.0,
+"heard": "wait"
+},
+"mia|eleven": {
+"acc": 0.0,
+"heard": "11"
+},
+"zh|十一": {
+"acc": 0.5,
+"heard": "十亿啊"
+},
+"mia|I like eleven too.": {
+"acc": 0.75,
+"heard": "I like 11 too."
+},
+"mia|twelve": {
+"acc": 0.0,
+"heard": "12"
+},
+"mia|I like twelve too.": {
+"acc": 0.75,
+"heard": "I like 12 too."
+},
+"mia|thirteen": {
+"acc": 0.0,
+"heard": "13"
+},
+"zh|十三": {
+"acc": 0.5,
+"heard": "十散"
+},
+"mia|I like thirteen too.": {
+"acc": 0.75,
+"heard": "I like 13 too."
+},
+"mia|fourteen": {
+"acc": 0.0,
+"heard": "14"
+},
+"mia|I like fourteen too.": {
+"acc": 0.75,
+"heard": "I like 14 too."
+},
+"mia|fifteen": {
+"acc": 0.0,
+"heard": "15"
+},
+"mia|I like fifteen too.": {
+"acc": 0.75,
+"heard": "I like 15 too."
+},
+"mia|sixteen": {
+"acc": 0.0,
+"heard": "16"
+},
+"mia|I like sixteen too.": {
+"acc": 0.75,
+"heard": "I like 16 too."
+},
+"mia|seventeen": {
+"acc": 0.0,
+"heard": "17"
+},
+"mia|I like seventeen too.": {
+"acc": 0.75,
+"heard": "I like 17 too."
+},
+"mia|eighteen": {
+"acc": 0.0,
+"heard": "air teen"
+},
+"mia|I like eighteen too.": {
+"acc": 0.75,
+"heard": "I like 18 too."
+},
+"mia|nineteen": {
+"acc": 0.0,
+"heard": "19"
+},
+"mia|I like nineteen too.": {
+"acc": 0.75,
+"heard": "I like 19 too."
+},
+"mia|twenty": {
+"acc": 0.0,
+"heard": "20"
+},
+"mia|I like twenty too.": {
+"acc": 0.5,
+"heard": "I like 22."
+},
+"mia|There are fifteen.": {
+"acc": 0.67,
+"heard": "There are 15."
+},
+"mia|Let's count from eleven to twenty.": {
+"acc": 0.67,
+"heard": "Let's count from 11 to 20."
+},
+"mia|Twelve and eight is twenty.": {
+"acc": 0.4,
+"heard": "12 and 8 is 20."
+},
+"mia|Let's play a number game!": {
+"acc": 0.8,
+"heard": "Let's play a nump game."
+},
+"mia|OK! What's ten and five?": {
+"acc": 0.4,
+"heard": "Okay, what's 10 and 5?"
+},
+"mia|OK!": {
+"acc": 0.0,
+"heard": "Okay."
+},
+"mia|What's ten and five?": {
+"acc": 0.5,
+"heard": "What's 10 and 5?"
+},
+"mia|It's fifteen! What's twelve and eight?": {
+"acc": 0.5,
+"heard": "It's 15. What's 12 and 8?"
+},
+"mia|It's fifteen!": {
+"acc": 0.5,
+"heard": "It's 15."
+},
+"mia|What's twelve and eight?": {
+"acc": 0.5,
+"heard": "What's 12 and 8?"
+},
+"mia|It's twenty!": {
+"acc": 0.5,
+"heard": "It's 20."
+},
+"mia|There are twelve pencils.": {
+"acc": 0.75,
+"heard": "There are 12 pencils."
+},
+"mia|Ten and ten is twenty.": {
+"acc": 0.4,
+"heard": "10 and 10 is 20."
+},
+"mia|eleven, twelve, thirteen": {
+"acc": 0.0,
+"heard": "11 12 13"
+},
+"mia|A and B is C.": {
+"acc": 0.0,
+"heard": "R&BSC"
+},
+"mia|Ten and five is fifteen.": {
+"acc": 0.4,
+"heard": "10 and 5 is 15."
+},
+"mia|sister's": {
+"acc": 0.0,
+"heard": "Sester!"
+},
+"mia|She": {
+"acc": 0.0,
+"heard": "C"
+},
+"mia|old": {
+"acc": 0.0,
+"heard": "Hold."
+},
+"mia|brother": {
+"acc": 0.0,
+"heard": "Bruthy"
+},
+"mia|he": {
+"acc": 0.0,
+"heard": "teeth"
+},
+"mia|eat": {
+"acc": 0.0,
+"heard": "\"Eta\""
+},
+"brown|I have twelve crayons. There are twenty boys in my class.": {
+"acc": 0.82,
+"heard": "I have 12 crayons, there are 20 boys in my class."
+},
+"kai|I like tiger too.": {
+"acc": 0.75,
+"heard": "I like Tiger 2."
+},
+"zh|狮子": {
+"acc": 0.5,
+"heard": "柿子"
+},
+"zh|蛇": {
+"acc": 0.0,
+"heard": "愚者"
+},
+"kai|I like snake too.": {
+"acc": 0.75,
+"heard": "I like Snake 2."
+},
+"kai|to": {
+"acc": 0.0,
+"heard": "Doa"
+},
+"kai|zoo": {
+"acc": 0.0,
+"heard": "zero"
+},
+"kai|It's": {
+"acc": 0.0,
+"heard": "I had some."
+},
+"kai|ears": {
+"acc": 0.0,
+"heard": "Yes"
+},
+"kai|tall": {
+"acc": 0.0,
+"heard": "Dolly"
+},
+"zh|医生": {
+"acc": 0.5,
+"heard": "医胜"
+},
+"max|I like doctor too.": {
+"acc": 0.5,
+"heard": "I like Doc 2."
+},
+"max|I like nurse too.": {
+"acc": 0.75,
+"heard": "I like Nurse 2."
+},
+"max|farmer": {
+"acc": 0.0,
+"heard": "Farm"
+},
+"max|I like farmer too.": {
+"acc": 0.75,
+"heard": "I like farm too."
+},
+"max|cook": {
+"acc": 0.0,
+"heard": "Cookie"
+},
+"max|driver": {
+"acc": 0.0,
+"heard": "Drive"
+},
+"zh|司机": {
+"acc": 0.0,
+"heard": "设计"
+},
+"max|I like driver too.": {
+"acc": 0.5,
+"heard": "I like drive 2."
+},
+"max|police officer": {
+"acc": 0.5,
+"heard": "Police Office"
+},
+"max|I like police officer too.": {
+"acc": 0.8,
+"heard": "I like police office too."
+},
+"max|firefighter": {
+"acc": 0.0,
+"heard": "Bye fine."
+},
+"max|I like firefighter too.": {
+"acc": 0.5,
+"heard": "I like FIFI 2."
+},
+"max|I like pilot too.": {
+"acc": 0.75,
+"heard": "I like pilot 2."
+},
+"max|singer": {
+"acc": 0.0,
+"heard": "Sing!"
+},
+"max|I like singer too.": {
+"acc": 0.5,
+"heard": "I like Sing 2."
+},
+"max|He's a doctor.": {
+"acc": 0.67,
+"heard": "He's a docked."
+},
+"max|She's a teacher.": {
+"acc": 0.67,
+"heard": "sees a teacher."
+},
+"max|I want to be a firefighter!": {
+"acc": 0.83,
+"heard": "I want to be a fie-fied"
+},
+"max|father": {
+"acc": 0.0,
+"heard": "Star!"
+},
+"max|He": {
+"acc": 0.0,
+"heard": "T"
+},
+"max|sick": {
+"acc": 0.0,
+"heard": "second"
+},
+"max|She": {
+"acc": 0.0,
+"heard": "C"
+},
+"max|makes": {
+"acc": 0.0,
+"heard": "Maxa"
+},
+"max|planes": {
+"acc": 0.0,
+"heard": "Plans"
+},
+"max|be": {
+"acc": 0.0,
+"heard": "B"
+},
+"max|cool": {
+"acc": 0.0,
+"heard": "QI"
+},
+"emma|o'clock": {
+"acc": 0.0,
+"heard": "a clog"
+},
+"emma|I like o'clock too.": {
+"acc": 0.75,
+"heard": "I like a clock too."
+},
+"zh|时间": {
+"acc": 0.0,
+"heard": "实践"
+},
+"emma|It's seven o'clock.": {
+"acc": 0.67,
+"heard": "It's 7 o'clock."
+},
+"emma|It's time for lunch.": {
+"acc": 0.75,
+"heard": "It's time for lunchy."
+},
+"emma|Don't forget your schoolbag!": {
+"acc": 0.75,
+"heard": "Don't forget your school bargain."
+},
+"brown|I get up at seven o'clock. I have breakfast at seven twenty. I go to school at seven forty. After school, I do my homework. I have dinner at six o'clock. I go to bed at nine o'clock.": {
+"acc": 0.82,
+"heard": "I get up at 7 o'clock. I have breakfast at 7.20. I go to school at 7.40. After school, I do my homework. I have dinner at 6 o'clock. I go to bed at 9 o'clock."
+},
+"emma|at": {
+"acc": 0.0,
+"heard": "But"
+},
+"emma|twenty": {
+"acc": 0.0,
+"heard": "20"
+},
+"emma|forty": {
+"acc": 0.0,
+"heard": "40"
+},
+"emma|bed": {
+"acc": 0.0,
+"heard": "Bad"
+},
+"zh|网球": {
+"acc": 0.5,
+"heard": "望球"
+},
+"mia|skating": {
+"acc": 0.0,
+"heard": "Scating!"
+},
+"zh|滑冰": {
+"acc": 0.5,
+"heard": "滑饼"
+},
+"mia|skiing": {
+"acc": 0.0,
+"heard": "skin"
+},
+"mia|Day": {
+"acc": 0.0,
+"heard": "Dae"
+},
+"mia|at": {
+"acc": 0.0,
+"heard": "add"
+},
+"mia|our": {
+"acc": 0.0,
+"heard": "Elk"
+},
+"mia|He": {
+"acc": 0.0,
+"heard": "teeth"
+},
+"mia|tired": {
+"acc": 0.0,
+"heard": "Tied"
+},
+"mia|but": {
+"acc": 0.0,
+"heard": "Bertie"
+}
+}
