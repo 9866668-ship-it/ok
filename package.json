@@ -1,0 +1,17 @@
+{
+  "name": "momo-english-planet",
+  "version": "2.0.0",
+  "private": true,
+  "description": "MoMo English Planet — Grade 1–9 English learning agent with AI speaking partners",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "emoji": "node tools/build-emoji.cjs",
+    "smoke": "node tools/smoke.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "zod": "4.6.7"
+  }
+}
