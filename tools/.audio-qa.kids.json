@@ -1634,5 +1634,153 @@
 "oliver|habit": {
 "acc": 0.0,
 "heard": "I love it."
+},
+"oliver|At half past six.": {
+"acc": 0.75,
+"heard": "at half past 60."
+},
+"oliver|I always get up at seven.": {
+"acc": 0.83,
+"heard": "I always get up at 7."
+},
+"oliver|Tom studies English very hard.": {
+"acc": 0.8,
+"heard": "Tom's studies English very hard."
+},
+"oliver|He is often late.": {
+"acc": 0.75,
+"heard": "He was often late."
+},
+"oliver|He": {
+"acc": 0.0,
+"heard": "Hey"
+},
+"oliver|at": {
+"acc": 0.0,
+"heard": "but"
+},
+"oliver|seven": {
+"acc": 0.0,
+"heard": "A7"
+},
+"oliver|o'clock": {
+"acc": 0.0,
+"heard": "the clock"
+},
+"oliver|cereal": {
+"acc": 0.0,
+"heard": "Is serial"
+},
+"oliver|for": {
+"acc": 0.0,
+"heard": "4"
+},
+"oliver|nine": {
+"acc": 0.0,
+"heard": "9."
+},
+"oliver|lunch": {
+"acc": 0.0,
+"heard": "lunchy"
+},
+"oliver|with": {
+"acc": 0.0,
+"heard": "my wiz"
+},
+"oliver|thirty": {
+"acc": 0.0,
+"heard": "30"
+},
+"kai|rainforest": {
+"acc": 0.0,
+"heard": "rain forest"
+},
+"kai|I like panda too.": {
+"acc": 0.75,
+"heard": "I like Panda 2."
+},
+"kai|I like eagle too.": {
+"acc": 0.75,
+"heard": "I like Eagle 2."
+},
+"kai|Are pandas in danger?": {
+"acc": 0.75,
+"heard": "our pandas in danger."
+},
+"kai|Where do parrots live?": {
+"acc": 0.75,
+"heard": "Where do Parrot's live?"
+},
+"kai|A panda eats bamboo.": {
+"acc": 0.75,
+"heard": "A pander eats bamboo."
+},
+"kai|it": {
+"acc": 0.0,
+"heard": "Edda"
+},
+"kai|born": {
+"acc": 0.0,
+"heard": "BON!"
+},
+"kai|years": {
+"acc": 0.0,
+"heard": "Yes."
+},
+"kai|ago": {
+"acc": 0.0,
+"heard": "A go."
+},
+"kai|were": {
+"acc": 0.0,
+"heard": "world"
+},
+"lily|visited": {
+"acc": 0.0,
+"heard": "Viscered"
+},
+"lily|I like played too.": {
+"acc": 0.75,
+"heard": "I like play too."
+},
+"lily|I like watched too.": {
+"acc": 0.75,
+"heard": "I like watch too."
+},
+"lily|I like went too.": {
+"acc": 0.75,
+"heard": "I like Went 2."
+},
+"lily|I like saw too.": {
+"acc": 0.75,
+"heard": "I like Saw 2."
+},
+"lily|I like had too.": {
+"acc": 0.5,
+"heard": "I like head 2."
+},
+"lily|I like did too.": {
+"acc": 0.5,
+"heard": "I liked it too."
+},
+"lily|I like ago too.": {
+"acc": 0.75,
+"heard": "I like a go too."
+},
+"lily|took": {
+"acc": 0.0,
+"heard": "I'm talking"
+},
+"lily|The": {
+"acc": 0.0,
+"heard": "them"
+},
+"lily|ate": {
+"acc": 0.0,
+"heard": "Nate"
+},
+"lily|bought": {
+"acc": 0.0,
+"heard": "But"
 }
 }

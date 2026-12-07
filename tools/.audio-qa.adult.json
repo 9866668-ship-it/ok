@@ -1502,5 +1502,65 @@
 "zh|某事": {
 "acc": 0.5,
 "heard": "貌事"
+},
+"zh|纸币": {
+"acc": 0.0,
+"heard": "自闭"
+},
+"zh|可能的": {
+"acc": 0.67,
+"heard": "测能的"
+},
+"zh|醒来": {
+"acc": 0.5,
+"heard": "信来"
+},
+"zh|借入": {
+"acc": 0.5,
+"heard": "介入"
+},
+"zh|宽的": {
+"acc": 0.0,
+"heard": "困得"
+},
+"brown|Qomolangma, the highest mountain in the world, is on the border between China and Nepal. It is very dangerous to climb because of the freezing weather, strong winds and thin air. In 1953, Tenzing Norgay and Edmund Hillary became the first people to reach the top. In 1975, Junko Tabei from Japan became the first woman to do so. Why do people keep trying to climb it? One reason is that people want to challenge themselves in the face of difficulties. The spirit of these climbers shows us that we should never give up trying to achieve our dreams.": {
+"acc": 0.83,
+"heard": "Kamalangma, the highest mountain in the world, is on the border between China and Nepal. It is very dangerous to climb because of the freezing weather, strong winds, and thin air. In 1953, Tenzing Norgay and Edmund Hillary became the first people to reach the top. In 1975, Junko Tabay from Japan became the first woman to do so. Why do people keep trying to climb it? One reason is that people want to challenge themselves in the f..."
+},
+"zh|已经": {
+"acc": 0.0,
+"heard": "意境"
+},
+"zh|刚刚": {
+"acc": 0.0,
+"heard": "杠杠"
+},
+"zh|长达": {
+"acc": 0.5,
+"heard": "正达"
+},
+"zh|方法": {
+"acc": 0.5,
+"heard": "方范"
+},
+"brown|I like method too.": {
+"acc": 0.75,
+"heard": "I like method 2."
+},
+"zh|发音": {
+"acc": 0.5,
+"heard": "发印"
+},
+"brown|memorise": {
+"acc": 0.0,
+"heard": "memorize"
+},
+"brown|I like memorise too.": {
+"acc": 0.75,
+"heard": "I like memorize too."
+},
+"zh|知识": {
+"acc": 0.0,
+"heard": "这人呢"
 }
 }
