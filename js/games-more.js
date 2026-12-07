@@ -730,7 +730,7 @@
         for (var q = r * per; q < r * per + n; q++) rowW += blockW(words[order[q]]) + 0.3;
         var xx = -rowW / 2; for (var q2 = r * per; q2 < r * per + c; q2++) xx += blockW(words[order[q2]]) + 0.3;
         var s = Math.min(1, (st.portrait ? 9 : 14.5) / rowW);
-        b.scale.setScalar(s); b.position.set((xx + blockW(words[wi]) / 2 + 0.15) * s, 0.95, 2.5 + r * 1.35);
+        b.scale.setScalar(s); b.position.set((xx + blockW(words[wi]) / 2 + 0.15) * s, 0.95, 2.4 + r * (st.portrait ? 2.1 : 1.35));
         b.userData = { pick: { b: null }, w: words[wi], y0: 0.95, s: s }; b.userData.pick.b = b;
         st.scene.add(b); st.pickables.push(b); blocks.push(b);
         var y = b.position.y; b.position.y = 6; (function (bb, d) { setTimeout(function () { st.tween(0.5, function (kk) { bb.position.y = 6 + (bb.userData.y0 - 6) * kk; }, EASE.back); }, d); })(b, 300 + k * 90);
