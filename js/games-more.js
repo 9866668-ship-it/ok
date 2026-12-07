@@ -308,13 +308,13 @@
         var em = L.emojiSprite(it.e, 1.45); em.position.set((i - 1) * LW, 1.6, 0.05); row.add(em);
         return { it: it, pn: pn, em: em, lane: i - 1 };
       });
-      row.position.z = -58; row.userData = { panels: panels, judged: false };
+      row.position.z = -50; row.userData = { panels: panels, judged: false };
       st.scene.add(row); rows.push(row);
       // 门前的一串金币
       var cl = K.pick([-1, 0, 1]);
       for (var c = 0; c < 5; c++) {
         var coin = M(new T3.CylinderGeometry(0.32, 0.32, 0.08, 24), toon(0xffd23f, { emissive: 0xffa800, ei: 0.25 }), 0.08);
-        coin.rotation.x = Math.PI / 2; coin.position.set(cl * LW, 0.8, -58 - 14 - c * 2.2); coin.userData.lane = cl; st.scene.add(coin); coins.push(coin);
+        coin.rotation.x = Math.PI / 2; coin.position.set(cl * LW, 0.8, -50 - 12 - c * 2.2); coin.userData.lane = cl; st.scene.add(coin); coins.push(coin);
       }
     }
     function judge(row) {
@@ -643,7 +643,12 @@
     var sl = new T3.InstancedMesh(new T3.BoxGeometry(0.3, 0.1, 1.6), toon(0xa0683f), 80), dm = new T3.Object3D();
     for (var i = 0; i < 80; i++) { dm.position.set(-40 + i, 0.08, TZ); dm.updateMatrix(); sl.setMatrixAt(i, dm.matrix); } st.scene.add(sl);
     // 站台（单词块摆在这里）
-    var plat = M(L.roundedBox(16, 0.5, 4.2, 0.15, 3), toon(0xf3e3c6), 0.01); plat.position.set(0, 0.25, 3.4); plat.receiveShadow = true; st.scene.add(plat);
+    var platTex = L.canvasTex(512, 256, function (x, W, H) {  // 站台地砖
+      x.fillStyle = "#e9c99c"; x.fillRect(0, 0, W, H); x.strokeStyle = "rgba(150,100,50,.35)"; x.lineWidth = 3;
+      for (var i = 0; i <= W; i += 64) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); }
+      for (var j = 0; j <= H; j += 64) { x.beginPath(); x.moveTo(0, j); x.lineTo(W, j); x.stroke(); }
+    }, [4, 2]);
+    var plat = M(L.roundedBox(16, 0.5, 4.2, 0.15, 3), new T3.MeshToonMaterial({ map: platTex, color: C(0xd9d0c0), gradientMap: grad() }), 0.01); plat.position.set(0, 0.25, 3.4); plat.receiveShadow = true; st.scene.add(plat);
     var edge = new T3.Mesh(new T3.BoxGeometry(16, 0.06, 0.3), toon(0xffd23f)); edge.position.set(0, 0.52, 1.45); st.scene.add(edge);
     // 火车
     var train = new T3.Group(), wheels = [], wagons = [], chimney, words, blocks = [], pos = 0, tries = 0, busy = false, sent, scale = 1;
@@ -669,7 +674,7 @@
       var bed = M(L.roundedBox(w, 0.5, 1.5, 0.1, 3), toon(col), 0.03); bed.position.y = 0.85; g.add(bed);
       var lip = new T3.Mesh(new T3.BoxGeometry(w - 0.2, 0.06, 1.3), toon(0xffffff)); lip.position.y = 1.12; g.add(lip);
       [-w / 2 + 0.4, w / 2 - 0.4].forEach(function (x) { g.add(wheel(x, 0.72, 0.3)); g.add(wheel(x, -0.72, 0.3)); });
-      var link = new T3.Mesh(new T3.BoxGeometry(0.4, 0.1, 0.1), toon(0x3a3a4a)); link.position.set(w / 2 + 0.15, 0.7, 0); g.add(link);
+      var link = new T3.Mesh(new T3.BoxGeometry(0.4, 0.1, 0.1), toon(0x3a3a4a)); link.position.set(-w / 2 - 0.15, 0.7, 0); g.add(link);
       g.userData.len = w; return g;
     }
     function blockW(t) { return Math.max(1.3, 0.55 + t.length * 0.3); }
@@ -683,7 +688,7 @@
     var smoke = [];
     ctx.peek = function () { return { w: words && words[pos] }; };
     st.updaters.push(function (dt, t) {
-      for (var i = smoke.length - 1; i >= 0; i--) { var s = smoke[i]; s.userData.t += dt; s.position.y += dt * 1.2; s.position.x -= dt * (train.userData.v || 0) * 0.3 + dt * 0.3; s.scale.setScalar(0.4 + s.userData.t * 1.2); s.material.opacity = Math.max(0, 0.9 - s.userData.t * 0.6); if (s.userData.t > 1.5) { st.scene.remove(s); s.material.dispose(); smoke.splice(i, 1); } }
+      for (var i = smoke.length - 1; i >= 0; i--) { var s = smoke[i]; s.userData.t += dt; s.position.y += dt * 1.2; s.position.x += dt * (train.userData.v || 0) * 0.3 + dt * 0.3; s.scale.setScalar(0.4 + s.userData.t * 1.2); s.material.opacity = Math.max(0, 0.9 - s.userData.t * 0.6); if (s.userData.t > 1.5) { st.scene.remove(s); s.material.dispose(); smoke.splice(i, 1); } }
       var v = train.userData.v || 0;
       wheels.forEach(function (w) { w.rotation.y -= v * dt * 2.4; });
       if (v && chimney && Math.random() < dt * 9) puff();
@@ -694,12 +699,13 @@
       st.scene.remove(train); train.traverse(function (c) { if (c.material) [].concat(c.material).forEach(function (m) { m.dispose(); }); });
       train = new T3.Group(); wheels = []; wagons = [];
       var eng = engine(), x = 0, cols = [0xffb02e, 0x7ed957, 0xb07cff, 0x2ed3b7, 0xff7a45, 0xff5d8f, 0x3fc1ff, 0xffd23f];
-      eng.position.x = 0; train.add(eng); x = -eng.userData.len / 2 - 0.35;
-      words.forEach(function (w, i) { var bw = blockW(w) + 0.25, wg = wagon(bw, cols[i % cols.length]); wg.position.x = x - bw / 2; x -= bw + 0.35; train.add(wg); wagons.push(wg); });
-      var total = -x + eng.userData.len / 2, avail = st.portrait ? 9.4 : 13.6;
+      // 火车头朝左开，车厢依次排在右边，单词从左往右读
+      eng.rotation.y = Math.PI; train.add(eng); x = eng.userData.len / 2 + 0.35;
+      words.forEach(function (w, i) { var bw = blockW(w) + 0.25, wg = wagon(bw, cols[i % cols.length]); wg.position.x = x + bw / 2; x += bw + 0.35; train.add(wg); wagons.push(wg); });
+      var total = x + eng.userData.len / 2, avail = st.portrait ? 9.4 : 13.6;
       scale = Math.min(1, avail / total);
-      train.scale.setScalar(scale); train.userData.off = (total / 2 - eng.userData.len / 2) * scale;
-      train.position.set(-30, 0, TZ); train.userData.v = 0; st.scene.add(train);
+      train.scale.setScalar(scale); train.userData.off = -(total / 2 - eng.userData.len / 2) * scale;
+      train.position.set(30, 0, TZ); train.userData.v = 0; st.scene.add(train);
     }
     function sentence() { return words.map(function (w, i) { return i < pos ? "<u>" + esc(w) + "</u>" : "<i>" + "_".repeat(Math.min(6, w.length)) + "</i>"; }).join(" "); }
     function round() {
@@ -751,7 +757,7 @@
             ctx.good(tries ? 6 : 10); ctx.say(sent.en); Sound.fx("toot"); ctx.speed(1500);
             st.burst(new T3.Vector3(train.position.x, 3, TZ), [0xffd23f, 0xff5d8f, 0x7ed957, 0x3fc1ff], 50);
             var x0 = train.position.x;
-            setTimeout(function () { st.tween(2.4, function (k) { train.position.x = x0 + k * k * 40; train.userData.v = 2 + k * 10; }, EASE.lin, function () { train.userData.v = 0; ctx.round++; round(); }); }, 900);
+            setTimeout(function () { st.tween(2.4, function (k) { train.position.x = x0 - k * k * 40; train.userData.v = 2 + k * 10; }, EASE.lin, function () { train.userData.v = 0; ctx.round++; round(); }); }, 900);
           }, 550);
         }
       } else {
