@@ -891,10 +891,6 @@
 "acc": 0.0,
 "heard": "Okay"
 },
-"brown|to": {
-"acc": 0.0,
-"heard": "Zoo"
-},
 "brown|be": {
 "acc": 0.0,
 "heard": "B"
@@ -3618,5 +3614,81 @@
 "brown|jet": {
 "acc": 0.0,
 "heard": "is rat."
+},
+"brown|fox": {
+"acc": 0.0,
+"heard": "Vox"
+},
+"brown|six": {
+"acc": 0.0,
+"heard": "is sexa."
+},
+"brown|The cat has a hat.": {
+"acc": 0.8,
+"heard": "The cat is a hat."
+},
+"zh|猫有一顶帽子。": {
+"acc": 0.83,
+"heard": "毛有一顶帽子"
+},
+"brown|Ten hens in a pen.": {
+"acc": 0.8,
+"heard": "10 hands in a pen"
+},
+"zh|十只母鸡在围栏里。": {
+"acc": 0.75,
+"heard": "时值母鸡在围栏里"
+},
+"brown|Get in bed, Ted!": {
+"acc": 0.75,
+"heard": "Get in bed, tad."
+},
+"brown|Six kids sit.": {
+"acc": 0.67,
+"heard": "6 kids set"
+},
+"brown|cot": {
+"acc": 0.0,
+"heard": "You can't."
+},
+"brown|Mum got a red hat.": {
+"acc": 0.8,
+"heard": "Mom got a red hat."
+},
+"brown|fish": {
+"acc": 0.0,
+"heard": "Vesh"
+},
+"brown|chin": {
+"acc": 0.0,
+"heard": "A shin."
+},
+"brown|chip": {
+"acc": 0.0,
+"heard": "and shaper"
+},
+"brown|chick": {
+"acc": 0.0,
+"heard": "and Shrek"
+},
+"brown|chop": {
+"acc": 0.0,
+"heard": "is sharp"
+},
+"brown|A chick on a bench.": {
+"acc": 0.8,
+"heard": "A check on a bench."
+},
+"brown|bath": {
+"acc": 0.0,
+"heard": "Bass"
+},
+"brown|A moth in the bath.": {
+"acc": 0.8,
+"heard": "A moth in the bass."
+},
+"brown|which": {
+"acc": 0.0,
+"heard": "We're chir"
 }
 }
