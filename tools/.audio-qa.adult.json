@@ -1290,5 +1290,121 @@
 "zh|星期一": {
 "acc": 0.0,
 "heard": "性气义"
+},
+"zh|写": {
+"acc": 0.0,
+"heard": "xia"
+},
+"zh|洗": {
+"acc": 0.0,
+"heard": "mc"
+},
+"zh|听": {
+"acc": 0.0,
+"heard": "continting"
+},
+"brown|It's eight o'clock now. My mum is reading. I'm doing my homework.": {
+"acc": 0.83,
+"heard": "It's 8 o'clock now. My mom is reading. I'm doing my homework."
+},
+"zh|爬": {
+"acc": 0.0,
+"heard": "平牌"
+},
+"zh|骑自行车": {
+"acc": 0.75,
+"heard": "其自行车"
+},
+"zh|打功夫": {
+"acc": 0.67,
+"heard": "大功夫"
+},
+"zh|野餐": {
+"acc": 0.5,
+"heard": "夜餐"
+},
+"zh|T恤": {
+"acc": 0.0,
+"heard": "程序"
+},
+"zh|买": {
+"acc": 0.0,
+"heard": "之美"
+},
+"zh|发烧": {
+"acc": 0.5,
+"heard": "发售"
+},
+"brown|OK. Thank you, Ms. Brown.": {
+"acc": 0.8,
+"heard": "Okay, thank you MS Brown."
+},
+"brown|OK.": {
+"acc": 0.0,
+"heard": "Okay"
+},
+"brown|to": {
+"acc": 0.0,
+"heard": "Zoo"
+},
+"brown|be": {
+"acc": 0.0,
+"heard": "B"
+},
+"brown|for": {
+"acc": 0.0,
+"heard": "4"
+},
+"brown|one": {
+"acc": 0.0,
+"heard": "1"
+},
+"brown|your": {
+"acc": 0.0,
+"heard": "you're"
+},
+"zh|有时": {
+"acc": 0.5,
+"heard": "诱时"
+},
+"zh|晚的": {
+"acc": 0.5,
+"heard": "乱的"
+},
+"zh|雨林": {
+"acc": 0.5,
+"heard": "玉林"
+},
+"zh|鹦鹉": {
+"acc": 0.0,
+"heard": "银武"
+},
+"zh|鹰": {
+"acc": 0.0,
+"heard": "皮影"
+},
+"zh|野生的": {
+"acc": 0.67,
+"heard": "夜生的"
+},
+"zh|上周末": {
+"acc": 0.67,
+"heard": "上周"
+},
+"zh|更矮的": {
+"acc": 0.67,
+"heard": "更海的"
+},
+"zh|比": {
+"acc": 0.0,
+"heard": "准备"
+},
+"zh|饺子": {
+"acc": 0.5,
+"heard": "轿子"
+},
+"zh|烟花": {
+"acc": 0.0,
+"heard": "印化"
 }
 }

@@ -503,10 +503,6 @@
 "acc": 0.5,
 "heard": "肌肉"
 },
-"mia|soup": {
-"acc": 0.0,
-"heard": "Silpy"
-},
 "zh|汤": {
 "acc": 0.0,
 "heard": "腿子疼"
@@ -525,23 +521,19 @@
 },
 "mia|We": {
 "acc": 0.0,
-"heard": "Boy"
+"heard": "Wait"
 },
 "emma|hat": {
 "acc": 0.0,
-"heard": "How do you"
+"heard": "Hard to."
 },
 "emma|cap": {
 "acc": 0.0,
-"heard": "You can't be."
+"heard": "It can't be."
 },
 "emma|skirt": {
 "acc": 0.0,
 "heard": "It's good."
-},
-"emma|scarf": {
-"acc": 0.0,
-"heard": "It's gone."
 },
 "emma|OK. Where is my scarf?": {
 "acc": 0.8,
@@ -551,17 +543,13 @@
 "acc": 0.0,
 "heard": "Okay"
 },
-"emma|It's": {
-"acc": 0.0,
-"heard": "answer"
-},
 "emma|are": {
 "acc": 0.0,
-"heard": "Bye."
+"heard": "Layers"
 },
 "emma|cool": {
 "acc": 0.0,
-"heard": "can we relax?"
+"heard": "Can we move a little?"
 },
 "zh|有风的": {
 "acc": 0.33,
@@ -569,19 +557,15 @@
 },
 "oliver|to": {
 "acc": 0.0,
-"heard": "two"
+"heard": "The two"
 },
 "oliver|a": {
 "acc": 0.0,
-"heard": "nay"
-},
-"oliver|see": {
-"acc": 0.0,
-"heard": "Save"
+"heard": "they"
 },
 "oliver|are": {
 "acc": 0.0,
-"heard": "Light"
+"heard": "LIGHT"
 },
 "kai|door": {
 "acc": 0.0,
@@ -615,21 +599,17 @@
 "acc": 0.67,
 "heard": "Now she isn't."
 },
-"kai|a": {
-"acc": 0.0,
-"heard": "play"
-},
 "kai|room": {
 "acc": 0.0,
 "heard": "Rome"
 },
 "kai|near": {
 "acc": 0.0,
-"heard": "Naya"
+"heard": "Nia."
 },
 "kai|bed": {
 "acc": 0.0,
-"heard": "battle"
+"heard": "Bad"
 },
 "zh|渴的": {
 "acc": 0.0,
@@ -649,15 +629,15 @@
 },
 "lily|eats": {
 "acc": 0.0,
-"heard": "8"
+"heard": "Meets."
 },
 "lily|to": {
 "acc": 0.0,
-"heard": "Two"
+"heard": "two"
 },
 "lily|bed": {
 "acc": 0.0,
-"heard": "But"
+"heard": "Bad"
 },
 "max|I like run too.": {
 "acc": 0.75,
@@ -701,23 +681,19 @@
 },
 "max|to": {
 "acc": 0.0,
-"heard": "2"
+"heard": "Two"
 },
 "max|the": {
 "acc": 0.0,
-"heard": "There."
+"heard": "Hello"
 },
 "max|The": {
 "acc": 0.0,
-"heard": "There."
-},
-"max|bird": {
-"acc": 0.0,
-"heard": "But"
+"heard": "Hello"
 },
 "kai|tree": {
 "acc": 0.0,
-"heard": "try it"
+"heard": "try"
 },
 "zh|树": {
 "acc": 0.0,
@@ -761,35 +737,27 @@
 },
 "kai|In": {
 "acc": 0.0,
-"heard": "and"
-},
-"kai|day": {
-"acc": 0.0,
-"heard": "Dally"
+"heard": "(inhales)"
 },
 "kai|in": {
 "acc": 0.0,
-"heard": "and"
+"heard": "(inhales)"
 },
 "kai|The": {
 "acc": 0.0,
-"heard": "thou thou"
+"heard": "Thigh"
 },
 "kai|are": {
 "acc": 0.0,
-"heard": "blind"
+"heard": "Blind"
 },
 "kai|At": {
 "acc": 0.0,
-"heard": "other"
+"heard": "I know"
 },
 "kai|dark": {
 "acc": 0.0,
 "heard": "Doc."
-},
-"oliver|board": {
-"acc": 0.0,
-"heard": "Bored it"
 },
 "oliver|I like board too.": {
 "acc": 0.75,
@@ -801,7 +769,7 @@
 },
 "oliver|fan": {
 "acc": 0.0,
-"heard": "fun"
+"heard": "You're fine."
 },
 "zh|钟": {
 "acc": 0.0,
@@ -811,13 +779,9 @@
 "acc": 0.75,
 "heard": "I like clock 2."
 },
-"oliver|our": {
-"acc": 0.0,
-"heard": "Now it"
-},
 "oliver|It": {
 "acc": 0.0,
-"heard": "Later."
+"heard": "Let"
 },
 "oliver|forty": {
 "acc": 0.0,
@@ -825,19 +789,11 @@
 },
 "oliver|it": {
 "acc": 0.0,
-"heard": "Later."
+"heard": "Let"
 },
 "oliver|The": {
 "acc": 0.0,
 "heard": "that"
-},
-"oliver|wall": {
-"acc": 0.0,
-"heard": "was"
-},
-"oliver|We": {
-"acc": 0.0,
-"heard": "wait"
 },
 "mia|eleven": {
 "acc": 0.0,
@@ -905,7 +861,7 @@
 },
 "mia|eighteen": {
 "acc": 0.0,
-"heard": "air teen"
+"heard": "18"
 },
 "mia|I like eighteen too.": {
 "acc": 0.75,
@@ -949,7 +905,7 @@
 },
 "mia|OK!": {
 "acc": 0.0,
-"heard": "Okay."
+"heard": "Okay"
 },
 "mia|What's ten and five?": {
 "acc": 0.5,
