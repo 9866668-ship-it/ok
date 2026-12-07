@@ -1,7 +1,7 @@
 /* 三年级 · 海洋星球 · A1（正确选项统一写在下标 0，运行时打乱） */
 EP.grade({ id: 3, name: { zh: "三年级", en: "Grade 3" }, stage: "base", planet: { zh: "海洋星球", en: "Ocean Planet" }, c1: "#2fa8ff", c2: "#6ff0e0", ring: "#d9f3ff", deco: "🐳",
   focus: { zh: "辅音连缀与魔法 e · 核心句型 · 开始读小短文", en: "Blends and magic e, key sentence patterns, first stories" } }, [
-  { t: "My Classroom", z: "我的教室", w: "classroom|教室|🏫;desk|课桌|🪑;board|黑板|🧑‍🏫;window|窗户|🪟;door|门|🚪;light|电灯|💡;computer|电脑|💻;fan|风扇|🪭;picture|图画|🖼️;clock|钟|🕰️",
+  { t: "My Classroom", z: "我的教室", w: "classroom|教室|🏫;desk|课桌|x-desk;board|黑板|x-board;window|窗户|🪟;door|门|🚪;light|电灯|💡;computer|电脑|💻;fan|风扇|🪭;picture|图画|🖼️;clock|钟|🕰️",
     s: [["What's in the classroom?", "教室里有什么？"], ["One board, one clock and many desks.", "一块黑板、一个钟和很多课桌。"], ["Let's clean the classroom.", "我们来打扫教室吧。"], ["Open the window, please.", "请打开窗户。"]],
     d: ["oliver", [["A", "Hi! We have a new classroom.", "嗨！我们有一间新教室。"], ["B", "Really? What's in the classroom?", "真的吗？教室里有什么？"], ["A", "A big board, two fans and a computer.", "一块大黑板、两台风扇和一台电脑。"], ["B", "Where is your desk?", "你的课桌在哪里？"], ["A", "It's near the window.", "在窗户旁边。"], ["B", "Cool! Let's clean it together.", "酷！我们一起打扫吧。"]]],
     g: ["What's in …? / near, next to", "句型：描述教室", ["问有什么：What's in the classroom?", "回答可以直接列举：A board, two fans and a computer.", "位置：near 在……附近，next to 紧挨着", "礼貌请求：…, please. 如 Open the door, please."],
@@ -9,7 +9,7 @@ EP.grade({ id: 3, name: { zh: "三年级", en: "Grade 3" }, stage: "base", plane
     r: ["Our Classroom", "This is our classroom. It is big and clean. There are forty desks in it. The board is in the front. A clock is on the wall. We have two fans. We like our classroom very much.", [["Where is the clock?", ["on the wall", "on the desk", "near the door"], 0], ["How many desks are there?", ["forty", "fourteen", "four"], 0], ["The classroom is ___.", ["big and clean", "small and dirty", "old"], 0]]],
     x: ["写 2–3 句介绍你的教室", "This is my classroom.|It's ___.|My desk is near the ___.", "This is my classroom. It's big and clean. My desk is near the window."] },
 
-  { t: "Numbers 11–20", z: "数字 11–20", w: "eleven|十一|🔢;twelve|十二|🕛;thirteen|十三|🍀;fourteen|十四|📅;fifteen|十五|⚽;sixteen|十六|🎂;seventeen|十七|🎈;eighteen|十八|🎓;nineteen|十九|🧮;twenty|二十|💯",
+  { t: "Numbers 11–20", z: "数字 11–20", w: "eleven|十一|x-n11;twelve|十二|x-n12;thirteen|十三|x-n13;fourteen|十四|x-n14;fifteen|十五|x-n15;sixteen|十六|x-n16;seventeen|十七|x-n17;eighteen|十八|x-n18;nineteen|十九|x-n19;twenty|二十|x-n20",
     s: [["How many books are there?", "有多少本书？"], ["There are fifteen.", "有十五本。"], ["Let's count from eleven to twenty.", "我们从十一数到二十吧。"], ["Twelve and eight is twenty.", "十二加八等于二十。"]],
     d: ["mia", [["A", "Let's play a number game!", "我们来玩数字游戏吧！"], ["B", "OK! What's ten and five?", "好！十加五是多少？"], ["A", "It's fifteen! What's twelve and eight?", "十五！十二加八是多少？"], ["B", "It's twenty!", "二十！"], ["A", "You're good at maths!", "你数学真好！"], ["B", "Thanks! Your turn!", "谢谢！轮到你了！"]]],
     g: ["How many … are there? There are …", "句型：有多少", ["问数量：How many + 复数名词 + are there?", "回答：There are + 数字。", "teen 结尾的数字重音在后：fifTEEN", "加法：A and B is C. 如 Ten and five is fifteen."],

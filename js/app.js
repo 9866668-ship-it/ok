@@ -70,6 +70,7 @@
   window.addEventListener("hashchange", route);
   function route() {
     Lesson.close();
+    window.Games && Games.stop();
     var h = (location.hash || "#home").slice(1), m;
     if (!S.onboarded && h !== "onboard") { location.replace("#onboard"); h = "onboard"; }
     $$(".nav a, .bnav a").forEach(function (a) { a.classList.toggle("on", h.indexOf(a.dataset.r) === 0); });
@@ -79,6 +80,9 @@
     if ((m = h.match(/^map(?:-(\d))?$/))) { if (m[1]) S.grade = +m[1]; K.save(); return vMap(); }
     if ((m = h.match(/^chat-(\w+)$/))) return vChat(m[1]);
     if (h === "talk") return vTalk();
+    if (h === "games") return vGames();
+    if ((m = h.match(/^game-(\w+)$/))) return vGame(m[1]);
+    if (h === "parents") return vParents();
     if (h === "review") return vReview();
     if (h === "me") return vMe();
     return vHome();
@@ -171,7 +175,10 @@
             '<button class="tile2" data-h="review">' + E("🧠", "mid") + "<b>" + T("review") + "</b><small>" + (due ? due + " " + T("dueReview") : Z("已全部完成", "All done")) + "</small>" + (due ? '<i class="dot">' + due + "</i>" : "") + "</button>" +
             '<button class="tile2" data-h="chat-' + fid + '">' + K.avatar(fid, "sm") + "<b>" + esc(f.name) + "</b><small>" + T("freeTalk") + "</small></button>" +
             '<button class="tile2" data-h="map">' + E("🗺️", "mid") + "<b>" + T("map") + "</b><small>" + Math.round(K.gradeProgress() * 100) + "%</small></button>" +
+            '<button class="tile2 hot" data-h="games">' + E("🎮", "mid") + "<b>" + T("games") + "</b><small>" + Z("3D 小游戏", "3D mini-games") + "</small></button>" +
           "</div></div></section>" +
+      '<button class="trust card" data-h="parents">' + E("🛡️", "mid") + '<span><b>' + Z("家长放心", "Made for families") + "</b><small>" +
+        Z("无广告 · 不和陌生人聊天 · AI 儿童安全过滤 · 用时管理与护眼提醒 · 数据只存本机", "No ads · no strangers · child-safe AI · screen-time & eye-care · data stays on device") + "</small></span><i>›</i></button>" +
       '<div class="sec-t"><h2>' + Z("学习路径：一个单元 8 关", "How each unit works") + "</h2></div>" +
       '<div class="howto">' + T("nodes").map(function (n, i) { return '<div class="hw">' + E(K.NODE_IC[i], "mid") + "<b>" + n + "</b><small>" + T("nodeDesc")[i] + "</small></div>"; }).join('<span class="arr">→</span>') + "</div>" +
       '<div class="sec-t"><h2>' + Z("四个学习阶段", "Four stages") + "</h2></div>" +
@@ -181,6 +188,77 @@
     $$("[data-h]", view).forEach(function (b) { b.onclick = function () { App.go(b.dataset.h); }; });
   }
   M3.onClick(function () { M3.play("jump"); Sound.say(K.pick(["You can do it!", "Let's learn English!", "Practice makes perfect!", "I believe in you!"])); });
+
+  /* ================= 3D 游戏乐园 ================= */
+  function vGames() { Games.hub(view, function (id) { App.go("game-" + id); }); }
+  function vGame(id) {
+    if (!Games.byId(id)) return App.go("games");
+    document.body.dataset.view = "game";
+    Games.play(id, view, function () { App.go("games"); renderTop(); });
+  }
+
+  /* ================= 家长中心：安全承诺 · 用时管理 · 会员方案 ================= */
+  function vParents() {
+    var st = S.set, d = K.today();
+    var promises = [
+      ["🚫", Z("零广告、零外链", "No ads, no outside links"), Z("孩子不会被广告打扰，也不会被引导到其他网站或 App。", "No ads and no links that lead kids out of the app.")],
+      ["🧑‍🤝‍🧑", Z("不和陌生人聊天", "No chatting with strangers"), Z("对话伙伴全部是 AI 角色，没有任何真人社交功能。", "All conversation partners are AI characters — no social features.")],
+      ["🧠", Z("AI 儿童安全规则", "Child-safe AI"), Z("AI 不索取姓名住址等个人信息，遇到敏感话题会温和地建议找家长或老师。", "AI never asks for personal info and gently redirects sensitive topics to parents.")],
+      ["⏰", Z("用时管理 + 护眼提醒", "Screen-time & eye care"), Z("可设每日时长上限；每连续 20 分钟提醒看远处休息 20 秒。", "Daily limits and a 20-20-20 eye break every 20 minutes.")],
+      ["🔒", Z("数据只存本机", "Data stays on this device"), Z("学习记录保存在本机浏览器，不注册也能用；家长随时可一键清除。", "Progress is stored locally; no sign-up needed; erase anytime.")],
+      ["🎧", Z("标准发音", "Standard pronunciation"), Z("全部课文由神经语音逐句生成，并用语音识别逐条质检；美式 / 英式口音，成人与童声。", "Every line is neural-voiced and machine-checked; US & UK accents, adult and kid voices.")]
+    ];
+    var plans = [
+      { id: "free", n: Z("免费体验", "Free"), p: Z("¥0", "$0"), per: "", f: [Z("每个年级第 1 单元", "Unit 1 of every grade"), Z("4 款 3D 小游戏", "4 3D games"), Z("每日复习", "Daily review")] },
+      { id: "year", n: Z("年度会员", "Yearly"), p: Z("¥198", "$29.99"), per: Z("/年", "/yr"), hot: Z("最划算", "Best value"), f: [Z("9 个年级全部 72 单元", "All 72 units, Grade 1–9"), Z("外教伙伴 AI 自由对话", "AI conversation friends"), Z("AI 作文批改 + 发音评测", "AI writing & pronunciation feedback"), Z("家长周报", "Weekly parent report")] },
+      { id: "month", n: Z("月度会员", "Monthly"), p: Z("¥28", "$4.99"), per: Z("/月", "/mo"), f: [Z("全部课程与游戏", "All lessons & games"), Z("AI 对话与批改", "AI chat & feedback"), Z("随时取消", "Cancel anytime")] }
+    ];
+    view.innerHTML = '<section class="parents">' +
+      '<div class="phero card"><div>' + E("👨‍👩‍👧", "big") + '</div><div><h1>' + Z("家长中心", "For Parents") + '</h1><p class="muted">' + Z("我们把孩子的安全和专注放在第一位。", "Your child's safety and focus come first.") + "</p></div></div>" +
+      '<div class="promise">' + promises.map(function (p) { return '<div class="pm card">' + E(p[0], "mid") + "<b>" + p[1] + "</b><small>" + p[2] + "</small></div>"; }).join("") + "</div>" +
+      '<div class="sec-t"><h2>' + E("⏰", "xs") + " " + Z("用时管理", "Screen time") + "</h2></div>" +
+      '<div class="card set">' +
+        "<label>" + Z("今日已使用", "Used today") + "<b>" + (d.use || 0) + " " + Z("分钟", "min") + "</b></label>" +
+        "<label>" + Z("每日时长上限", "Daily limit") + '<select data-lim><option value="0">' + Z("不限制", "No limit") + '</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>' +
+        "<label>" + Z("每 20 分钟护眼休息", "Eye break every 20 min") + '<button class="switch ' + (st.eye !== false ? "on" : "") + '" data-eye></button></label>' +
+      "</div>" +
+      '<div class="sec-t"><h2>' + E("👑", "xs") + " " + Z("会员方案", "Plans") + '</h2><span class="chip">' + Z("预览：会员即将上线，目前全部内容免费开放", "Preview — all content is free for now") + "</span></div>" +
+      '<div class="plans">' + plans.map(function (p) { return '<div class="plan card ' + (p.hot ? "hot" : "") + '">' + (p.hot ? '<i class="tag">' + p.hot + "</i>" : "") + "<b>" + p.n + '</b><div class="price">' + p.p + "<small>" + p.per + "</small></div><ul>" + p.f.map(function (f) { return "<li>" + E("✅", "xs") + " " + f + "</li>"; }).join("") + '</ul><button class="btn ' + (p.hot ? "" : "ghost") + '" data-plan="' + p.id + '">' + (p.id === "free" ? Z("当前方案", "Current") : Z("7 天免费试用", "Start 7-day trial")) + "</button></div>"; }).join("") + "</div>" +
+      '<p class="muted small center">' + Z("订阅与支付需由家长在应用商店或官网完成，孩子端不会出现任何付款入口。", "Purchases are made by parents via the app store or website — never inside the kids' area.") + "</p>" +
+      "</section>";
+    var lim = $("[data-lim]", view); lim.value = String(st.limit || 0);
+    lim.onchange = function () { var v = +lim.value; parentGate(function () { st.limit = v; K.save(); K.toast(Z("已保存", "Saved")); }); lim.value = String(st.limit || 0); };
+    $("[data-eye]", view).onclick = function () { st.eye = st.eye === false; K.save(); vParents(); };
+    $$("[data-plan]", view).forEach(function (b) { b.onclick = function () { if (b.dataset.plan === "free") return; parentGate(function () { K.toast(Z("订阅即将开放，感谢支持！", "Subscriptions are coming soon — thank you!")); }); }; });
+  }
+
+  /* 用时统计 + 护眼休息 + 每日上限（只在页面可见且最近 2 分钟有操作时计时） */
+  (function guard() {
+    var last = Date.now(), run = 0, locked = false;
+    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { last = Date.now(); }, true); });
+    setInterval(function () {
+      if (document.hidden || Date.now() - last > 120000) { run = Math.max(0, run - 1); return; }
+      var d = K.today(); d.use = (d.use || 0) + 1; run++; K.save();
+      var lim = S.set.limit || 0;
+      if (lim && d.use >= lim && !locked) { locked = true; timeUp(); }
+      else if (S.set.eye !== false && run >= 20 && !locked) { run = 0; eyeBreak(); }
+    }, 60000);
+    function eyeBreak() {
+      Sound.stop(); window.Games && Games.stop();
+      var left = 20;
+      K.modal('<div class="eyeb">' + E("👀", "big flt") + "<h2>" + Z("休息一下眼睛吧", "Time for an eye break!") + "</h2><p>" + Z("看看窗外远处的东西 20 秒", "Look at something far away for 20 seconds") + '</p><div class="cd">20</div></div>', function (m) {
+        Sound.sayZh("休息一下眼睛吧", true);
+        var iv = setInterval(function () { left--; var c = m.querySelector(".cd"); if (c) c.textContent = left; if (left <= 0) { clearInterval(iv); Sound.fx("win"); m.close(); } }, 1000);
+      }, "eye");
+    }
+    function timeUp() {
+      Sound.stop(); window.Games && Games.stop();
+      var o = K.el('<div class="timeup"><div class="card">' + E("🌙", "big flt") + "<h2>" + Z("今天的学习时间到啦！", "That's all for today!") + "</h2><p>" + Z("你今天很棒，明天再来闯关吧～", "Great work today — see you tomorrow!") + '</p><button class="btn ghost" data-more>' + Z("家长：再加 10 分钟", "Parents: +10 minutes") + "</button></div></div>");
+      document.body.appendChild(o);
+      Sound.sayZh("今天的学习时间到啦！", true);
+      o.querySelector("[data-more]").onclick = function () { parentGate(function () { S.set.limit = (S.set.limit || 0) + 10; K.save(); o.remove(); locked = false; }); };
+    }
+  })();
 
   /* ================= 学习地图 ================= */
   function vMap() {
@@ -433,9 +511,10 @@
       "<label>" + T("unlockAll") + '<button class="switch ' + (st.unlockAll ? "on" : "") + '" data-sw="unlockAll"></button></label>' +
       '</div><div class="card"><h3>' + Z("AI 与语音服务状态", "AI & voice services") + "</h3>" +
       '<p>' + E(api.ai ? "✅" : "⚪", "xs") + " Claude " + Z("情景对话 / 作文批改", "chat & writing feedback") + "：" + (api.ai ? Z("已开启", "on") : Z("未连接（使用内置对话与规则批改）", "offline (built-in)")) + "</p>" +
-      "<p>" + E(api.tts ? "✅" : "⚪", "xs") + " Azure " + Z("神经语音（标准母语童声）", "neural voices") + "：" + (api.tts ? Z("已开启", "on") : Z("未连接（使用浏览器语音）", "offline (browser voice)")) + "</p>" +
+      "<p>" + E(Sound.libSize() ? "✅" : "⚪", "xs") + " " + Z("离线标准发音库", "Offline standard voice library") + "：" + Sound.libSize() + " " + Z("条神经语音（成人 / 童声，美式 / 英式 / 中文）", "neural clips (adult/kid, US/UK/Chinese)") + "</p>" +
+      "<p>" + E(api.tts ? "✅" : "⚪", "xs") + " Azure " + Z("神经语音（标准母语童声）", "neural voices") + "：" + (api.tts ? Z("已开启", "on") : Z("未连接（使用离线发音库）", "offline (voice library)")) + "</p>" +
       "<p>" + E(api.assess ? "✅" : "⚪", "xs") + " Azure " + Z("发音评测", "pronunciation scoring") + "：" + (api.assess ? Z("已开启", "on") : Z("未连接（使用浏览器识别打分）", "offline (browser recognition)")) + "</p>" +
-      '<p class="muted small">' + Z("所有学习数据只保存在本机浏览器。", "Progress is stored only in this browser.") + '</p><button class="btn ghost sm" data-reset>' + T("resetAll") + "</button></div>";
+      '<p class="muted small">' + Z("所有学习数据只保存在本机浏览器。", "Progress is stored only in this browser.") + '</p><button class="btn ghost sm" data-h="parents">' + E("🛡️", "xs") + " " + Z("家长中心：用时管理 / 会员", "Parents: screen time & plans") + '</button> <button class="btn ghost sm" data-reset>' + T("resetAll") + "</button></div>";
     $$("[data-s]", tb).forEach(function (s) { s.value = String(st[s.dataset.s]); s.onchange = function () { var v = s.value; st[s.dataset.s] = /^[\d.]+$/.test(v) ? +v : v; Sound.opts.lang = st.accent; Sound.opts.rate = st.rate; K.save(); renderTop(); if (s.dataset.s === "ui") vMe(); else Sound.say("Hello! This is how I sound."); }; });
     $$("[data-sw]", tb).forEach(function (b) {
       b.onclick = function () {
@@ -444,6 +523,7 @@
         if (k === "unlockAll" && !st[k]) parentGate(flip); else flip();
       };
     });
+    $$("[data-h]", tb).forEach(function (b) { b.onclick = function () { App.go(b.dataset.h); }; });
     $("[data-reset]", tb).onclick = function () { parentGate(function () { if (confirm(Z("确定清除所有学习数据？", "Erase all progress?"))) { K.reset(); location.hash = "onboard"; location.reload(); } }); };
   }
   function parentGate(ok) {

@@ -243,7 +243,7 @@ details.peek .passage { box-shadow: none; padding: 10px 0 0; background: none; f
 .cont .ctx b { font: 600 24px var(--en) }
 .cont .ctx small { font-weight: 600; opacity: .95 }
 .cont .go { width: 56px; height: 56px; border-radius: 50%; background: #fff; color: var(--a); display: grid; place-items: center; font-size: 24px; flex: none; animation: bounce 2s infinite }
-.tiles2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.tiles2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
 .tile2 { position: relative; display: grid; justify-items: center; gap: 2px; padding: 14px 8px; border-radius: 24px; background: var(--card); box-shadow: 0 6px 0 var(--line), var(--shadow); text-align: center }
 .tile2 small { color: var(--ink2); font-size: 13px; font-weight: 600 }
 .tile2 .dot { position: absolute; top: 8px; right: 10px; background: var(--red); color: #fff; font: 700 12px/22px var(--en); min-width: 22px; height: 22px; border-radius: 11px; font-style: normal }
@@ -295,7 +295,7 @@ details.peek .passage { box-shadow: none; padding: 10px 0 0; background: none; f
   .path::before { display: none }
   .node .disc { width: 66px; height: 66px } .node.n7 .disc { width: 66px; height: 66px; margin: 0 }
   .node:nth-child(even) { transform: translateY(14px) }
-  .tiles2 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .tiles2 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .gpick { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
   .hero { grid-template-columns: minmax(0, 1fr) }
   .stage3d { min-height: 300px }
@@ -340,3 +340,68 @@ details.peek .passage { box-shadow: none; padding: 10px 0 0; background: none; f
 .toast .emo.xs { width: 20px; height: 20px }
 @media (prefers-reduced-motion: reduce) { .emo.flt, .node.next .disc, .cont .go, .lpic { animation: none } }
 .bnav a span { font-size: 12px; line-height: 1.3; font-weight: 600 }
+
+/* 中文朗读提示 */
+.prompt h3 .zspk{margin-left:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:30px;height:30px;vertical-align:middle;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.prompt h3 .zspk:active{transform:scale(.9)}
+small.gloss[data-zsay]{cursor:pointer;text-decoration:underline dotted rgba(0,0,0,.25);text-underline-offset:3px}
+
+/* ============ 3D 游戏乐园 ============ */
+.tile2.hot { background: linear-gradient(160deg, #fff5d6, #ffe0f0); }
+.tile2.hot::after { content: "NEW"; position: absolute; top: 8px; right: 10px; font: 700 10px/18px var(--en); padding: 0 6px; border-radius: 9px; background: var(--pink); color: #fff }
+.trust { display: flex; align-items: center; gap: 14px; width: 100%; margin: 14px 0 0; padding: 14px 18px; text-align: left; border-radius: 22px; background: linear-gradient(120deg, #eafff6, #e7f3ff); color: #1d2348 }
+.trust span { flex: 1; display: grid } .trust small { color: #4c5a86; font-weight: 600 } .trust i { font: 700 26px var(--en); color: #8a94c0; font-style: normal }
+.ghub .ghead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-radius: 26px }
+.ghub h1 { margin: 0; font-size: 26px }
+.ggrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px }
+.gcardx { position: relative; display: grid; justify-items: center; gap: 4px; padding: 22px 10px 18px; border-radius: 28px; color: #1d2348;
+  background: radial-gradient(120% 90% at 50% 0%, #fff 0, var(--b) 55%, var(--a) 140%); box-shadow: 0 8px 0 color-mix(in srgb, var(--a) 70%, #000 8%), 0 14px 30px rgba(30, 40, 90, .14); transition: transform .15s }
+.gcardx:hover { transform: translateY(-4px) rotate(-1deg) } .gcardx:active { transform: translateY(4px); box-shadow: 0 3px 0 color-mix(in srgb, var(--a) 70%, #000 8%) }
+.gcardx .gic { width: 108px; height: 108px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .7); box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .05) }
+.gcardx .gic .emo.big { width: 84px; height: 84px; animation: gbob 2.4s ease-in-out infinite }
+.gcardx b { font-size: 19px } .gcardx small { color: #4c5a86; font-weight: 700 }
+.gcardx .gmeta { position: absolute; top: 12px; right: 14px; font: 700 12px var(--en); font-style: normal; background: #fff; border-radius: 10px; padding: 2px 8px; color: #5a6290 }
+@keyframes gbob { 50% { transform: translateY(-6px) rotate(4deg) } }
+@media (max-width: 760px) { .ggrid { grid-template-columns: repeat(2, minmax(0, 1fr)) } .gcardx .gic { width: 84px; height: 84px } .gcardx .gic .emo.big { width: 64px; height: 64px } }
+
+body[data-view=game] .bnav, body[data-view=game] header.top { display: none }
+body[data-view=game] main { padding: 0; max-width: none }
+.gwrap { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-rows: auto 1fr auto; background: radial-gradient(130% 90% at 50% 0%, #fff 0, var(--b) 45%, var(--a) 120%) }
+.ghud { display: flex; align-items: center; gap: 12px; padding: max(10px, env(safe-area-inset-top)) 14px 6px }
+.gx { width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .85); font: 700 20px var(--en); color: #5a6290; box-shadow: 0 4px 0 rgba(0, 0, 0, .08) }
+.gdots { flex: 1; display: flex; gap: 6px; justify-content: center } .gdots i { width: 26px; height: 10px; border-radius: 6px; background: rgba(255, 255, 255, .6) }
+.gdots i.on { background: #2fd39a } .gdots i.cur { background: #ffcf3a; box-shadow: 0 0 0 3px rgba(255, 207, 58, .35) }
+.gscore { min-width: 76px; padding: 8px 14px; border-radius: 22px; background: rgba(255, 255, 255, .85); font: 700 18px var(--en); color: #1d2348; text-align: center }
+.gstage { position: relative; min-height: 0 }
+.gstage .g3d { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; cursor: pointer }
+.gprompt { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%) scale(.9); opacity: 0; pointer-events: none; transition: .3s cubic-bezier(.2, 1.4, .4, 1) }
+.gprompt.show { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto }
+.gprompt.ontop { top: 14px; transform: translate(-50%, 0) scale(.9) } .gprompt.ontop.show { transform: translate(-50%, 0) scale(1); pointer-events: none }
+.gintro { display: grid; justify-items: center; gap: 6px; padding: 26px 30px; min-width: min(380px, 86vw); border-radius: 30px; background: rgba(255, 255, 255, .94); box-shadow: 0 18px 50px rgba(30, 40, 90, .22); text-align: center; color: #1d2348 }
+.gintro h2 { margin: 4px 0 0; font-size: 28px } .gintro p { margin: 0 0 10px; color: #4c5a86; font-weight: 600 }
+.gword { display: flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 24px; background: rgba(255, 255, 255, .95); box-shadow: 0 10px 30px rgba(30, 40, 90, .18); color: #1d2348; white-space: nowrap }
+.gword b { font: 700 30px var(--en) } .gword.big b { font-size: 40px } .gword small { color: #6a7299; font-weight: 700; font-size: 16px }
+.gword .spell { letter-spacing: 4px }
+.gfoot { display: flex; justify-content: center; padding: 8px 14px max(14px, env(safe-area-inset-bottom)) }
+.gbtn { display: flex; align-items: center; gap: 8px; padding: 10px 26px 10px 14px; border: 0; border-radius: 40px; background: #fff; color: #1d2348; font: 700 18px var(--body); box-shadow: 0 6px 0 rgba(0, 0, 0, .1) }
+.gbtn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, .1) }
+.gres { display: grid; justify-items: center; gap: 6px; text-align: center } .ganim { width: 120px; height: 120px }
+.gres .rstars span { font-size: 46px; color: #d8dcef; margin: 0 4px } .gres .rstars span.on { color: #ffcf3a; text-shadow: 0 3px 0 #e6a800 }
+.gres .rew { font: 700 18px var(--en) }
+
+/* ============ 家长中心 ============ */
+.parents .phero { display: flex; gap: 16px; align-items: center; padding: 20px 24px; border-radius: 26px; background: linear-gradient(120deg, #eafff6, #e7f3ff); color: #1d2348 }
+.parents .phero h1 { margin: 0 } .parents .phero .muted { color: #4c5a86 }
+.promise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px }
+.pm { display: grid; gap: 4px; padding: 16px; border-radius: 22px } .pm small { color: var(--ink2); font-weight: 600; line-height: 1.5 }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch }
+.plan { position: relative; display: grid; gap: 8px; align-content: start; padding: 22px 20px; border-radius: 26px }
+.plan.hot { box-shadow: 0 0 0 3px var(--sun), var(--shadow); background: linear-gradient(180deg, #fffaf0, var(--card) 40%) }
+.plan .tag { position: absolute; top: -12px; right: 18px; background: var(--pink); color: #fff; font: 700 13px/26px var(--body); padding: 0 12px; border-radius: 13px; font-style: normal }
+.plan .price { font: 700 34px var(--en) } .plan .price small { font-size: 15px; color: var(--ink2) }
+.plan ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; font-weight: 600 }
+.plan .btn { margin-top: auto }
+@media (max-width: 760px) { .promise, .plans { grid-template-columns: 1fr } }
+.eyeb { display: grid; justify-items: center; text-align: center } .eyeb .cd { font: 700 64px var(--en); color: var(--mint) }
+.timeup { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(18, 24, 69, .75); backdrop-filter: blur(8px) }
+.timeup .card { display: grid; justify-items: center; gap: 6px; padding: 30px 34px; border-radius: 30px; text-align: center; max-width: 88vw }

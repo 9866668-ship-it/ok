@@ -17,7 +17,7 @@ EP.grade({ id: 2, name: { zh: "二年级", en: "Grade 2" }, stage: "start", plan
     r: ["Breakfast Time", "It's seven o'clock. It's time for breakfast. I have an egg, some bread and some milk. My dad has noodles. We are full and happy.", [["What does the writer drink?", ["milk", "juice", "water"], 0], ["What does dad have?", ["noodles", "rice", "cake"], 0]]],
     x: ["写一写你的早餐", "I have ___ for breakfast.|I like ___.", "I have an egg and some milk for breakfast. I like bread."] },
 
-  { t: "Clothes", z: "衣服", w: "shirt|衬衫|👕;dress|连衣裙|👗;hat|帽子|👒;cap|鸭舌帽|🧢;shoes|鞋子|👟;socks|袜子|🧦;coat|外套|🧥;skirt|短裙|🩱;pants|裤子|👖;scarf|围巾|🧣",
+  { t: "Clothes", z: "衣服", w: "shirt|衬衫|👕;dress|连衣裙|👗;hat|帽子|👒;cap|鸭舌帽|🧢;shoes|鞋子|👟;socks|袜子|🧦;coat|外套|🧥;skirt|短裙|x-skirt;pants|裤子|👖;scarf|围巾|🧣",
     s: [["Put on your coat.", "穿上你的外套。"], ["I like your dress.", "我喜欢你的连衣裙。"], ["These are my shoes.", "这些是我的鞋子。"], ["Take off your hat.", "摘下你的帽子。"]],
     d: ["emma", [["A", "It's cold. Put on your coat.", "天冷了，穿上外套。"], ["B", "OK. Where is my scarf?", "好的。我的围巾在哪里？"], ["A", "It's on the chair.", "在椅子上。"], ["B", "Thank you. I like your hat!", "谢谢。我喜欢你的帽子！"], ["A", "Thanks! It's new.", "谢谢！是新的。"], ["B", "It's very nice.", "非常好看。"]]],
     g: ["This is my … / These are my …", "句型：单数和复数", ["一件：This is my shirt.", "成双或多件：These are my shoes.", "穿上 put on，脱下 take off", "shoes, socks, pants 通常用复数"],

@@ -37,7 +37,7 @@
     streak: 0, lastDay: "", bestStreak: 0, shields: 0,
     done: {}, nodeAcc: {}, srs: {}, wrong: {}, skill: {}, cnt: {}, days: {}, badges: {}, talks: {},
     owned: ["sky", "none"], skin: "sky", acc: "none", friend: "lily",
-    set: { ui: "zh", accent: "en-US", rate: 1, sfx: true, goal: 30, unlockAll: false, voiceMode: "auto", native: "Chinese" }
+    set: { ui: "zh", accent: "en-US", rate: 1, sfx: true, goal: 30, unlockAll: false, voiceMode: "auto", native: "Chinese", limit: 0, eye: true }
   };
   var S;
   K.load = function () {
@@ -58,7 +58,7 @@
   /* ================= 界面多语言 ================= */
   var I18N = {
     zh: {
-      home: "首页", map: "学习地图", talk: "外教伙伴", review: "复习", me: "我的", parent: "家长", shop: "装扮", badges: "成就",
+      home: "首页", map: "学习地图", talk: "外教伙伴", games: "游戏", review: "复习", me: "我的", parent: "家长", shop: "装扮", badges: "成就",
       start: "开始", cont: "继续学习", next: "下一题", check: "检查", skip: "跳过", again: "再来一次", close: "关闭", ok: "好的", back: "返回",
       locked: "完成上一关后解锁", unitTest: "单元测验", pass: "通过", passNeed: "正确率达到 70% 解锁下一单元",
       right: ["太棒了！", "答对啦！", "Excellent!", "真厉害！", "Great job!", "Perfect!"], wrong: "再想想～正确答案是：",
@@ -74,7 +74,7 @@
       friendsTitle: "我的外国小伙伴", friendsSub: "每位小伙伴都有标准的母语口音，陪你练习真实对话", chatWith: "和 TA 聊天", from: "来自"
     },
     en: {
-      home: "Home", map: "Learn", talk: "Friends", review: "Review", me: "Me", parent: "Parents", shop: "Closet", badges: "Badges",
+      home: "Home", map: "Learn", talk: "Friends", games: "Games", review: "Review", me: "Me", parent: "Parents", shop: "Closet", badges: "Badges",
       start: "Start", cont: "Continue", next: "Next", check: "Check", skip: "Skip", again: "Try again", close: "Close", ok: "OK", back: "Back",
       locked: "Finish the previous step to unlock", unitTest: "Unit test", pass: "Passed", passNeed: "Score 70% to unlock the next unit",
       right: ["Awesome!", "Correct!", "Excellent!", "Amazing!", "Great job!", "Perfect!"], wrong: "Not quite. The answer is:",
@@ -221,6 +221,13 @@
     e.stopPropagation();
     b.classList.remove("ping"); void b.offsetWidth; b.classList.add("ping");
     Sound.say(b.dataset.say, { char: b.dataset.char ? K.char(b.dataset.char) : null, slow: b.hasAttribute("data-slow") });
+  }, true);
+  /* 中文朗读：data-zsay="中文" [data-kid] */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-zsay]");
+    if (!b) return;
+    e.stopPropagation();
+    Sound.sayZh(b.dataset.zsay, b.hasAttribute("data-kid"));
   }, true);
   K.spk = function (text, ch, cls) { return '<button class="spk ' + (cls || "") + '" data-say="' + K.esc(text) + '"' + (ch ? ' data-char="' + ch + '"' : "") + ' aria-label="play">' + K.E("🔊") + "</button>"; };
   K.slowSpk = function (text, ch) { return '<button class="spk slow" data-slow data-say="' + K.esc(text) + '"' + (ch ? ' data-char="' + ch + '"' : "") + ' aria-label="slow">' + K.E("🐢") + "</button>"; };

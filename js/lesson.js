@@ -212,8 +212,11 @@
   /* ================= 题型渲染 ================= */
   var R = {};
   function img(it, cls) { return E(it.e, cls || "big"); }
-  function gloss(z) { return K.zhOn() && z ? '<small class="gloss">' + esc(z) + "</small>" : ""; }
-  function prompt(title, sub) { return '<div class="prompt"><h3>' + title + "</h3>" + (sub ? "<p>" + sub + "</p>" : "") + "</div>"; }
+  function gloss(z) { return K.zhOn() && z ? '<small class="gloss" data-zsay="' + esc(z) + '" title="听中文">' + esc(z) + "</small>" : ""; }
+  function prompt(title, sub) {
+    var zbtn = K.zhOn() && /[\u4e00-\u9fff]/.test(title) ? '<button class="zspk" data-zsay="' + esc(title) + '" data-kid aria-label="听中文提示">' + E("🔈", "xs") + "</button>" : "";
+    return '<div class="prompt"><h3>' + title + zbtn + "</h3>" + (sub ? "<p>" + sub + "</p>" : "") + "</div>";
+  }
   function Z(zh, en) { return K.zhOn() ? zh : en; }
 
   /* --- 学词卡 --- */

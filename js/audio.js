@@ -53,6 +53,43 @@
     return p;
   }
 
+  /* ---------- 离线标准发音库（audio/<声音>/<hash>.mp3，见 tools/gen-audio.py） ---------- */
+  var LIB = window.AUDIO_LIB || {};
+  A.key = function (s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ("0000000" + h.toString(16)).slice(-8); };
+  function nt(t) { return String(t).replace(/\s+/g, " ").trim(); }
+  function roleOf(ch) {
+    if (!ch) return null; if (typeof ch === "string") return ch;
+    var C = (window.EP && EP.chars) || {}; for (var k in C) if (C[k] === ch || C[k].name === ch.name) return k; return null;
+  }
+  function find(role, t) { var k = A.key(role + "|" + t); return LIB[role] && LIB[role][k] != null ? { url: "audio/" + role + "/" + k + ".mp3", d: LIB[role][k] } : null; }
+  /* 找到一组能完整读出 text 的音频（同一个声音），优先指定角色 */
+  A.lookup = function (text, role) {
+    var t = nt(text); if (!t) return null;
+    var roles = [role].concat(Object.keys(LIB)).filter(function (r, i, a) { return r && r !== "zh" && r !== "zhkid" && a.indexOf(r) === i; });
+    var pieces = t.match(/[^.!?]+[.!?]+["')]*|[^.!?]+$/g) || [t];
+    pieces = pieces.map(nt).filter(Boolean);
+    for (var i = 0; i < roles.length; i++) {
+      var one = find(roles[i], t); if (one) return [one];
+      if (pieces.length > 1) { var seq = pieces.map(function (p) { return find(roles[i], p); }); if (seq.every(Boolean)) return seq; }
+    }
+    return null;
+  };
+  A.libSize = function () { var n = 0; for (var k in LIB) n += Object.keys(LIB[k]).length; return n; };
+  function playSeq(seq, o, fin, token, onfail) {
+    var i = 0;
+    function next() {
+      if (playing !== token) return;
+      if (i >= seq.length) return fin();
+      player.src = seq[i++].url;
+      player.playbackRate = o.slow ? 0.72 : (A.opts.rate || 1);
+      try { player.preservesPitch = true; player.webkitPreservesPitch = true; } catch (e) {}
+      player.onended = function () { setTimeout(next, 90); };
+      player.onerror = onfail;
+      var pr = player.play(); if (pr && pr.catch) pr.catch(onfail);
+    }
+    next();
+  }
+
   /* text: 英文；o: { char, slow, onend, onword } */
   A.say = function (text, o) {
     o = o || {};
@@ -60,16 +97,32 @@
     A.stop();
     var token = {}; playing = token;
     var done = false, fin = function () { if (!done) { done = true; o.onend && o.onend(); } };
-    var talkFor = Math.min(7, 0.5 + text.length * 0.065 / (o.slow ? 0.7 : 1));
+    var role = roleOf(o.char) || (o.char ? null : "momo");
+    var seq = A.opts.voiceMode === "browser" ? null : A.lookup(text, role);
+    var dur = seq ? seq.reduce(function (a, x) { return a + x.d; }, 0) : text.length * 0.065;
+    var talkFor = Math.min(9, 0.4 + dur / (o.slow ? 0.72 : 1));
     window.Momo3D && !o.char && Momo3D.talk(talkFor);
     A.onTalk && A.onTalk(o.char, talkFor);
-    if (A.api.tts && A.opts.voiceMode !== "browser") {
+    var useNeural = A.api.tts && A.opts.voiceMode !== "browser" && A.opts.voiceMode !== "library";
+    var fallback = function () { if (playing !== token) return; if (useNeural) neuralSay(); else browserSay(text, o, fin); };
+    function neuralSay() {
       neural(text, o).then(function (url) {
         if (playing !== token) return;
-        player.src = url; player.onended = fin; player.onerror = function () { browserSay(text, o, fin); };
+        player.src = url; player.playbackRate = 1; player.onended = fin; player.onerror = function () { browserSay(text, o, fin); };
         var pr = player.play(); if (pr && pr.catch) pr.catch(function () { browserSay(text, o, fin); });
       }).catch(function () { if (playing === token) browserSay(text, o, fin); });
-    } else browserSay(text, o, fin);
+    }
+    // 服务器配置了 Azure（真人童声）时优先用它；否则用离线标准发音库；都没有才用浏览器语音
+    if (useNeural && !(seq && A.opts.voiceMode === "library")) neuralSay();
+    else if (seq) playSeq(seq, o, fin, token, function () { if (playing === token) { useNeural ? neuralSay() : browserSay(text, o, fin); } });
+    else fallback();
+  };
+  /* 中文朗读（释义 / 指令）：kid=true 用中文童声 */
+  A.sayZh = function (text, kid, onend) {
+    text = nt(text); A.stop(); var token = {}; playing = token;
+    var hit = find(kid ? "zhkid" : "zh", text) || find(kid ? "zh" : "zhkid", text);
+    if (hit) playSeq([hit], {}, function () { onend && onend(); }, token, function () { A.sayNative(text, "zh-CN"); });
+    else A.sayNative(text, "zh-CN");
   };
   function browserSay(text, o, fin) {
     if (!synth) { setTimeout(fin, 400); return; }

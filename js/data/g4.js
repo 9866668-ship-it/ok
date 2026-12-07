@@ -17,7 +17,7 @@ EP.grade({ id: 4, name: { zh: "四年级", en: "Grade 4" }, stage: "base", plane
     r: ["My Bedroom", "This is my bedroom. It's not big, but I like it. My bed is near the window. There is a shelf on the wall. My books and toys are on the shelf. My schoolbag is under the desk. I can see the moon from my bed at night.", [["Where is the bed?", ["near the window", "under the desk", "on the wall"], 0], ["What is on the shelf?", ["books and toys", "a schoolbag", "a mirror"], 0], ["What can the writer see at night?", ["the moon", "the sun", "a bird"], 0]]],
     x: ["描述你的卧室", "This is my bedroom.|My ___ is ___ the ___.|There is ___.", "This is my bedroom. My bed is near the window. There is a desk in it."] },
 
-  { t: "Days of the Week", z: "一周七天", w: "Monday|星期一|1️⃣;Tuesday|星期二|2️⃣;Wednesday|星期三|3️⃣;Thursday|星期四|4️⃣;Friday|星期五|5️⃣;Saturday|星期六|6️⃣;Sunday|星期日|☀️;weekend|周末|🎉;today|今天|📅;class|课|🏫",
+  { t: "Days of the Week", z: "一周七天", w: "Monday|星期一|x-mon;Tuesday|星期二|x-tue;Wednesday|星期三|x-wed;Thursday|星期四|x-thu;Friday|星期五|x-fri;Saturday|星期六|x-sat;Sunday|星期日|x-sun;weekend|周末|🎉;today|今天|📅;class|课|🏫",
     s: [["What day is it today?", "今天星期几？"], ["It's Wednesday.", "今天星期三。"], ["What do you have on Mondays?", "你周一有什么课？"], ["We have English and maths.", "我们有英语课和数学课。"]],
     d: ["oliver", [["A", "What day is it today?", "今天星期几？"], ["B", "It's Friday!", "星期五！"], ["A", "Great! What do you do at the weekend?", "太好了！你周末做什么？"], ["B", "I play football on Saturdays.", "我每周六踢足球。"], ["A", "Me too! Let's play together.", "我也是！一起踢吧。"], ["B", "See you on Saturday!", "周六见！"]]],
     g: ["on + 星期 / 一般现在时（习惯）", "句型：每周的安排", ["星期首字母必须大写：Monday", "在星期几用 on：on Monday, on Saturdays（每周六）", "问星期：What day is it today?", "表达习惯：I play football on Saturdays."],

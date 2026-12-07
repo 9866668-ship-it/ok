@@ -221,7 +221,7 @@ async function apiAssess(req, url) {
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json", ".ico": "image/x-icon",
   ".mp3": "audio/mpeg", ".webmanifest": "application/manifest+json", ".txt": "text/plain; charset=utf-8" };
-const PUBLIC = new Set(["index.html", "css", "js", "img", "vendor", "manifest.webmanifest", "LICENSE-ASSETS.txt"]);
+const PUBLIC = new Set(["index.html", "css", "js", "img", "audio", "vendor", "manifest.webmanifest", "LICENSE-ASSETS.txt"]);
 
 function serveStatic(req, res, url) {
   let rel = decodeURIComponent(url.pathname).replace(/^\/+/, "") || "index.html";

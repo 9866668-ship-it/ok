@@ -12,7 +12,22 @@ npm start                 # → http://localhost:8787
 npm run smoke             # 另开一个终端：一键自检 Claude / Azure 是否跑通
 ```
 
-不配置任何密钥也能完整使用（自动降级为浏览器朗读 / 识别、内置对话与规则批改）。也可以直接用任意静态服务器打开 `index.html`。
+不配置任何密钥也能完整使用：朗读用**离线标准发音库**（`audio/`，见下文），对话 / 批改用内置引擎，发音打分用浏览器识别。也可以直接用任意静态服务器打开 `index.html`，或发布到 GitHub Pages：`bash tools/deploy-pages.sh`。
+
+### 标准发音库（离线、无需密钥）
+
+`audio/` 里预先生成了全部课程朗读（约 6,700 条）：
+
+| 声音 | 用在哪里 | 模型 / 音色 |
+| --- | --- | --- |
+| 成人标准音（Ms. Brown） | 全部单词与短语、阅读全文、写作范文 | Kokoro-82M `af_heart`（美式） |
+| 6 位外国小伙伴童声 | 句子、对话、表扬 | Kokoro 美式 / 英式音色 + 轻度升调（实测基频 220–260 Hz） |
+| Momo | 吉祥物台词、游戏指令 | `af_heart` 升调 |
+| 中文成人 / 中文童声 | 词义朗读、低年级题目指令 | Kokoro v1.1-zh `zf_032` / `zf_072` |
+
+质检：每条音频都用离线语音识别（Whisper base.en / Paraformer-zh）回听比对，识别不一致会自动换语速重生成，仍有疑问的写在 `tools/audio-qa.json`（多为数字写法如 “7” vs “seven” 的误报）。
+重新生成：`node tools/collect-speech.cjs && python tools/gen-audio.py --models <模型目录>`（模型来自 kokoro-onnx 与 sherpa-onnx 的 GitHub Releases）。
+配置了 Azure 时，服务器会优先使用 Azure 的**真人童声**神经语音（en-US-AnaNeural、en-GB-MaisieNeural 等），离线库作为兜底。
 
 ### 接通 AI 能力（推荐）
 
@@ -64,12 +79,21 @@ npm run smoke             # 另开一个终端：一键自检 Claude / Azure 是
 | Kai 👦🏽 | 澳大利亚 · 悉尼 | en-AU-WilliamNeural（升调） |
 | Ms. Brown 👩🏼‍🏫 | 英语老师 | en-US-JennyNeural |
 
+## 3D 游戏乐园
+
+用本年级学过的单词出题，4 款 Three.js 3D 小游戏，轻触即可、没有倒计时压力，答错两次自动给提示：
+🎈 气球大作战（听音戳气球）· 🐹 地鼠乐园（看词敲地鼠）· 🧱 字母积木（看图听音拼单词）· 🃏 记忆翻翻乐（图片和单词配对）。
+
 ## 让孩子愿意天天来
 
 3D 吉祥物 Momo（Three.js，会眨眼、跳舞、换装）· 全部图标使用 Microsoft Fluent 3D Emoji · 每日 XP 目标环 · 连续天数与连胜护盾 ·
 金币装扮小屋 · 15 枚成就徽章 · 结算动画与彩带 · 首次引导 + 2 分钟自适应水平测试。
 
-## 家长中心（我的 → 学习报告 / 设置）
+## 家长中心（首页“家长放心” / 我的 → 设置）
+
+安全承诺（零广告、零外链、不和陌生人聊天、AI 儿童安全规则、数据只存本机）· 每日时长上限（到时锁屏，家长算术验证可延长）· 每 20 分钟护眼休息 · 会员方案预览（不在孩子端收款）。
+
+## 学习报告（我的 → 学习报告 / 设置）
 
 学习时长、已学 / 已掌握单词、六维能力雷达（认 / 听 / 说 / 读 / 写 / 语法）、近 7 天经验、各年级进度、学习建议、一键复制报告；
 界面语言、美式 / 英式口音、语速、每日目标、音效；“解锁全部关卡”与“清除数据”需家长算术验证。学习数据只保存在本机浏览器。
@@ -84,12 +108,18 @@ js/data/core.js         课程框架、阶段、外国小伙伴配置
 js/data/g1.js … g9.js   各年级课程（紧凑格式，见 core.js 顶部注释）
 js/core.js              存档、多语言、解锁规则、SRS、奖励、3D 图标
 js/lesson.js            课程编排 + 播放器 + 19 种题型
+js/games.js             3D 游戏乐园（4 款 Three.js 小游戏）
+js/audio-lib.js         离线标准发音库索引（tools/gen-audio.py 生成）
+audio/<声音>/<hash>.mp3 离线标准发音库
 js/app.js               首页、地图、外教伙伴、复习、我的、引导与水平测试
 js/audio.js             神经语音 / 浏览器语音、16k WAV 录音、发音评测、音效
 js/mascot3d.js          3D 吉祥物 Momo
-img/e, img/anim         Fluent Emoji 3D 图片（MIT，见 LICENSE-ASSETS.txt）
+img/e, img/anim         Fluent Emoji 3D 图片（MIT，见 LICENSE-ASSETS.txt）；x-*.webp 为自制 3D 图
 tools/build-emoji.cjs   扫描课程中的 emoji 并打包成图片
 tools/smoke.js          API 自检
+tools/collect-speech.cjs, gen-audio.py   发音库：收集文本 → 神经语音合成 + 语音识别质检
+tools/render-3d/        自制 3D 图（课桌、黑板、裙子、数字 11–20、星期）渲染器
+tools/deploy-pages.sh   发布到 GitHub Pages
 ```
 
 ## 扩展课程

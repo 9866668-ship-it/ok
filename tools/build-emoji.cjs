@@ -39,7 +39,9 @@ for (const e of found) {
   map[e] = hit;
   fs.copyFileSync(path.join(src, hit + ".webp"), path.join(outDir, hit + ".webp"));
 }
+// 自制 3D 图（tools/render-3d 渲染，img/e/x-*.webp）：课程数据里直接写 "x-名字"
+for (const f of fs.readdirSync(outDir)) if (/^x-[a-z0-9-]+\.webp$/.test(f)) map[f.slice(0, -5)] = f.slice(0, -5);
 fs.writeFileSync(path.join(root, "js/emoji-map.js"),
-  "/* 自动生成：node tools/build-emoji.cjs。emoji → img/e/<file>.webp（Fluent Emoji 3D, MIT） */\nwindow.EMOJI_MAP=" + JSON.stringify(map) + ";\n");
+  "/* 自动生成：node tools/build-emoji.cjs。emoji → img/e/<file>.webp（Fluent Emoji 3D, MIT；x-* 为自制 3D 图） */\nwindow.EMOJI_MAP=" + JSON.stringify(map) + ";\n");
 console.log(`emoji: ${found.size}, mapped: ${Object.keys(map).length}, missing: ${miss.length}`);
 if (miss.length) console.log(miss.join("\n"));
