@@ -1,0 +1,65 @@
+/* 智见未来 · 共用主题:近黑 + 香槟金 + 发丝线;动效统一在这里 */
+:root{
+  color-scheme:dark;
+  --ink:#09090b; --ink2:#111114; --ink3:#18181c; --line:rgba(236,224,196,.13); --line2:rgba(236,224,196,.24);
+  --gold:#d9bb7c; --gold-hi:#f1dfb0; --gold-dim:#8b7549; --text:#eee9de; --mute:#8a8780; --faint:#5d5a55;
+  --up:#86b79b; --down:#c47b72;
+  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+  --num:"Cormorant Garamond","Noto Serif SC",Georgia,serif;
+  --sans:-apple-system,"PingFang SC","Noto Sans SC","Helvetica Neue",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--ink);color:var(--text);font-family:var(--sans)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.phone{max-width:430px;min-height:100vh;margin:0 auto;position:relative;overflow:hidden;
+  background:radial-gradient(80% 30% at 50% 0,rgba(217,187,124,.08),transparent 70%),var(--ink);
+  padding:calc(env(safe-area-inset-top) + 16px) 22px 130px}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:38px}
+.back{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--text);transition:.25s var(--ease)}
+.back:active{transform:scale(.92);border-color:var(--gold)}
+.back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.online{font-size:11px;color:var(--mute);letter-spacing:.14em}
+.online b{font-family:var(--num);font-size:15px;color:var(--text);margin:0 4px;letter-spacing:.04em}
+.online i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--up);margin-left:6px;vertical-align:1px;animation:ping 2.2s infinite}
+h2.title{font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:.12em;margin-top:18px}
+.lead{font-size:12.5px;color:var(--mute);letter-spacing:.06em;margin-top:8px;line-height:1.7}
+.demo{font-size:10px;color:var(--faint);letter-spacing:.06em;text-align:center;margin-top:18px}
+.gold{color:var(--gold)}
+.num{font-family:var(--num);font-variant-numeric:lining-nums tabular-nums;font-weight:600}
+
+/* 入场与反馈动效 */
+.rise{animation:rise .75s var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(134,183,155,.6)}70%,100%{box-shadow:0 0 0 7px rgba(134,183,155,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sheen{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(260%) skewX(-18deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+
+/* 主按钮:香槟金 + 周期性流光 */
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:0;border-radius:14px;padding:17px;
+  background:linear-gradient(180deg,#e4c98c,#d0ae6a);color:#17120a;font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.42em;text-indent:.42em;cursor:pointer;
+  transition:transform .25s var(--ease),filter .25s;box-shadow:0 10px 30px -10px rgba(217,187,124,.5)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen 3.8s ease-in-out infinite 1s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{filter:grayscale(1) brightness(.5);box-shadow:none;cursor:not-allowed}
+.btn:disabled::after{display:none}
+.btn:focus-visible,.ghost:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.ghost{border:1px solid var(--line2);background:none;color:var(--text);border-radius:14px;padding:16px;font-size:14px;letter-spacing:.2em;cursor:pointer;transition:.25s var(--ease)}
+.ghost:active{transform:scale(.97);border-color:var(--gold)}
+
+/* 底部导航 */
+nav.tab{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:5;background:rgba(9,9,11,.92);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:12px 0 calc(env(safe-area-inset-bottom) + 10px)}
+nav.tab a{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.12em;color:var(--mute);transition:color .25s}
+nav.tab a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+nav.tab a:active svg{transform:scale(.85)}
+nav.tab a.on{color:var(--gold)}
+nav.tab a.on svg{filter:drop-shadow(0 0 6px rgba(217,187,124,.55))}
+nav.tab a.on::after{content:"";width:3px;height:3px;border-radius:50%;background:var(--gold);margin-top:-2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

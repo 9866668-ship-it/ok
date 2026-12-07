@@ -3,176 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>智见未来 · 分析等待页 + 结果揭晓 v1</title>
+<title>智见未来 · 分析</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{--bg:#07050d;--card:#13101c;--line:rgba(255,255,255,.09);--gold:#e8c675;--gold2:#b8903f;--violet:#b58cf0;--text:#f4f1fa;--mute:#9a93ab;--win:#5fd39a}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#000;color:var(--text);font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
-.phone{max-width:430px;min-height:100vh;margin:0 auto;position:relative;overflow:hidden;background:radial-gradient(100% 50% at 50% 40%,#1a1030,var(--bg) 70%);padding:calc(env(safe-area-inset-top) + 14px) 18px 24px;display:flex;flex-direction:column}
-.top{display:flex;justify-content:space-between;align-items:center}
-.ico{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:#0d0a14;font-size:15px}
-.status{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
-.status i{width:7px;height:7px;border-radius:50%;background:var(--win);animation:b 1.2s infinite}
-@keyframes b{50%{opacity:.25}}
-.meta{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
-.vs{font-size:22px;font-weight:800;text-align:center;margin-top:6px}
-.vs em{color:var(--gold);font-style:italic;margin:0 8px}
-.stage{position:relative;width:100%;max-width:360px;aspect-ratio:1;margin:8px auto 0}
-.stage svg.lines{position:absolute;inset:0;width:100%;height:100%}
-.stage svg.lines line{stroke:rgba(255,255,255,.07);stroke-width:1}
-.stage svg.lines line.on{stroke:var(--gold);stroke-width:1.5;opacity:.7}
-.core{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle at 38% 32%,#fbe9b4,#d9a94f 60%,#8a6420);box-shadow:0 0 40px rgba(232,198,117,.35);display:grid;place-items:center;animation:pulse 2.4s ease-in-out infinite}
-.core::after{content:"";width:34%;aspect-ratio:1;background:#07050d;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
-.core span{position:absolute;bottom:-20px;font-size:11px;color:var(--gold)}
-@keyframes pulse{50%{box-shadow:0 0 60px rgba(232,198,117,.55)}}
-.node{position:absolute;width:15.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-size:11px;
-  border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);color:color-mix(in srgb,var(--c) 55%,#6a6478);background:#0d0a14;transition:.4s}
-.node.run{color:#fff;border-color:var(--c);box-shadow:0 0 18px var(--c);animation:pulse2 .9s infinite}
-.node.done{color:#111;background:var(--c);border-color:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
-@keyframes pulse2{50%{transform:translate(-50%,-50%) scale(1.12)}}
-.feed{margin-top:22px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;height:150px;overflow:hidden;position:relative}
-.feed::after{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:linear-gradient(var(--card),transparent);pointer-events:none}
-.feed .in{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}
-.ln{font-size:13px;line-height:1.5;animation:up .4s both}
-.ln b{color:var(--gold);margin-right:6px}
-.ln.dim{opacity:.55}
-@keyframes up{from{opacity:0;transform:translateY(8px)}}
-@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.prog{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--mute)}
-.track{flex:1;height:6px;border-radius:3px;background:#241d33;overflow:hidden}
-.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .5s}
-.foot{text-align:center;font-size:11.5px;color:#7d7590;margin-top:12px}
-.demo{font-size:10.5px;color:#7d7590;text-align:center;margin-top:8px}
+.phone{padding-bottom:30px;display:flex;flex-direction:column;min-height:100vh}
+.st{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);letter-spacing:.14em}
+.st i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:ping2 1.4s infinite}
+@keyframes ping2{0%{box-shadow:0 0 0 0 rgba(217,187,124,.7)}100%{box-shadow:0 0 0 8px rgba(217,187,124,0)}}
+.cnt{font-family:var(--num);font-size:15px;color:var(--gold);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.vs{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.08em;text-align:center;margin-top:18px}
+.vs em{font-style:normal;font-family:var(--num);color:var(--gold);font-size:15px;margin:0 12px;letter-spacing:.2em}
+.meta{text-align:center;font-size:11px;color:var(--mute);margin-top:6px;letter-spacing:.1em}
+.stage{width:100%;max-width:368px;aspect-ratio:1;margin:6px auto 0}
+.stage svg{width:100%;height:100%;overflow:visible}
+.ring0{fill:none;stroke:var(--line2);stroke-width:.7}
+.beam{stroke:var(--gold);stroke-width:1.2;stroke-dasharray:4 7;opacity:0;animation:flow .7s linear infinite}
+.beam.on{opacity:.9}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.nd circle.c{fill:var(--ink);stroke:var(--line2);stroke-width:1;transition:.5s var(--ease)}
+.nd text{fill:var(--faint);font-family:var(--serif);font-size:11px;font-weight:500;text-anchor:middle;dominant-baseline:central;transition:.4s;letter-spacing:.05em}
+.nd .pulse{fill:none;stroke:var(--gold);stroke-width:1;opacity:0}
+.nd.run circle.c{stroke:var(--gold);fill:rgba(217,187,124,.12)}
+.nd.run text{fill:var(--gold-hi)}
+.nd.run .pulse{animation:pulse 1.1s ease-out infinite}
+@keyframes pulse{0%{opacity:.9;r:19}100%{opacity:0;r:34}}
+.nd.done circle.c{stroke:var(--gold-dim);fill:rgba(217,187,124,.9)}
+.nd.done text{fill:#17120a;font-weight:700}
+.core{transform-origin:170px 170px;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.04)}}
+.pg{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;transform:rotate(-90deg);transform-origin:170px 170px;transition:stroke-dashoffset .8s var(--ease)}
+.feed{margin-top:8px;min-height:116px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;mask-image:linear-gradient(transparent,#000 40%)}
+.ln{display:flex;gap:12px;font-size:13px;line-height:1.6;color:var(--mute);animation:rise .5s var(--ease)}
+.ln b{flex:none;font-family:var(--serif);color:var(--gold);letter-spacing:.1em;font-weight:700;min-width:30px}
+.ln.new{color:var(--text)}
+.ln .cur::after{content:"";display:inline-block;width:1.5px;height:13px;background:var(--gold);margin-left:2px;vertical-align:-2px;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.pr{margin-top:16px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.pr i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--gold-dim),var(--gold-hi));transition:width .6s var(--ease)}
+.pm{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);letter-spacing:.1em;margin-top:10px}
+.pm b{font-family:var(--num);font-size:14px;color:var(--text)}
 
-/* result */
-.result{position:absolute;inset:0;background:#07050d;padding:calc(env(safe-area-inset-top) + 14px) 18px 24px;display:none;flex-direction:column;overflow-y:auto}
-.result.show{display:flex;animation:fade .6s}
-@keyframes fade{from{opacity:0}}
-.flash{position:absolute;inset:0;background:radial-gradient(circle,rgba(232,198,117,.6),transparent 60%);opacity:0;pointer-events:none}
-.flash.go{animation:fl 1.1s}
-@keyframes fl{0%{opacity:0;transform:scale(.4)}30%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
-.rh{text-align:center;margin-top:14px;color:var(--gold);font-size:13px;letter-spacing:4px}
-.score{font-size:68px;font-weight:800;text-align:center;line-height:1.1;margin-top:6px;background:linear-gradient(#fbe9b4,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-.teams{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-top:4px}
-.consensus{margin-top:16px;padding:12px;border-radius:14px;border:1px solid rgba(232,198,117,.3);background:rgba(232,198,117,.07);display:flex;justify-content:space-between;align-items:center;font-size:13px}
-.consensus b{font-size:22px;color:var(--gold)}
-.mk{margin-top:12px;display:grid;gap:10px}
-.pk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;opacity:0;animation:pop .5s forwards}
-.pk .a{display:flex;justify-content:space-between;align-items:center}
-.pk .a small{color:var(--mute);font-size:12px}
-.pk .a b{font-size:17px;color:var(--violet)}
-.pk .c{height:8px;border-radius:4px;background:#241d33;margin-top:10px;overflow:hidden}
-.pk .c i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:4px;width:0;transition:width 1s .4s}
-.pk .n{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:6px}
-.votes{display:flex;gap:3px;margin-top:8px}
-.votes span{flex:1;height:5px;border-radius:2px;background:#241d33}
-.votes span.y{background:var(--gold)}
-.btns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}
-.btn{border:1px solid var(--line);background:#0d0a14;color:var(--text);border-radius:14px;padding:14px;font-size:14px;font-weight:600;cursor:pointer}
-.btn.pri{border:0;background:linear-gradient(#e6d2fb,#a67be0);color:#1a0f2e}
-.note{font-size:11px;color:#7d7590;text-align:center;margin-top:12px;line-height:1.6}
-.poster{margin-top:14px;display:none;border:1px solid rgba(232,198,117,.4);border-radius:14px;padding:12px;font-size:12.5px;line-height:1.7;background:#0d0a14;white-space:pre-wrap}
-.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#2a1a4a;border:1px solid var(--violet);padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}
+/* 揭晓 */
+.res{position:fixed;inset:0;z-index:10;background:var(--ink);overflow-y:auto;display:none}
+.res.on{display:block}
+.res .in{max-width:430px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 22px 30px;position:relative}
+.flash{position:fixed;inset:0;z-index:11;pointer-events:none;background:radial-gradient(circle at 50% 38%,rgba(241,223,176,.85),transparent 55%);opacity:0}
+.flash.go{animation:fl 1.2s ease-out}
+@keyframes fl{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
+.eb{text-align:center;font-size:11px;letter-spacing:.5em;text-indent:.5em;color:var(--gold-dim)}
+.score{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:10px;font-family:var(--num);font-weight:600;font-size:96px;line-height:1;color:var(--gold-hi);font-variant-numeric:lining-nums tabular-nums;text-shadow:0 0 50px rgba(217,187,124,.35)}
+.score span{display:inline-block;min-width:.5em;text-align:center}
+.score .sep{color:var(--gold-dim);min-width:0;font-size:56px;transform:translateY(-10px)}
+.tm{display:flex;justify-content:space-between;font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.08em;margin-top:8px}
+.tm small{font-weight:400;color:var(--mute);margin-left:6px}
+.cs{display:flex;align-items:center;gap:18px;margin-top:22px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cs svg{width:64px;height:64px;flex:none;transform:rotate(-90deg)}
+.cs svg circle{fill:none;stroke-width:3}
+.cs .bg{stroke:var(--line2)}.cs .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:163;stroke-dashoffset:163;transition:stroke-dashoffset 1.4s var(--ease) .5s}
+.cs b{font-family:var(--num);font-size:34px;line-height:1}
+.cs small{display:block;font-size:11.5px;color:var(--mute);margin-top:6px;letter-spacing:.06em}
+.pk{padding:18px 0;border-bottom:1px solid var(--line);animation:rise .7s var(--ease) both;animation-delay:calc(.8s + var(--i)*.22s)}
+.pk .a{display:flex;justify-content:space-between;align-items:flex-end}
+.pk .a small{font-size:11px;color:var(--mute);letter-spacing:.14em}
+.pk .a b{display:block;font-family:var(--serif);font-size:20px;color:var(--text);margin-top:6px;letter-spacing:.06em}
+.pk .cf{font-family:var(--num);font-size:34px;color:var(--gold);line-height:1}
+.pk .cf sup{font-size:15px}
+.pk .bar2{height:3px;background:var(--line);margin-top:14px;position:relative}
+.pk .bar2 i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--gold-dim),var(--gold-hi));width:0;transition:width 1.2s var(--ease) 1s}
+.pk .n{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:9px;letter-spacing:.06em}
+.vt{display:flex;gap:3px;margin-top:8px}
+.vt span{flex:1;height:5px;background:var(--line2);transform:scaleY(.4);transition:.4s var(--ease)}
+.vt span.y{background:var(--gold);transform:scaleY(1)}
+.btns{display:grid;grid-template-columns:1fr 1.7fr;gap:10px;margin-top:22px}
+.btns .btn{font-size:14px;padding:16px}
+.poster{display:none;margin-top:14px;border:1px solid var(--line2);border-radius:14px;padding:14px;font-size:12.5px;line-height:1.8;white-space:pre-wrap;color:var(--mute)}
+.note{font-size:10.5px;color:var(--faint);text-align:center;margin-top:16px;line-height:1.8;letter-spacing:.04em}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:20;background:var(--ink3);border:1px solid var(--gold-dim);padding:10px 18px;border-radius:999px;font-size:12.5px;opacity:0;transition:.3s;pointer-events:none;letter-spacing:.06em}
 .toast.on{opacity:1}
 </style>
 </head>
 <body>
-<div class="phone" id="app">
-  <div class="top"><a class="ico" href="predict.html" style="color:inherit;text-decoration:none">✕</a><div class="status"><i></i><span id="st">收集比赛资料</span></div><div class="ico" id="cnt" style="width:auto;padding:0 12px;border-radius:19px;font-size:12px;color:var(--gold)">0/16</div></div>
-  <div class="meta">本次比赛时间 · 2026-12-07 21:45 · 北京时间</div>
-  <div class="vs">帕克塔科<em>VS</em>泰拉克托</div>
-
-  <div class="stage" id="stage"><svg class="lines" id="lines" viewBox="0 0 100 100"></svg><div class="core"><span>主脑</span></div></div>
-
-  <div class="feed"><div class="in" id="feed"></div></div>
-  <div class="prog"><span id="pc">0/16</span><div class="track"><i id="bar"></i></div><span id="eta">预计 约 20 秒</span></div>
-  <div class="foot">已用 <b id="el">0</b> 秒 · 全部完成后揭晓结果</div>
-  <div class="demo">原型示例流程 · 结论文字为示例,上线后显示各智能体真实输出</div>
-
-  <div class="result" id="res">
-    <div class="flash" id="flash"></div>
-    <div class="rh">主脑综合预测</div>
-    <div class="score" id="score">--</div>
-    <div class="teams"><span>帕克塔科 (主)</span><span>泰拉克托 (客)</span></div>
-    <div class="consensus"><span>15 位专家共识度<br><small style="color:var(--mute)">倾向一致的专家占比</small></span><b id="cons">--</b></div>
-    <div class="mk" id="mk"></div>
-    <div class="btns"><button class="btn" id="again">返回</button><button class="btn pri" id="share">生成分享文案</button></div>
-    <div class="poster" id="poster"></div>
-    <div class="note">预测为概率估计,不构成任何保证。<br>本条预测已于 <span id="lock"></span> 锁定,赛后自动结算并计入战绩。</div>
-  </div>
+<div class="phone">
+  <div class="bar"><a class="back" href="predict.html" id="x"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></a><div class="st"><i></i><span id="st">收集比赛资料</span></div><div class="cnt" id="cnt">0/16</div></div>
+  <div class="vs rise" id="vs">帕克塔科<em>VS</em>泰拉克托</div>
+  <div class="meta rise" style="--i:1" id="meta">2026-12-07 21:45 · 北京时间</div>
+  <div class="stage rise" style="--i:2"><svg viewBox="0 0 340 340" id="svg"></svg></div>
+  <div class="feed" id="feed"></div>
+  <div class="pr"><i id="bar"></i></div>
+  <div class="pm"><span>已用 <b id="el">0</b> 秒</span><span id="eta">预计 约 20 秒</span></div>
+  <p class="demo">原型示例流程 · 结论文字为示例,上线后显示各智能体真实输出</p>
 </div>
+
+<div class="flash" id="flash"></div>
+<div class="res" id="res"><div class="in">
+  <div class="eb">主脑综合预测</div>
+  <div class="score" id="score"></div>
+  <div class="tm"><span id="th"></span><span id="ta"></span></div>
+  <div class="cs"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="fg" cx="32" cy="32" r="26"/></svg>
+    <div><b id="cons">--</b><small>15 位专家共识度 · 倾向一致的专家占比</small></div></div>
+  <div id="mk"></div>
+  <div class="btns"><button class="ghost" id="again">返回</button><button class="btn" id="share">分享预测</button></div>
+  <div class="poster" id="poster"></div>
+  <div class="note">预测为概率估计,不构成任何保证。<br>本条预测已于 <span id="lock"></span> 锁定,赛后自动结算并计入战绩。</div>
+</div></div>
 <div class="toast" id="toast"></div>
 
+<script src="ui.js"></script>
 <script>
-let SPORT='f',MT=null;try{SPORT=sessionStorage.getItem('sport')||'f';MT=JSON.parse(sessionStorage.getItem('match')||'null')}catch(e){}
-const BCON=['场馆灯光与主场氛围对投射影响小','预计首发五人齐整,轮换稳定','主队 1 名替补受伤,不影响主力','让分盘小幅向主队倾斜','主队背靠背,体能略受影响','主队近 10 个主场 7 胜','裁判场均犯规 42 次,罚球机会多','主队争季后赛席位,战意强','舆论偏向主队但分歧不大','主队快攻多,客队三分依赖高','主队净效率近 10 场 +6.2','主队近 5 场 4 胜 1 负','主队内线对客队中锋有身高优势','客队主教练常用小阵容','近 5 次交锋大分居多'];
-const AG=[
- ['天气','#59b8e6','晴,12°C,风速小,对传控无明显影响'],
- ['阵容','#5fd39a','主队预计首发 11 人齐整,客队中场轮换'],
- ['伤停','#e66a8f','主队 1 人缺阵(替补),客队 2 名主力存疑'],
- ['盘口','#4fd1c5','平手盘主队水位低于客队,资金偏向主队'],
- ['体能','#a3b34c','主队 5 天 1 赛,客队 3 天 1 赛,体能占优'],
- ['主客','#38b88f','主队近 8 个主场 5 胜 2 平,主场优势明显'],
- ['裁判','#d8b04a','本场裁判场均 4.1 黄牌,判罚尺度偏严'],
- ['战意','#7fbf3f','主队争榜首,客队积分安全,战意差距存在'],
- ['舆情','#d86aa8','赛前舆论偏向主队,但分歧不大'],
- ['战术','#6a78e6','主队高位压迫,客队防反,角球数偏多'],
- ['进阶','#6a8be6','主队 xG 近 5 场均值 1.9,客队 1.2'],
- ['近况','#e27a4a','主队近 5 场 3 胜 1 平 1 负,客队 1 胜 2 平 2 负'],
- ['对位','#a566d8','主队边路对客队边后卫存在速度优势'],
- ['教练','#c79a4a','客队教练主场外战绩偏保守'],
- ['交锋','#a56ad8','近 6 次交锋主队 3 胜 2 平 1 负,小球居多']
-];
-if(SPORT==='b')AG.forEach((a,i)=>a[2]=BCON[i]);
 const $=id=>document.getElementById(id);
-const stage=$('stage'),lines=$('lines'),feed=$('feed');
-const nodes=AG.map((a,i)=>{
-  const ang=(i/AG.length)*2*Math.PI-Math.PI/2,r=39,x=50+r*Math.cos(ang),y=50+r*Math.sin(ang);
-  const d=document.createElement('div');d.className='node';d.style.cssText=`left:${x}%;top:${y}%;--c:${a[1]}`;d.textContent=a[0];stage.appendChild(d);
-  lines.insertAdjacentHTML('beforeend',`<line id="l${i}" x1="50" y1="50" x2="${x}" y2="${y}"/>`);return d});
-let i=0,t0=Date.now(),timer;
+let SPORT='f',MT=null;try{SPORT=sessionStorage.getItem('sport')||'f';MT=JSON.parse(sessionStorage.getItem('match')||'null')}catch(e){}
+const AG=[['天气','晴,12°C,风速小,对传控无明显影响'],['阵容','主队预计首发 11 人齐整,客队中场轮换'],['伤停','主队 1 人缺阵(替补),客队 2 名主力存疑'],['盘口','平手盘主队水位低于客队,资金偏向主队'],['体能','主队 5 天 1 赛,客队 3 天 1 赛,体能占优'],['主客','主队近 8 个主场 5 胜 2 平,主场优势明显'],['裁判','本场裁判场均 4.1 黄牌,判罚尺度偏严'],['战意','主队争榜首,客队积分安全,战意差距存在'],['舆情','赛前舆论偏向主队,但分歧不大'],['战术','主队高位压迫,客队防反,角球数偏多'],['进阶','主队 xG 近 5 场均值 1.9,客队 1.2'],['近况','主队近 5 场 3 胜 1 平 1 负,客队 1 胜 2 平 2 负'],['对位','主队边路对客队边后卫存在速度优势'],['教练','客队教练客场战绩偏保守'],['交锋','近 6 次交锋主队 3 胜 2 平 1 负,小球居多']];
+const BC=['场馆与主场氛围对投射影响小','预计首发五人齐整,轮换稳定','主队 1 名替补受伤,不影响主力','让分盘小幅向主队倾斜','主队背靠背,体能略受影响','主队近 10 个主场 7 胜','裁判场均犯规 42 次,罚球机会多','主队争季后赛席位,战意强','舆论偏向主队但分歧不大','主队快攻多,客队三分依赖高','主队净效率近 10 场 +6.2','主队近 5 场 4 胜 1 负','主队内线对客队中锋有身高优势','客队主教练常用小阵容','近 5 次交锋大分居多'];
+if(SPORT==='b')AG.forEach((a,i)=>a[1]=BC[i]);
+const RF={score:'2:1',yes:11,picks:[{m:'让球',p:'帕克塔科 平手',c:64,y:10,l:'主队水位 0.88'},{m:'大小球',p:'大 2/2.5 球',c:58,y:9,l:'大水 0.97'},{m:'角球',p:'小 9 个',c:55,y:8,l:'小水 0.98'}]};
+const RB={score:'112:106',yes:10,picks:[{m:'让分',p:'主队 -4.5',c:61,y:9,l:'主队水位 0.90'},{m:'大小分',p:'大 224.5',c:57,y:8,l:'大水 0.95'}]};
+const R=SPORT==='b'?RB:RF;
+if(MT){$('vs').innerHTML=MT.h+'<em>VS</em>'+MT.a;$('th').innerHTML=MT.h+'<small>主</small>';$('ta').innerHTML=MT.a+'<small>客</small>'}
+$('x').href=SPORT==='b'?'basketball.html':'predict.html';
+
+/* 绘制:外环 15 位专家 + 中心主脑 */
+const NS='http://www.w3.org/2000/svg',C=170,RR=138,svg=$('svg');
+let h=`<defs><radialGradient id="sp" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#f4e6bf"/><stop offset=".5" stop-color="#c9a561"/><stop offset="1" stop-color="#4a3819"/></radialGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#d9bb7c" stop-opacity=".28"/><stop offset="1" stop-color="#d9bb7c" stop-opacity="0"/></radialGradient></defs>
+<circle cx="${C}" cy="${C}" r="${RR+30}" fill="url(#gl)" id="glow" style="opacity:.4;transition:opacity 1s"/>
+<circle class="ring0" cx="${C}" cy="${C}" r="${RR}"/><circle class="ring0" cx="${C}" cy="${C}" r="92" stroke-dasharray="1 6"/>`;
+const P=AG.map((a,i)=>{const t=i/15*2*Math.PI-Math.PI/2;return [C+RR*Math.cos(t),C+RR*Math.sin(t)]});
+P.forEach((p,i)=>h+=`<line class="beam" id="b${i}" x1="${C}" y1="${C}" x2="${p[0]}" y2="${p[1]}"/>`);
+h+=`<circle cx="${C}" cy="${C}" r="62" fill="none" stroke="var(--line)" stroke-width="2"/><circle class="pg" id="pg" cx="${C}" cy="${C}" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/>
+<g class="core"><circle cx="${C}" cy="${C}" r="48" fill="url(#sp)"/><polygon points="${C},${C-18} ${C+17},${C-5.5} ${C+10.5},${C+14.5} ${C-10.5},${C+14.5} ${C-17},${C-5.5}" fill="#09090b" stroke="rgba(217,187,124,.7)"/><path d="M${C-30} ${C-22}Q${C-22} ${C-36} ${C-4} ${C-38}" stroke="rgba(255,255,255,.4)" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
+P.forEach((p,i)=>h+=`<g class="nd" id="n${i}"><circle class="pulse" cx="${p[0]}" cy="${p[1]}" r="19"/><circle class="c" cx="${p[0]}" cy="${p[1]}" r="19"/><text x="${p[0]}" y="${p[1]}">${AG[i][0]}</text></g>`);
+svg.innerHTML=h;
+
+/* 流程 */
+const feed=$('feed');let i=0;const t0=Date.now();
 const clock=setInterval(()=>$('el').textContent=Math.round((Date.now()-t0)/1000),500);
-function say(label,txt,dim){feed.insertAdjacentHTML('beforeend',`<div class="ln ${dim?'dim':''}"><b>${label}</b>${txt}</div>`);while(feed.children.length>4)feed.firstChild.remove();[...feed.children].forEach((c,k,a)=>c.classList.toggle('dim',k<a.length-1))}
+function type(el,txt,cb){let k=0;el.classList.add('cur');(function f(){el.textContent=txt.slice(0,++k);if(k<txt.length)setTimeout(f,26);else{el.classList.remove('cur');cb&&cb()}})()}
+function say(label,txt){feed.querySelectorAll('.ln').forEach(l=>l.classList.remove('new'));
+  const d=document.createElement('div');d.className='ln new';d.innerHTML=`<b>${label}</b><span></span>`;feed.appendChild(d);while(feed.children.length>3)feed.firstChild.remove();type(d.lastChild,txt)}
+function prog(n){$('cnt').textContent=n+'/16';$('bar').style.width=n/16*100+'%';$('pg').style.strokeDashoffset=389.6*(1-n/16);$('glow').style.opacity=.4+.6*n/16;$('eta').textContent=n<16?`预计 约 ${Math.max(1,Math.round((16-n)*1.3))} 秒`:'即将揭晓'}
 function step(){
-  if(i>0){nodes[i-1].className='node done';}
-  if(i<AG.length){
-    nodes[i].className='node run';$('l'+i).classList.add('on');
-    $('st').textContent='正在分析:'+AG[i][0];
-    say(AG[i][0],AG[i][2]);
-    i++;$('pc').textContent=$('cnt').textContent=i+'/16';$('bar').style.width=(i/16*100)+'%';$('eta').textContent='预计 约 '+Math.max(1,Math.round((16-i)*1.2))+' 秒';
-    timer=setTimeout(step,1000+Math.random()*500);
-  }else if(i===AG.length){
-    $('st').textContent='主脑综合中';say('主脑','汇总 15 位专家意见,计算最终比分与概率');
-    i++;$('pc').textContent=$('cnt').textContent='16/16';$('bar').style.width='100%';$('eta').textContent='即将揭晓';
-    timer=setTimeout(reveal,1800);
-  }
+  if(i>0){const p=$('n'+(i-1));p.classList.remove('run');p.classList.add('done');$('b'+(i-1)).classList.remove('on')}
+  if(i<15){$('n'+i).classList.add('run');$('b'+i).classList.add('on');$('st').textContent='正在分析 · '+AG[i][0];say(AG[i][0],AG[i][1]);i++;prog(i);setTimeout(step,1150+Math.random()*450)}
+  else if(i===15){$('st').textContent='主脑综合中';say('主脑','汇总 15 位专家意见,计算最终比分与概率');i++;prog(16);setTimeout(reveal,2000)}
 }
-/* 示例结果:上线时由接口返回 */
-const RESULT_F={score:'2 : 1',consensus:11,picks:[
-  {m:'让球',p:'帕克塔科 平手',conf:64,yes:10,line:'主队水位 0.88'},
-  {m:'大小球',p:'大 2/2.5 球',conf:58,yes:9,line:'大水 0.97'},
-  {m:'角球',p:'小 9 个',conf:55,yes:8,line:'小水 0.98'}]};
-const RESULT_B={score:'112 : 106',consensus:10,picks:[
-  {m:'让分',p:'主队 -4.5',conf:61,yes:9,line:'主队水位 0.90'},
-  {m:'大小分',p:'大 224.5',conf:57,yes:8,line:'大水 0.95'}]};
-const RESULT=SPORT==='b'?RESULT_B:RESULT_F;
-if(MT){document.querySelector('.vs').innerHTML=MT.h+'<em>VS</em>'+MT.a;document.querySelector('.teams').innerHTML='<span>'+MT.h+' (主)</span><span>'+MT.a+' (客)</span>'}
+function roll(el,txt){el.innerHTML=[...txt].map(c=>`<span class="${/\d/.test(c)?'':'sep'}">${c===':'?':':c}</span>`).join('');
+  [...el.children].forEach((s,k)=>{if(s.classList.contains('sep'))return;const fin=s.textContent,end=Date.now()+700+k*350;
+    const iv=setInterval(()=>{if(Date.now()>end){s.textContent=fin;clearInterval(iv)}else s.textContent=Math.floor(Math.random()*10)},55)})}
 function reveal(){
   clearInterval(clock);$('flash').classList.add('go');
-  $('res').classList.add('show');$('score').textContent=RESULT.score;
-  $('cons').textContent=RESULT.consensus+'/15';
-  $('lock').textContent=new Date().toLocaleString('zh-CN',{hour12:false});
-  $('mk').innerHTML=RESULT.picks.map((k,j)=>`<div class="pk" style="animation-delay:${.5+j*.25}s"><div class="a"><div><small>${k.m}</small><br><b>${k.p}</b></div><small>${k.line}</small></div>
-    <div class="c"><i data-w="${k.conf}"></i></div><div class="n"><span>信心 ${k.conf}%</span><span>${k.yes}/15 位专家倾向</span></div>
-    <div class="votes">${Array.from({length:15},(_,n)=>`<span class="${n<k.yes?'y':''}"></span>`).join('')}</div></div>`).join('');
-  setTimeout(()=>document.querySelectorAll('.pk .c i').forEach(e=>e.style.width=e.dataset.w+'%'),100);
-}
-$('share').onclick=()=>{
-  const txt=`【智见未来】${MT?MT.h+' VS '+MT.a:'帕克塔科 VS 泰拉克托'}\n主脑预测比分 ${RESULT.score}\n`+RESULT.picks.map(k=>`${k.m}:${k.p}(信心${k.conf}%)`).join('\n')+`\n15位专家共识 ${RESULT.consensus}/15\n预测为概率估计,不构成保证。`;
-  const p=$('poster');p.style.display='block';p.textContent=txt;
-  try{navigator.clipboard.writeText(txt).then(()=>toast('已复制分享文案'),()=>toast('请长按文字复制'))}catch(e){toast('请长按文字复制')}};
-$('again').onclick=()=>location.href='predict.html';
+  setTimeout(()=>{$('res').classList.add('on');roll($('score'),R.score);
+    if(!MT){$('th').innerHTML='帕克塔科<small>主</small>';$('ta').innerHTML='泰拉克托<small>客</small>'}
+    $('lock').textContent=new Date().toLocaleString('zh-CN',{hour12:false});
+    $('cons').textContent=R.yes+'/15';
+    $('mk').innerHTML=R.picks.map((k,j)=>`<div class="pk" style="--i:${j}"><div class="a"><div><small>${k.m} · ${k.l}</small><b>${k.p}</b></div><div class="cf"><span data-c="${k.c}">0</span><sup>%</sup></div></div>
+      <div class="bar2"><i data-w="${k.c}"></i></div><div class="n"><span>信心</span><span>${k.y}/15 位专家倾向</span></div>
+      <div class="vt">${Array.from({length:15},(_,n)=>`<span class="${n<k.y?'y':''}" style="transition-delay:${1.2+n*.04}s"></span>`).join('')}</div></div>`).join('');
+    setTimeout(()=>{$('fg').style.strokeDashoffset=163*(1-R.yes/15);document.querySelectorAll('.bar2 i').forEach(e=>e.style.width=e.dataset.w+'%');document.querySelectorAll('.cf span').forEach(e=>UI.count(e,+e.dataset.c,0,1400,false))},900)
+  },450)}
+$('share').onclick=()=>{const txt=`【智见未来】${MT?MT.h+' VS '+MT.a:'帕克塔科 VS 泰拉克托'}\n主脑预测比分 ${R.score.replace(':',' : ')}\n`+R.picks.map(k=>`${k.m}:${k.p}(信心${k.c}%)`).join('\n')+`\n15 位专家共识 ${R.yes}/15\n预测为概率估计,不构成保证。`;
+  const p=$('poster');p.style.display='block';p.textContent=txt;try{navigator.clipboard.writeText(txt).then(()=>toast('已复制分享文案'),()=>toast('请长按文字复制'))}catch(e){toast('请长按文字复制')}};
+$('again').onclick=()=>location.href=SPORT==='b'?'basketball.html':'predict.html';
 function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
 step();
 </script>

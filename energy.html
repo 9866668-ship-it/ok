@@ -3,85 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>智见未来 · 能量与签到 v1</title>
+<title>智见未来 · 能量</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{--bg:#07050d;--card:#13101c;--line:rgba(255,255,255,.09);--gold:#e8c675;--gold2:#b8903f;--violet:#b58cf0;--text:#f4f1fa;--mute:#9a93ab;--win:#5fd39a}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#000;color:var(--text);font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
-.phone{max-width:430px;min-height:100vh;margin:0 auto;background:radial-gradient(120% 40% at 50% 0,#1d1233,var(--bg) 65%);padding:calc(env(safe-area-inset-top) + 16px) 18px 120px}
-h2{font-size:24px;font-weight:800}
-.bal{margin-top:14px;border:1px solid rgba(232,198,117,.3);border-radius:20px;padding:18px;background:linear-gradient(160deg,rgba(232,198,117,.14),rgba(19,16,28,.95) 65%);display:flex;justify-content:space-between;align-items:center}
-.bal small{font-size:12px;color:var(--mute)}
-.bal b{display:block;font-size:46px;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
-.bal .t{font-size:11.5px;color:var(--mute);margin-top:4px}
-.bal button{border:0;border-radius:12px;padding:12px 16px;font-weight:700;background:linear-gradient(#e6d2fb,#a67be0);color:#1a0f2e;cursor:pointer}
-.sec{margin-top:22px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
-.sec small{font-weight:400;color:var(--mute);font-size:11.5px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-.day{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 0;text-align:center;font-size:11px;color:var(--mute)}
-.day b{display:block;font-size:14px;color:var(--text);margin:4px 0}
-.day.done{border-color:rgba(95,211,154,.5);background:rgba(95,211,154,.08)}.day.done b{color:var(--win)}
-.day.today{border-color:var(--gold);box-shadow:0 0 14px rgba(232,198,117,.25)}
-.day.big b{color:var(--gold)}
-.sign{width:100%;margin-top:12px;border:0;border-radius:15px;padding:15px;font-size:16px;font-weight:700;letter-spacing:3px;background:linear-gradient(#e6d2fb,#a67be0);color:#1a0f2e;cursor:pointer}
-.sign:disabled{opacity:.45;cursor:default}
-.hint{font-size:12px;color:var(--mute);text-align:center;margin-top:8px}
-.task{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}
-.task .tx{flex:1}.task .tx b{font-size:14px}.task .tx small{display:block;font-size:11.5px;color:var(--mute);margin-top:3px}
-.task .rw{font-size:13px;color:var(--gold);font-weight:700}
-.task button{border:1px solid var(--violet);background:none;color:var(--violet);border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer}
-.task button:disabled{border-color:var(--line);color:var(--mute)}
-.prog{height:5px;border-radius:3px;background:#241d33;margin-top:7px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
-.log{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 12px}
-.log div{display:flex;justify-content:space-between;padding:10px 0;font-size:13px;border-bottom:1px solid var(--line)}
-.log div:last-child{border:0}.log .p{color:var(--win)}.log .m{color:var(--mute)}
-.fine{font-size:11px;color:#7d7590;line-height:1.7;margin-top:18px;text-align:center}
-.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#2a1a4a;border:1px solid var(--violet);padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:rgba(11,9,16,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr 1fr;padding:10px 0 calc(env(safe-area-inset-bottom) + 8px)}
-nav a{text-align:center;font-size:12px;color:var(--mute);text-decoration:none}nav a i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}nav a.on{color:var(--violet)}
-nav .mid i{width:58px;height:58px;margin:-34px auto 4px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#e6d2fb,#9a6ee0);border:3px solid #2a1a4a;color:#1a0f2e}
+.bal{position:relative;margin-top:22px;border:1px solid var(--line2);border-radius:24px;padding:24px 22px;overflow:hidden;background:var(--ink2)}
+.bal::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,187,124,.3),transparent 65%);animation:breath 5s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.15);opacity:.7}}
+.bal svg{position:absolute;right:20px;top:20px;width:56px;height:56px;stroke:var(--gold);fill:none;stroke-width:1;animation:spin 30s linear infinite}
+.bal small{font-size:11px;color:var(--mute);letter-spacing:.16em;position:relative}
+.bal b{display:block;font-family:var(--num);font-weight:600;font-size:76px;line-height:1.05;color:var(--gold-hi);position:relative;margin-top:4px;text-shadow:0 0 40px rgba(217,187,124,.3)}
+.bal .t{font-size:11px;color:var(--mute);margin-top:8px;letter-spacing:.06em;position:relative}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin-top:30px}
+.sec b{font-family:var(--serif);font-size:16px;letter-spacing:.14em}.sec small{font-size:11.5px;color:var(--mute);letter-spacing:.06em}
+.sec small em{font-style:normal;font-family:var(--num);font-size:15px;color:var(--gold)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}
+.day{border:1px solid var(--line);border-radius:12px;padding:10px 0 9px;text-align:center;font-size:10px;color:var(--mute);letter-spacing:.06em;position:relative;transition:.4s var(--ease)}
+.day b{display:block;font-family:var(--num);font-size:17px;color:var(--text);margin:6px 0 2px}
+.day.done{border-color:var(--gold-dim);background:rgba(217,187,124,.08)}
+.day.done b{color:var(--gold)}
+.day.today{border-color:var(--gold);box-shadow:0 0 0 1px rgba(217,187,124,.3),0 0 22px -4px rgba(217,187,124,.5);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 1px rgba(217,187,124,.5),0 0 30px -2px rgba(217,187,124,.7)}}
+.day.gift b{color:var(--gold-hi)}
+.day.just{animation:pop .6s var(--ease)}
+.act{margin-top:16px}
+.hint{text-align:center;font-size:11px;color:var(--mute);margin-top:10px;letter-spacing:.06em}
+.task{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.task .tx{flex:1}.task .tx b{font-size:14px;font-weight:500}.task .tx small{display:block;font-size:11px;color:var(--mute);margin-top:4px}
+.task .pr{height:2px;background:var(--line);margin-top:10px}.task .pr i{display:block;height:100%;background:var(--gold);transform-origin:left;animation:grow 1s var(--ease) both}
+.task .rw{font-family:var(--num);font-size:18px;color:var(--gold)}
+.task button{border:1px solid var(--gold);background:none;color:var(--gold);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.1em;cursor:pointer;transition:.25s var(--ease);min-width:62px}
+.task button:active{transform:scale(.94)}
+.task button:disabled{border-color:var(--line2);color:var(--faint);cursor:default}
+.log div{display:flex;justify-content:space-between;padding:13px 0;font-size:13px;border-bottom:1px solid var(--line)}
+.log .p{color:var(--up);font-family:var(--num);font-size:15px}.log .m{color:var(--mute)}
+.fine{font-size:10.5px;color:var(--faint);line-height:1.9;margin-top:22px;text-align:center}
+.fly{position:fixed;z-index:30;pointer-events:none;font-family:var(--num);font-size:30px;color:var(--gold-hi);text-shadow:0 0 20px rgba(217,187,124,.8);animation:fly 1.1s var(--ease) forwards}
+@keyframes fly{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-120px) scale(1.3)}}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:20;background:var(--ink3);border:1px solid var(--gold-dim);padding:10px 18px;border-radius:999px;font-size:12.5px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
 </style>
 </head>
 <body>
 <div class="phone">
-  <h2>能量</h2>
-  <div class="bal"><div><small>当前能量</small><b id="bal">120</b><div class="t">每项预测 10 能量 · 测试模式暂不扣除</div></div><button id="rech">获取能量</button></div>
+  <h2 class="title rise">能量</h2>
+  <div class="bal rise" style="--i:1">
+    <svg viewBox="0 0 56 56"><path d="M28 4l18 15-18 33L10 19Z"/><path d="M10 19h36M28 4l-8 15 8 33 8-33Z"/></svg>
+    <small>当前能量</small><b id="bal">0</b><div class="t">每项预测 10 能量 · 测试模式暂不扣除</div>
+  </div>
 
-  <div class="sec">每日签到<small>已连续 <b id="streak" style="color:var(--gold)">3</b> 天</small></div>
-  <div class="days" id="days"></div>
-  <button class="sign" id="sign">今日签到 +<span id="gain">10</span></button>
-  <div class="hint" id="hint">连续签到第 7 天额外奖励 40 能量</div>
+  <div class="sec rise" style="--i:2"><b>每日签到</b><small>已连续 <em id="streak">3</em> 天</small></div>
+  <div class="days rise" style="--i:3" id="days"></div>
+  <div class="act rise" style="--i:4"><button class="btn" id="sign" style="font-size:15px"></button></div>
+  <div class="hint" id="hint"></div>
 
-  <div class="sec">今日任务<small>每日 0 点刷新</small></div>
+  <div class="sec"><b>今日任务</b><small>每日 0 点刷新</small></div>
   <div id="tasks"></div>
 
-  <div class="sec">能量明细</div>
+  <div class="sec"><b>能量明细</b></div>
   <div class="log" id="log"></div>
-  <p class="fine">原型示例数据 · 奖励数值、任务和获取方式由你们的运营规则决定。<br>能量仅用于解锁分析次数,不具备任何投注或兑现金额功能。</p>
+  <p class="fine">原型示例数据 · 奖励数值、任务和获取方式由运营规则决定。<br>能量仅用于解锁分析次数,不具备任何投注或兑现金额功能。</p>
 </div>
 <div class="toast" id="toast"></div>
-<nav><a href="#"><i>💬</i>互动</a><a href="stats.html"><i>📊</i>统计</a><a href="arena.html" class="mid"><i>👁</i>预测</a><a href="energy.html" class="on"><i>💎</i>能量</a><a href="#"><i>👤</i>我的</a></nav>
+<script src="ui.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const REW=[10,10,15,15,20,20,40];
+UI.nav('gem');
+const $=id=>document.getElementById(id),REW=[10,10,15,15,20,20,40];
 let st={bal:120,streak:3,signed:false,tasks:[{t:'完成 1 次预测',d:'开始任意一场预测',n:0,max:1,r:10,c:false},{t:'查看战绩页',d:'了解近期命中与未中',n:1,max:1,r:5,c:false},{t:'分享 1 条预测',d:'复制分享文案发给好友',n:0,max:1,r:15,c:false}],log:[{t:'连续签到第 3 天',v:'+15'},{t:'预测消耗(测试模式未扣)',v:'0'},{t:'新用户礼包',v:'+100'}]};
-try{const s=JSON.parse(localStorage.getItem('en')||'null');if(s)st=s}catch(e){}
-function save(){try{localStorage.setItem('en',JSON.stringify(st))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('en2')||'null');if(s)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem('en2',JSON.stringify(st))}catch(e){}};
 function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
-function render(){
-  $('bal').textContent=st.bal;$('streak').textContent=st.streak;
-  $('days').innerHTML=REW.map((r,i)=>{const n=i+1,done=n<=st.streak-(st.signed?0:0)&&(st.signed?n<=st.streak:n<=st.streak),today=n===(st.signed?st.streak:st.streak+1);
-    return `<div class="day ${done?'done':''} ${today&&!st.signed?'today':''} ${n===7?'big':''}">第${n}天<b>${done?'✓':'+'+r}</b>${done?'+'+r:''}</div>`}).join('');
-  const nx=Math.min(st.streak+1,7);
-  $('sign').disabled=st.signed;$('sign').textContent=st.signed?'今日已签到':'今日签到 +'+REW[nx-1];
+function fly(txt,el){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='fly';f.textContent=txt;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1200)}
+let first=true,lastBal=0;
+function render(justDay){
+  UI.count($('bal'),st.bal,0,first?1400:600,false);$('bal').dataset.v=st.bal;first=false;
+  $('streak').textContent=st.streak;
+  $('days').innerHTML=REW.map((r,i)=>{const n=i+1,done=n<=st.streak,today=!st.signed&&n===st.streak+1;
+    return `<div class="day ${done?'done':''} ${today?'today':''} ${n===7?'gift':''} ${n===justDay?'just':''}">第${n}天<b>${done?'✓':'+'+r}</b>${done?'+'+r:'&nbsp;'}</div>`}).join('');
+  const nx=Math.min(st.streak+1,7);$('sign').disabled=st.signed;$('sign').textContent=st.signed?'今日已签到':'今日签到 +'+REW[nx-1];
   $('hint').textContent=st.signed?'明天再来,连续签到奖励更高':'连续签到第 7 天额外奖励 40 能量';
-  $('tasks').innerHTML=st.tasks.map((k,i)=>`<div class="task"><div class="tx"><b>${k.t}</b><small>${k.d}</small><div class="prog"><i style="width:${k.n/k.max*100}%"></i></div></div><span class="rw">+${k.r}</span>
+  $('tasks').innerHTML=st.tasks.map((k,i)=>`<div class="task"><div class="tx"><b>${k.t}</b><small>${k.d}</small><div class="pr"><i style="width:${k.n/k.max*100}%"></i></div></div><span class="rw">+${k.r}</span>
    <button data-i="${i}" ${k.c||k.n<k.max?'disabled':''}>${k.c?'已领取':k.n<k.max?'未完成':'领取'}</button></div>`).join('');
-  $('log').innerHTML=st.log.slice(0,6).map(l=>`<div><span>${l.t}</span><span class="${l.v.startsWith('+')?'p':'m'}">${l.v}</span></div>`).join('');
-  save()}
-$('sign').onclick=()=>{if(st.signed)return;const n=Math.min(st.streak+1,7),r=REW[n-1];st.streak=n;st.signed=true;st.bal+=r;st.log.unshift({t:'连续签到第 '+n+' 天',v:'+'+r});toast('签到成功 +'+r+' 能量');render()};
-$('tasks').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=st.tasks[+b.dataset.i];k.c=true;st.bal+=k.r;st.log.unshift({t:'任务:'+k.t,v:'+'+k.r});toast('已领取 +'+k.r+' 能量');render()};
-$('rech').onclick=()=>toast('获取方式由运营规则决定(原型未接入)');
+  $('log').innerHTML=st.log.slice(0,6).map(l=>`<div><span>${l.t}</span><span class="${l.v.startsWith('+')?'p':'m'}">${l.v}</span></div>`).join('');save()}
+$('sign').onclick=()=>{if(st.signed)return;const n=Math.min(st.streak+1,7),r=REW[n-1];st.streak=n;st.signed=true;st.bal+=r;st.log.unshift({t:'连续签到第 '+n+' 天',v:'+'+r});fly('+'+r,$('sign'));render(n)};
+$('tasks').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=st.tasks[+b.dataset.i];k.c=true;st.bal+=k.r;st.log.unshift({t:'任务:'+k.t,v:'+'+k.r});fly('+'+k.r,b);render()};
 render();
 </script>
 </body>
