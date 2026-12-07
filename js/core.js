@@ -21,11 +21,12 @@
 
   /* ================= 3D 图标（Fluent Emoji 3D） ================= */
   var MAP = window.EMOJI_MAP || {};
+  var PACK = window.EMOJI_PACK || {}; // 可选：内联 data URI（用于文件数受限的托管环境）
   K.E = function (e, cls) {
     if (!e) return "";
     var f = MAP[e];
     if (!f) return '<span class="emo ' + (cls || "") + '" aria-hidden="true">' + e + "</span>";
-    return '<img class="emo ' + (cls || "") + '" src="img/e/' + f + '.webp" alt="" draggable="false" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;emo ' + (cls || "") + '&quot;>' + e + '</span>\'">';
+    return '<img class="emo ' + (cls || "") + '" src="' + (PACK[f] || "img/e/" + f + ".webp") + '" alt="" draggable="false" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;emo ' + (cls || "") + '&quot;>' + e + '</span>\'">';
   };
 
   /* ================= 存档 ================= */
