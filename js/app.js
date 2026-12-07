@@ -71,6 +71,7 @@
   function route() {
     Lesson.close();
     window.Games && Games.stop();
+    window.Theater && Theater.stop();
     var h = (location.hash || "#home").slice(1), m;
     if (!S.onboarded && h !== "onboard") { location.replace("#onboard"); h = "onboard"; }
     $$(".nav a, .bnav a").forEach(function (a) { a.classList.toggle("on", h.indexOf(a.dataset.r) === 0); });
@@ -81,6 +82,8 @@
     if ((m = h.match(/^chat-(\w+)$/))) return vChat(m[1]);
     if (h === "talk") return vTalk();
     if (h === "games") return vGames();
+    if (h === "theater") return vTheater();
+    if ((m = h.match(/^show-(\d-\d+)$/))) return vShow(m[1]);
     if (h === "phonics") return vPhonics();
     if ((m = h.match(/^game-(\w+)$/))) return vGame(m[1]);
     if (h === "parents") return vParents();
@@ -180,6 +183,8 @@
             '<button class="tile2 phon" data-h="phonics">' + E("🔤", "mid") + "<b>" + T("phonics") + "</b><small>" + phonDone() + " / " + phonTotal() + " " + Z("课", "lessons") + "</small></button>" +
             '<button class="tile2 hot" data-h="games">' + E("🎮", "mid") + "<b>" + T("games") + "</b><small>" + Z("3D 小游戏", "3D mini-games") + "</small></button>" +
           "</div></div></section>" +
+      '<button class="tbanner card" data-h="theater"><span class="tbe">' + E("🎬", "big flt") + '</span><span><b>' + Z("情景小剧场", "Story Theater") + "</b><small>" +
+        Z("看外国小伙伴怎么聊天，再换你来演 · 每个单元一集", "Watch friends talk, then act it out · one episode per unit") + '</small></span><span class="tbk">' + E("🍿", "mid") + "</span><i>›</i></button>" +
       '<button class="trust card" data-h="parents">' + E("🛡️", "mid") + '<span><b>' + Z("家长放心", "Made for families") + "</b><small>" +
         Z("无广告 · 不和陌生人聊天 · AI 儿童安全过滤 · 用时管理与护眼提醒 · 数据只存本机", "No ads · no strangers · child-safe AI · screen-time & eye-care · data stays on device") + "</small></span><i>›</i></button>" +
       '<div class="sec-t"><h2>' + Z("学习路径：一个单元 8 关", "How each unit works") + "</h2></div>" +
@@ -219,6 +224,8 @@
   }
 
   /* ================= 3D 游戏乐园 ================= */
+  function vTheater() { Theater.hub(view, K.S.grade, function (id) { App.go("show-" + id); }); }
+  function vShow(id) { Theater.play(view, id, function () { App.go("theater"); renderTop(); }); }
   function vGames() { Games.hub(view, function (id) { App.go("game-" + id); }); }
   function vGame(id) {
     if (!Games.byId(id)) return App.go("games");

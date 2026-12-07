@@ -417,6 +417,7 @@
     };
     return w;
   }
+  L.micWidget = function (target, ch, onScore) { return micWidget(target, ch, null, onScore); };
   function renderHeard(r, target) {
     var h = "";
     if (r.words && r.words.length) {

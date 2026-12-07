@@ -38,6 +38,7 @@ for (const lv of PH.levels) for (const x of lv.lessons) {
 }
 ["Hi! I'm Momo. Let's learn English together!", "Hello! This is how I sound.", "You can do it!", "Let's learn English!", "Practice makes perfect!", "I believe in you!"].concat(PRAISE).forEach((p) => add(p, "momo"));
 
+const PARTNER = { lily: "max", mia: "max", emma: "oliver", max: "kai", oliver: "kai", kai: "oliver" };
 const sentPieces = (t) => norm(t).match(/[^.!?]+[.!?]+["')]*|[^.!?]+$/g) || [];
 EP.grades.forEach((g) => {
   g.units.forEach((u) => {
@@ -47,6 +48,8 @@ EP.grades.forEach((g) => {
     u.s.forEach(([en]) => add(en, ch));
     add("Today let's talk about \"" + u.t.replace(/[!?.]+$/, "") + "\".", ch);
     u.d[1].forEach(([who, en]) => { add(en, ch); sentPieces(en).forEach((p) => add(p, ch)); });
+    // 情景小剧场：Tom（B 角）的台词由搭档角色配音，与 js/theater.js 的 PARTNER 一致
+    u.d[1].filter(([who]) => who === "B").forEach(([, en]) => add(en, PARTNER[ch] || "max"));
     // 语法：把正确选项填进题干
     (u.g[3] || []).forEach((q) => { const full = q[0].replace(/_{2,}/, q[1][0]); add(full.replace(/\(.*?\)/g, ""), ch); });
     (u.g[2] || []).forEach((p) => { (String(p).match(/[A-Z][A-Za-z ,'’-]*[.!?]/g) || []).forEach((s) => { if (s.split(" ").length >= 3) add(s, ch); }); });
