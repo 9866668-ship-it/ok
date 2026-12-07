@@ -75,7 +75,7 @@ def main():
     if a.tag and os.path.exists(qap): qa.update(json.load(open(qap)))
     seen = {}
     t0 = time.time(); n = 0
-    tmp_in, tmp_out = "/tmp/_ga_in.wav", "/tmp/_ga_out.mp3"
+    tmp_in, tmp_out = f"/tmp/_ga_in_{os.getpid()}.wav", f"/tmp/_ga_out_{os.getpid()}.mp3"  # 每个进程独立临时文件，并行不串音
 
     def synth(x, speed):
         model, voice, st, lang, _ = VOICES[x["v"]]

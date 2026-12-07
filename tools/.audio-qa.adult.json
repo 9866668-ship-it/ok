@@ -1562,5 +1562,141 @@
 "zh|知识": {
 "acc": 0.0,
 "heard": "这人呢"
+},
+"brown|I like active too.": {
+"acc": 0.75,
+"heard": "I like active 2."
+},
+"brown|an": {
+"acc": 0.0,
+"heard": "and"
+},
+"brown|too": {
+"acc": 0.0,
+"heard": "It's you."
+},
+"brown|realised": {
+"acc": 0.0,
+"heard": "realized"
+},
+"brown|movies": {
+"acc": 0.0,
+"heard": "Moveers"
+},
+"zh|在公共场合": {
+"acc": 0.8,
+"heard": "在公共场河"
+},
+"zh|茶": {
+"acc": 0.0,
+"heard": "什么啥"
+},
+"zh|当地的": {
+"acc": 0.67,
+"heard": "藏地的"
+},
+"zh|以……闻名": {
+"acc": 0.33,
+"heard": "以文明"
+},
+"zh|偶然": {
+"acc": 0.5,
+"heard": "路然"
+},
+"zh|想知道": {
+"acc": 0.67,
+"heard": "像知道"
+},
+"zh|商场": {
+"acc": 0.5,
+"heard": "商城"
+},
+"brown|When you visit a foreign country, it's important to know how to ask for help politely. 'Where are the restrooms?' is correct, but it may sound rude. If you say 'Excuse me, could you please tell me where the restrooms are?', it sounds much more polite. Usually, polite questions are longer. We often add expressions like 'Excuse me' or 'Pardon me'. Sometimes we even need to spend time leading into a request, for example, 'Excuse me, I wonder if you could help me.' It may seem harder to speak politely, but it's important to learn this skill.": {
+"acc": 0.84,
+"heard": "When you visit a foreign country, it's important to know how to ask for help politely. Where are the restrooms is correct, but it may sound rude. If you say excuse me, could you please tell me where the restrooms are? It sounds much more polite. Usually, polite questions are longer. We often add expressions like excuse me or pardon me. Sometimes we even need to spend time leading into a request. For example, excuse me, I wonder if you could help me."
+},
+"zh|音乐家": {
+"acc": 0.67,
+"heard": "音乐架"
+},
+"zh|提醒；使想起": {
+"acc": 0.8,
+"heard": "提醒试想起"
+},
+"zh|谜": {
+"acc": 0.0,
+"heard": "所以"
+},
+"zh|属于": {
+"acc": 0.0,
+"heard": "授予"
+},
+"zh|可能地": {
+"acc": 0.67,
+"heard": "可能的"
+},
+"zh|圆圈": {
+"acc": 0.0,
+"heard": "源泉啊"
+},
+"zh|吠叫": {
+"acc": 0.0,
+"heard": "废教"
+},
+"zh|追逐": {
+"acc": 0.5,
+"heard": "坠逐"
+},
+"zh|坐（过去式）": {
+"acc": 0.75,
+"heard": "做过去式"
+},
+"zh|鸟巢": {
+"acc": 0.5,
+"heard": "尿巢"
+},
+"zh|悠悠球": {
+"acc": 0.33,
+"heard": "有诱球"
+},
+"zh|包": {
+"acc": 0.0,
+"heard": "boll"
+},
+"zh|别针": {
+"acc": 0.5,
+"heard": "别整啊"
+},
+"zh|围兜": {
+"acc": 0.0,
+"heard": "维豆"
+},
+"zh|锅": {
+"acc": 0.0,
+"heard": "for good"
+},
+"zh|杯子": {
+"acc": 0.5,
+"heard": "被子"
+},
+"zh|小虫": {
+"acc": 0.5,
+"heard": "笑虫"
+},
+"zh|母鸡": {
+"acc": 0.0,
+"heard": "目击"
+},
+"zh|喷气机": {
+"acc": 0.67,
+"heard": "喷气剂"
+},
+"zh|鞋": {
+"acc": 0.0,
+"heard": "usia"
+},
+"zh|小鸡": {
+"acc": 0.5,
+"heard": "孝鸡"
 }
 }

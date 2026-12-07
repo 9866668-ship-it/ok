@@ -1782,5 +1782,177 @@
 "lily|bought": {
 "acc": 0.0,
 "heard": "But"
+},
+"max|taller": {
+"acc": 0.0,
+"heard": "Tall"
+},
+"max|I like taller too.": {
+"acc": 0.75,
+"heard": "I like tall too."
+},
+"max|shorter": {
+"acc": 0.0,
+"heard": "Sure."
+},
+"max|I like shorter too.": {
+"acc": 0.75,
+"heard": "I like Shor too."
+},
+"max|bigger": {
+"acc": 0.0,
+"heard": "Big"
+},
+"max|I like bigger too.": {
+"acc": 0.5,
+"heard": "I like Big 2."
+},
+"max|smaller": {
+"acc": 0.0,
+"heard": "small"
+},
+"max|I like smaller too.": {
+"acc": 0.75,
+"heard": "I like small too."
+},
+"max|older": {
+"acc": 0.0,
+"heard": "moles"
+},
+"max|I like older too.": {
+"acc": 0.75,
+"heard": "I like old too."
+},
+"max|younger": {
+"acc": 0.0,
+"heard": "Ziongge."
+},
+"max|I like younger too.": {
+"acc": 0.75,
+"heard": "I like young too."
+},
+"max|heavier": {
+"acc": 0.0,
+"heard": "Heavy."
+},
+"max|I like heavier too.": {
+"acc": 0.75,
+"heard": "I like heavy too."
+},
+"max|longer": {
+"acc": 0.0,
+"heard": "Long"
+},
+"max|I like longer too.": {
+"acc": 0.5,
+"heard": "I like long two."
+},
+"max|faster": {
+"acc": 0.0,
+"heard": "Fast."
+},
+"max|I like faster too.": {
+"acc": 0.5,
+"heard": "I like Fast 2."
+},
+"max|than": {
+"acc": 0.0,
+"heard": "Then"
+},
+"max|I like than too.": {
+"acc": 0.75,
+"heard": "I like them too."
+},
+"max|I'm taller than you.": {
+"acc": 0.75,
+"heard": "I'm tall than you."
+},
+"max|I'm 1.45 metres.": {
+"acc": 0.75,
+"heard": "I'm 1.45 mes."
+},
+"max|I'm 1.": {
+"acc": 0.5,
+"heard": "Time 1."
+},
+"max|42 metres.": {
+"acc": 0.0,
+"heard": "40 to me is"
+},
+"max|48 metres.": {
+"acc": 0.5,
+"heard": "48 minutes."
+},
+"max|I'm taller than you!": {
+"acc": 0.75,
+"heard": "I'm tall than you."
+},
+"max|But I'm older than you. I'm eleven.": {
+"acc": 0.71,
+"heard": "But I'm old than you. I'm 11."
+},
+"max|I'm eleven.": {
+"acc": 0.5,
+"heard": "I'm 11."
+},
+"max|Ha!": {
+"acc": 0.0,
+"heard": "Hi!"
+},
+"max|And who is faster?": {
+"acc": 0.75,
+"heard": "and who is fast."
+},
+"max|She is taller than me.": {
+"acc": 0.6,
+"heard": "She was tall than me."
+},
+"max|Summer is hotter than spring.": {
+"acc": 0.8,
+"heard": "Summer is higher than spring."
+},
+"max|are": {
+"acc": 0.0,
+"heard": "No!"
+},
+"max|by": {
+"acc": 0.0,
+"heard": "Bye!"
+},
+"max|sea": {
+"acc": 0.0,
+"heard": "Say"
+},
+"max|In": {
+"acc": 0.0,
+"heard": "Send"
+},
+"max|hotter": {
+"acc": 0.0,
+"heard": "Hi!"
+},
+"max|summer": {
+"acc": 0.0,
+"heard": "Some"
+},
+"max|cooler": {
+"acc": 0.0,
+"heard": "Cool!"
+},
+"emma|Christmas": {
+"acc": 0.0,
+"heard": "Chris Mercer"
+},
+"emma|Halloween": {
+"acc": 0.0,
+"heard": "have followed where we went"
+},
+"emma|mooncake": {
+"acc": 0.0,
+"heard": "Moon take"
+},
+"emma|I like mooncake too.": {
+"acc": 0.75,
+"heard": "I like moon cake too."
 }
 }
