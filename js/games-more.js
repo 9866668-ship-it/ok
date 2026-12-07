@@ -202,7 +202,8 @@
       tries = 0; busy = false; aimZ = 0;
       var n = ctx.round < 3 ? 3 : 4, opts = K.sample(ctx.items, n); target = opts[0]; opts = K.shuffle(opts);
       var gap = st.portrait ? 2.5 : 3.4, cols = K.shuffle([0, 1, 2, 3, 4]);
-      planets = opts.map(function (it, i) { return makePlanet(it, cols[i], (i - (n - 1) / 2) * gap, (st.portrait ? 1.8 : 1.2) + (i % 2 ? -0.9 : 0.9) * (st.portrait ? 1.3 : 0.5)); });
+      var PP = n === 4 ? [[-1.75, 3], [1.75, 3], [-1.75, 0.2], [1.75, 0.2]] : [[-2, 2.8], [0, 0.6], [2, 2.8]];  // 竖屏：两行排布
+      planets = opts.map(function (it, i) { return st.portrait ? makePlanet(it, cols[i], PP[i][0], PP[i][1]) : makePlanet(it, cols[i], (i - (n - 1) / 2) * gap, 1.2 + (i % 2 ? -0.9 : 0.9) * 0.5); });
       ctx.replay = function () { ctx.say(target.en); };
       setTimeout(function () { ctx.say(target.en); }, 900);
       ctx.dots();
@@ -631,7 +632,7 @@
       var n = s.en.trim().split(/\s+/).length; return n >= 3 && n <= maxW;
     });
     if (sents.length < 2) { K.toast(Z("先多学几个单元的句子再来玩吧", "Learn more sentences first")); return setTimeout(function () { ctx.finish(); }, 50); }
-    var st = ctx.stage = new Stage(ctx.host, { camZ: 13, camY: 6, lookY: 0.4, width: 14, widthP: 9.6, fov: 42 });
+    var st = ctx.stage = new Stage(ctx.host, { camZ: 13, camY: 6, lookY: 0.4, lookYP: 3, width: 14, widthP: 9.6, fov: 42 });
     st.ground(0, 0.2);
     var gnd = new T3.Mesh(new T3.PlaneGeometry(80, 40), new T3.MeshToonMaterial({ map: (function () { var t = L.grassTex().clone(); t.needsUpdate = true; t.repeat.set(10, 5); return t; })(), gradientMap: grad() }));
     gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; st.scene.add(gnd);

@@ -642,3 +642,4 @@ body[data-view=game] main { padding: 0; max-width: none }
 .gwrap.g-slice { background: linear-gradient(180deg, #3b2a7a 0, #b0479a 45%, #ff9a6b 80%, #ffd08a 100%) }
 .gwrap.g-train { background: linear-gradient(180deg, #8fd3ff 0, #d8f0ff 60%, #f0faff 100%) }
 @media (prefers-reduced-motion: reduce) { .gspeed.on, .gstage.shake, .gstage.shake2 { animation: none } }
+@media (max-width: 480px) { .gword { padding: 8px 14px; gap: 8px } .gword .spell { letter-spacing: 1px; font-size: 22px } .gword small { font-size: 14px } }

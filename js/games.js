@@ -99,9 +99,10 @@
       st.portrait = cam.aspect < 0.8;
       var need = (st.portrait && opt.widthP) || opt.width || 12, vfov = cam.fov * Math.PI / 180;
       var dist = Math.max(opt.camZ || 14, (need / 2) / Math.tan(vfov / 2) / cam.aspect + 1.5);
-      var dir = cam.position.clone().sub(new T3.Vector3(0, opt.lookY || 0, 0)).normalize();
-      cam.position.copy(dir.multiplyScalar(dist)).add(new T3.Vector3(0, opt.lookY || 0, 0));
-      cam.lookAt(0, opt.lookY || 0, 0);
+      var ly = st.portrait && opt.lookYP != null ? opt.lookYP : opt.lookY || 0;  // 竖屏可单独设注视高度，避免场景被顶部提示挡住
+      var dir = new T3.Vector3(0, (opt.camY || 0) - (opt.lookY || 0), opt.camZ || 14).normalize();
+      cam.position.copy(dir.multiplyScalar(dist)).add(new T3.Vector3(0, ly, 0));
+      cam.lookAt(0, ly, 0);
       cam.updateProjectionMatrix();
     }
     this.resize = resize;
