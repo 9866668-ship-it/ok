@@ -895,10 +895,6 @@
 "acc": 0.0,
 "heard": "B"
 },
-"brown|for": {
-"acc": 0.0,
-"heard": "4"
-},
 "brown|one": {
 "acc": 0.0,
 "heard": "1"
@@ -3690,5 +3686,29 @@
 "brown|which": {
 "acc": 0.0,
 "heard": "We're chir"
+},
+"brown|spot": {
+"acc": 0.0,
+"heard": "is bought."
+},
+"brown|Five kites at the lake.": {
+"acc": 0.8,
+"heard": "5. Kite of the Lake"
+},
+"brown|feet": {
+"acc": 0.0,
+"heard": "of EAT."
+},
+"brown|see": {
+"acc": 0.0,
+"heard": "A C"
+},
+"brown|sea": {
+"acc": 0.0,
+"heard": "A C"
+},
+"brown|A bee in a tree.": {
+"acc": 0.8,
+"heard": "A bee and a tree."
 }
 }
