@@ -949,19 +949,15 @@
 },
 "mia|sister's": {
 "acc": 0.0,
-"heard": "Sester!"
+"heard": "It says"
 },
 "mia|She": {
 "acc": 0.0,
-"heard": "C"
+"heard": "Let's see."
 },
 "mia|old": {
 "acc": 0.0,
-"heard": "Hold."
-},
-"mia|brother": {
-"acc": 0.0,
-"heard": "Bruthy"
+"heard": "moles"
 },
 "mia|he": {
 "acc": 0.0,
@@ -969,7 +965,7 @@
 },
 "mia|eat": {
 "acc": 0.0,
-"heard": "\"Eta\""
+"heard": "Leader"
 },
 "brown|I have twelve crayons. There are twenty boys in my class.": {
 "acc": 0.82,
@@ -993,23 +989,11 @@
 },
 "kai|to": {
 "acc": 0.0,
-"heard": "Doa"
-},
-"kai|zoo": {
-"acc": 0.0,
-"heard": "zero"
-},
-"kai|It's": {
-"acc": 0.0,
-"heard": "I had some."
+"heard": "Do I?"
 },
 "kai|ears": {
 "acc": 0.0,
-"heard": "Yes"
-},
-"kai|tall": {
-"acc": 0.0,
-"heard": "Dolly"
+"heard": "Bias."
 },
 "zh|医生": {
 "acc": 0.5,
@@ -1025,7 +1009,7 @@
 },
 "max|farmer": {
 "acc": 0.0,
-"heard": "Farm"
+"heard": "farm"
 },
 "max|I like farmer too.": {
 "acc": 0.75,
@@ -1033,7 +1017,7 @@
 },
 "max|cook": {
 "acc": 0.0,
-"heard": "Cookie"
+"heard": "Okay"
 },
 "max|driver": {
 "acc": 0.0,
@@ -1057,11 +1041,11 @@
 },
 "max|firefighter": {
 "acc": 0.0,
-"heard": "Bye fine."
+"heard": "Bye fire!"
 },
 "max|I like firefighter too.": {
-"acc": 0.5,
-"heard": "I like FIFI 2."
+"acc": 0.75,
+"heard": "I like FIFI too."
 },
 "max|I like pilot too.": {
 "acc": 0.75,
@@ -1089,15 +1073,11 @@
 },
 "max|father": {
 "acc": 0.0,
-"heard": "Star!"
+"heard": "Stars"
 },
 "max|He": {
 "acc": 0.0,
 "heard": "T"
-},
-"max|sick": {
-"acc": 0.0,
-"heard": "second"
 },
 "max|She": {
 "acc": 0.0,
@@ -1105,23 +1085,19 @@
 },
 "max|makes": {
 "acc": 0.0,
-"heard": "Maxa"
+"heard": "Max"
 },
 "max|planes": {
 "acc": 0.0,
-"heard": "Plans"
+"heard": "plans"
 },
 "max|be": {
 "acc": 0.0,
 "heard": "B"
 },
-"max|cool": {
-"acc": 0.0,
-"heard": "QI"
-},
 "emma|o'clock": {
 "acc": 0.0,
-"heard": "a clog"
+"heard": "A clarky."
 },
 "emma|I like o'clock too.": {
 "acc": 0.75,
@@ -1149,19 +1125,11 @@
 },
 "emma|at": {
 "acc": 0.0,
-"heard": "But"
-},
-"emma|twenty": {
-"acc": 0.0,
-"heard": "20"
+"heard": "Right here"
 },
 "emma|forty": {
 "acc": 0.0,
 "heard": "40"
-},
-"emma|bed": {
-"acc": 0.0,
-"heard": "Bad"
 },
 "zh|网球": {
 "acc": 0.5,
@@ -1169,31 +1137,23 @@
 },
 "mia|skating": {
 "acc": 0.0,
-"heard": "Scating!"
+"heard": "Scaring."
 },
 "zh|滑冰": {
 "acc": 0.5,
 "heard": "滑饼"
 },
-"mia|skiing": {
-"acc": 0.0,
-"heard": "skin"
-},
-"mia|Day": {
-"acc": 0.0,
-"heard": "Dae"
-},
 "mia|at": {
 "acc": 0.0,
-"heard": "add"
+"heard": "And that..."
 },
 "mia|our": {
 "acc": 0.0,
-"heard": "Elk"
+"heard": "So"
 },
 "mia|He": {
 "acc": 0.0,
-"heard": "teeth"
+"heard": "See"
 },
 "mia|tired": {
 "acc": 0.0,
@@ -1201,6 +1161,106 @@
 },
 "mia|but": {
 "acc": 0.0,
-"heard": "Bertie"
+"heard": "butter"
+},
+"lily|It's ten yuan.": {
+"acc": 0.33,
+"heard": "It's 10 UN."
+},
+"lily|Twelve dollars, please.": {
+"acc": 0.33,
+"heard": "$12, please."
+},
+"lily|I'd like some chips.": {
+"acc": 0.75,
+"heard": "I like some chips."
+},
+"lily|eat": {
+"acc": 0.0,
+"heard": "Wheat"
+},
+"lily|too": {
+"acc": 0.0,
+"heard": "Two."
+},
+"lily|Eat": {
+"acc": 0.0,
+"heard": "Wheat"
+},
+"lily|be": {
+"acc": 0.0,
+"heard": "B"
+},
+"oliver|I like ship too.": {
+"acc": 0.75,
+"heard": "I like ship 2."
+},
+"oliver|on foot": {
+"acc": 0.5,
+"heard": "a long foot"
+},
+"oliver|I walk to school.": {
+"acc": 0.75,
+"heard": "I walked to school."
+},
+"oliver|That's cool!": {
+"acc": 0.5,
+"heard": "That's cooler."
+},
+"oliver|In": {
+"acc": 0.0,
+"heard": "Lend"
+},
+"oliver|by": {
+"acc": 0.0,
+"heard": "Bye bye"
+},
+"oliver|or": {
+"acc": 0.0,
+"heard": "Lord,"
+},
+"oliver|live": {
+"acc": 0.0,
+"heard": "life"
+},
+"oliver|She": {
+"acc": 0.0,
+"heard": "I see."
+},
+"emma|library": {
+"acc": 0.0,
+"heard": "libraries"
+},
+"emma|I like library too.": {
+"acc": 0.75,
+"heard": "I like library tools."
+},
+"emma|gym": {
+"acc": 0.0,
+"heard": "to Jima"
+},
+"emma|I like gym too.": {
+"acc": 0.75,
+"heard": "I like Jim too."
+},
+"emma|canteen": {
+"acc": 0.0,
+"heard": "Contine"
+},
+"emma|I like office too.": {
+"acc": 0.75,
+"heard": "I like Office 2."
+},
+"emma|I like garden too.": {
+"acc": 0.75,
+"heard": "I like garden tooth."
+},
+"emma|I like first floor too.": {
+"acc": 0.8,
+"heard": "I like first floor 2."
+},
+"emma|We read books there.": {
+"acc": 0.75,
+"heard": "We raid books there."
 }
 }
