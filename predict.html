@@ -80,7 +80,7 @@ nav .mid i{width:46px;height:46px;margin:-6px auto 2px;border-radius:50%;display
 </head>
 <body>
 <div class="phone">
-  <div class="top"><a class="ico" href="index.html">‹</a><div class="online">实时在线<b>8,854</b>人</div><div class="ico">☀</div></div>
+  <div class="top"><a class="ico" href="arena.html">‹</a><div class="online">实时在线<b>8,854</b>人</div><div class="ico">☀</div></div>
   <h2>足球预测</h2>
   <div class="lg"><span class="on">全部</span><span>世界杯</span><span>欧洲杯</span><span>欧冠</span><span>南美解放者杯</span><span>亚冠</span><span>亚洲杯</span><span>非洲杯</span><span>南美杯</span></div>
 
@@ -113,7 +113,7 @@ nav .mid i{width:46px;height:46px;margin:-6px auto 2px;border-radius:50%;display
   </div>
   <div class="cost" id="cost">请先选择一场比赛</div>
   <nav>
-    <a href="#"><i>💬</i>互动</a><a href="stats.html"><i>📊</i>统计</a><a href="index.html" class="mid on"><i>👁</i>预测</a><a href="#"><i>💎</i>能量</a><a href="#"><i>👤</i>我的</a>
+    <a href="#"><i>💬</i>互动</a><a href="stats.html"><i>📊</i>统计</a><a href="index.html" class="mid on"><i>👁</i>预测</a><a href="energy.html"><i>💎</i>能量</a><a href="#"><i>👤</i>我的</a>
   </nav>
 </div>
 
@@ -149,7 +149,7 @@ $('go').onclick=()=>{const x=MATCHES[cur],c=chosen();$('dh').textContent=x.h;$('
   $('rows').innerHTML=c.map(i=>`<div class="row"><span>${i.nextElementSibling.textContent}</span><b>10 能量</b></div>`).join('');
   $('dn').textContent=`共 ${c.length} 项 × 每项 10 能量`;$('dt').textContent=c.length*10;$('mask').classList.add('on')};
 $('cancel').onclick=()=>$('mask').classList.remove('on');
-$('ok').onclick=()=>location.href='analyze.html';
+$('ok').onclick=()=>{try{sessionStorage.setItem('sport','f');sessionStorage.setItem('match',JSON.stringify(MATCHES[cur]))}catch(e){}location.href='analyze.html'};
 /* 16 智能体小环 */
 const s=$('ag');let h='';for(let i=0;i<15;i++){const a=i/15*2*Math.PI-Math.PI/2;h+=`<circle cx="${39+22*Math.cos(a)}" cy="${25+20*Math.sin(a)}" r="2.6" fill="hsl(${i*24},60%,65%)"/>`}
 s.innerHTML=h+`<circle cx="39" cy="25" r="9" fill="#e8c675"/><polygon points="39,19.5 43.5,22.8 41.8,28.5 36.2,28.5 34.5,22.8" fill="#07050d"/>`;

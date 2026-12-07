@@ -93,7 +93,7 @@ html,body{background:#000;color:var(--text);font-family:-apple-system,"PingFang 
   <div class="result" id="res">
     <div class="flash" id="flash"></div>
     <div class="rh">主脑综合预测</div>
-    <div class="score" id="score">2 : 1</div>
+    <div class="score" id="score">--</div>
     <div class="teams"><span>帕克塔科 (主)</span><span>泰拉克托 (客)</span></div>
     <div class="consensus"><span>15 位专家共识度<br><small style="color:var(--mute)">倾向一致的专家占比</small></span><b id="cons">--</b></div>
     <div class="mk" id="mk"></div>
@@ -105,6 +105,8 @@ html,body{background:#000;color:var(--text);font-family:-apple-system,"PingFang 
 <div class="toast" id="toast"></div>
 
 <script>
+let SPORT='f',MT=null;try{SPORT=sessionStorage.getItem('sport')||'f';MT=JSON.parse(sessionStorage.getItem('match')||'null')}catch(e){}
+const BCON=['场馆灯光与主场氛围对投射影响小','预计首发五人齐整,轮换稳定','主队 1 名替补受伤,不影响主力','让分盘小幅向主队倾斜','主队背靠背,体能略受影响','主队近 10 个主场 7 胜','裁判场均犯规 42 次,罚球机会多','主队争季后赛席位,战意强','舆论偏向主队但分歧不大','主队快攻多,客队三分依赖高','主队净效率近 10 场 +6.2','主队近 5 场 4 胜 1 负','主队内线对客队中锋有身高优势','客队主教练常用小阵容','近 5 次交锋大分居多'];
 const AG=[
  ['天气','#59b8e6','晴,12°C,风速小,对传控无明显影响'],
  ['阵容','#5fd39a','主队预计首发 11 人齐整,客队中场轮换'],
@@ -122,6 +124,7 @@ const AG=[
  ['教练','#c79a4a','客队教练主场外战绩偏保守'],
  ['交锋','#a56ad8','近 6 次交锋主队 3 胜 2 平 1 负,小球居多']
 ];
+if(SPORT==='b')AG.forEach((a,i)=>a[2]=BCON[i]);
 const $=id=>document.getElementById(id);
 const stage=$('stage'),lines=$('lines'),feed=$('feed');
 const nodes=AG.map((a,i)=>{
@@ -146,10 +149,15 @@ function step(){
   }
 }
 /* 示例结果:上线时由接口返回 */
-const RESULT={score:'2 : 1',consensus:11,picks:[
+const RESULT_F={score:'2 : 1',consensus:11,picks:[
   {m:'让球',p:'帕克塔科 平手',conf:64,yes:10,line:'主队水位 0.88'},
   {m:'大小球',p:'大 2/2.5 球',conf:58,yes:9,line:'大水 0.97'},
   {m:'角球',p:'小 9 个',conf:55,yes:8,line:'小水 0.98'}]};
+const RESULT_B={score:'112 : 106',consensus:10,picks:[
+  {m:'让分',p:'主队 -4.5',conf:61,yes:9,line:'主队水位 0.90'},
+  {m:'大小分',p:'大 224.5',conf:57,yes:8,line:'大水 0.95'}]};
+const RESULT=SPORT==='b'?RESULT_B:RESULT_F;
+if(MT){document.querySelector('.vs').innerHTML=MT.h+'<em>VS</em>'+MT.a;document.querySelector('.teams').innerHTML='<span>'+MT.h+' (主)</span><span>'+MT.a+' (客)</span>'}
 function reveal(){
   clearInterval(clock);$('flash').classList.add('go');
   $('res').classList.add('show');$('score').textContent=RESULT.score;
@@ -161,7 +169,7 @@ function reveal(){
   setTimeout(()=>document.querySelectorAll('.pk .c i').forEach(e=>e.style.width=e.dataset.w+'%'),100);
 }
 $('share').onclick=()=>{
-  const txt=`【智见未来】帕克塔科 VS 泰拉克托\n主脑预测比分 ${RESULT.score}\n`+RESULT.picks.map(k=>`${k.m}:${k.p}(信心${k.conf}%)`).join('\n')+`\n15位专家共识 ${RESULT.consensus}/15\n预测为概率估计,不构成保证。`;
+  const txt=`【智见未来】${MT?MT.h+' VS '+MT.a:'帕克塔科 VS 泰拉克托'}\n主脑预测比分 ${RESULT.score}\n`+RESULT.picks.map(k=>`${k.m}:${k.p}(信心${k.conf}%)`).join('\n')+`\n15位专家共识 ${RESULT.consensus}/15\n预测为概率估计,不构成保证。`;
   const p=$('poster');p.style.display='block';p.textContent=txt;
   try{navigator.clipboard.writeText(txt).then(()=>toast('已复制分享文案'),()=>toast('请长按文字复制'))}catch(e){toast('请长按文字复制')}};
 $('again').onclick=()=>location.href='predict.html';
