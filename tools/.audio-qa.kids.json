@@ -1262,5 +1262,153 @@
 "emma|We read books there.": {
 "acc": 0.75,
 "heard": "We raid books there."
+},
+"emma|Our": {
+"acc": 0.0,
+"heard": "always"
+},
+"emma|a": {
+"acc": 0.0,
+"heard": "Hey"
+},
+"emma|The": {
+"acc": 0.0,
+"heard": "Hello there."
+},
+"emma|the": {
+"acc": 0.0,
+"heard": "Hello there."
+},
+"emma|second": {
+"acc": 0.0,
+"heard": "Secondy"
+},
+"emma|in": {
+"acc": 0.0,
+"heard": "and uh"
+},
+"emma|it": {
+"acc": 0.0,
+"heard": "(in foreign language)"
+},
+"emma|read": {
+"acc": 0.0,
+"heard": "Ride"
+},
+"lily|fridge": {
+"acc": 0.0,
+"heard": "of Ridge."
+},
+"lily|mirror": {
+"acc": 0.0,
+"heard": "Mira"
+},
+"lily|They're on the table.": {
+"acc": 0.75,
+"heard": "They are on the table."
+},
+"lily|They're on the bed.": {
+"acc": 0.75,
+"heard": "They are on the bed."
+},
+"lily|Mum is in the kitchen.": {
+"acc": 0.8,
+"heard": "Mom is in the kitchen."
+},
+"lily|They're in the bag.": {
+"acc": 0.75,
+"heard": "They are in the bag"
+},
+"lily|wall": {
+"acc": 0.0,
+"heard": "while"
+},
+"lily|schoolbag": {
+"acc": 0.0,
+"heard": "school bag"
+},
+"lily|at": {
+"acc": 0.0,
+"heard": "that"
+},
+"oliver|class": {
+"acc": 0.0,
+"heard": "a glass"
+},
+"oliver|I like class too.": {
+"acc": 0.75,
+"heard": "I like class 2."
+},
+"oliver|On": {
+"acc": 0.0,
+"heard": "Lond"
+},
+"oliver|he": {
+"acc": 0.0,
+"heard": "Hey"
+},
+"oliver|after": {
+"acc": 0.0,
+"heard": "laughter"
+},
+"oliver|Thursdays": {
+"acc": 0.0,
+"heard": "Thursday's"
+},
+"oliver|his": {
+"acc": 0.0,
+"heard": "Here's"
+},
+"oliver|mum": {
+"acc": 0.0,
+"heard": "The moms"
+},
+"oliver|watches": {
+"acc": 0.0,
+"heard": "watch is it"
+},
+"oliver|At": {
+"acc": 0.0,
+"heard": "but"
+},
+"max|write": {
+"acc": 0.0,
+"heard": "Right"
+},
+"max|I like watch TV too.": {
+"acc": 0.6,
+"heard": "I like watch TV2."
+},
+"max|I like wash too.": {
+"acc": 0.75,
+"heard": "I like Wash 2."
+},
+"max|I like listen too.": {
+"acc": 0.75,
+"heard": "I like listen to."
+},
+"max|Where is your brother?": {
+"acc": 0.75,
+"heard": "Where is your breath?"
+},
+"max|He's cooking!": {
+"acc": 0.5,
+"heard": "He is cooking."
+},
+"max|She is writing a letter.": {
+"acc": 0.6,
+"heard": "She is riding a lead."
+},
+"max|They are swimming in the river.": {
+"acc": 0.83,
+"heard": "They are swimming in the riv."
+},
+"max|newspaper": {
+"acc": 0.0,
+"heard": "NewsPap"
+},
+"max|flowers": {
+"acc": 0.0,
+"heard": "Flows"
 }
 }

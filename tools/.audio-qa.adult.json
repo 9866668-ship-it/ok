@@ -1442,5 +1442,45 @@
 "zh|迟到的": {
 "acc": 0.67,
 "heard": "迟到德"
+},
+"brown|manners": {
+"acc": 0.0,
+"heard": "matters"
+},
+"brown|straight": {
+"acc": 0.0,
+"heard": "Australia"
+},
+"brown|up": {
+"acc": 0.0,
+"heard": "I'll be"
+},
+"brown|the": {
+"acc": 0.0,
+"heard": "There."
+},
+"brown|mouth": {
+"acc": 0.0,
+"heard": "mouse"
+},
+"brown|their": {
+"acc": 0.0,
+"heard": "There."
+},
+"zh|垃圾": {
+"acc": 0.0,
+"heard": "辣剂"
+},
+"zh|发明家": {
+"acc": 0.67,
+"heard": "发明架"
+},
+"zh|祝愿": {
+"acc": 0.0,
+"heard": "住院"
+},
+"zh|语言": {
+"acc": 0.5,
+"heard": "预言"
 }
 }
