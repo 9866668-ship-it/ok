@@ -5,11 +5,11 @@
 },
 "emma|Ready? Go!": {
 "acc": 0.5,
-"heard": "If ready's go."
+"heard": "Ready's go!"
 },
 "mia|Perfect! You are a star!": {
-"acc": 0.4,
-"heard": "Perfect, your star."
+"acc": 0.6,
+"heard": "Perfect, you're a star."
 },
 "mia|Wow, great!": {
 "acc": 0.5,
@@ -966,14 +966,6 @@
 "brown|straight": {
 "acc": 0.0,
 "heard": "Australia"
-},
-"brown|up": {
-"acc": 0.0,
-"heard": "I'll be"
-},
-"brown|the": {
-"acc": 0.0,
-"heard": "There."
 },
 "brown|mouth": {
 "acc": 0.0,
@@ -2127,165 +2119,93 @@
 "acc": 0.0,
 "heard": "there"
 },
-"mia|I like air too.": {
-"acc": 0.75,
-"heard": "I like Air 2."
-},
 "mia|We should recycle paper and plastic.": {
 "acc": 0.83,
-"heard": "We should recycle PAP and plastic."
-},
-"mia|away": {
-"acc": 0.0,
-"heard": "SAWAY"
+"heard": "we should recycle PAP and plastic."
 },
 "mia|of": {
 "acc": 0.0,
-"heard": "I love"
+"heard": "Hello"
 },
 "mia|tonnes": {
 "acc": 0.0,
-"heard": "Tons!"
+"heard": "TONDS"
 },
 "mia|A": {
 "acc": 0.0,
-"heard": "Play!"
+"heard": "They"
 },
 "mia|lot": {
 "acc": 0.0,
-"heard": "Light"
+"heard": "light"
 },
 "mia|it": {
 "acc": 0.0,
-"heard": "You're led to"
+"heard": "you later"
 },
 "mia|ends": {
 "acc": 0.0,
-"heard": "Lens"
+"heard": "events."
 },
 "mia|up": {
 "acc": 0.0,
-"heard": "An Opie."
+"heard": "an op-"
 },
 "mia|Sea": {
 "acc": 0.0,
-"heard": "C"
-},
-"mia|think": {
-"acc": 0.0,
-"heard": "stanker"
+"heard": "Say"
 },
 "mia|This": {
 "acc": 0.0,
-"heard": "with that sir."
-},
-"mia|we": {
-"acc": 0.0,
-"heard": "Wait"
-},
-"mia|carry": {
-"acc": 0.0,
-"heard": "Carrie"
+"heard": "with their search"
 },
 "mia|own": {
 "acc": 0.0,
-"heard": "Zone!"
-},
-"mia|to": {
-"acc": 0.0,
-"heard": "So"
+"heard": "known"
 },
 "mia|If": {
 "acc": 0.0,
-"heard": "Therefore"
+"heard": "in a f"
 },
 "mia|all": {
 "acc": 0.0,
-"heard": "No!"
-},
-"oliver|born": {
-"acc": 0.0,
-"heard": "The bones"
+"heard": "No"
 },
 "oliver|I like born too.": {
 "acc": 0.75,
 "heard": "I like born tooth."
 },
-"oliver|I like painter too.": {
-"acc": 0.75,
-"heard": "I like pain to too."
-},
-"oliver|won": {
-"acc": 0.0,
-"heard": "The wand."
-},
-"oliver|I like won too.": {
-"acc": 0.75,
-"heard": "I like one too."
-},
 "oliver|I like hero too.": {
 "acc": 0.75,
-"heard": "I like hero 2s"
+"heard": "I like hero 2's"
 },
 "oliver|Yuan Longping.": {
 "acc": 0.0,
-"heard": "you and long-ting her"
+"heard": "you in long-ting her"
 },
 "oliver|she": {
 "acc": 0.0,
-"heard": "I see."
-},
-"oliver|new": {
-"acc": 0.0,
-"heard": "Then use"
-},
-"oliver|Nobel": {
-"acc": 0.0,
-"heard": "No bell"
-},
-"oliver|woman": {
-"acc": 0.0,
-"heard": "Women's"
-},
-"oliver|be": {
-"acc": 0.0,
-"heard": "B"
+"heard": "I see"
 },
 "kai|trip": {
 "acc": 0.0,
-"heard": "treble"
-},
-"kai|I like trip too.": {
-"acc": 0.75,
-"heard": "I like trip 2."
-},
-"kai|I like camp too.": {
-"acc": 0.75,
-"heard": "I like camp 2."
+"heard": "Trevor"
 },
 "kai|I like lost too.": {
-"acc": 0.5,
-"heard": "I like loss 2."
+"acc": 0.75,
+"heard": "I like loss too."
 },
 "kai|I like while too.": {
 "acc": 0.75,
 "heard": "I like wild too."
 },
-"kai|our": {
-"acc": 0.0,
-"heard": "hour"
-},
 "kai|saw": {
 "acc": 0.0,
-"heard": "It's all"
+"heard": "is all"
 },
 "kai|took": {
 "acc": 0.0,
-"heard": "Toga"
-},
-"kai|turned": {
-"acc": 0.0,
-"heard": "Tarenbir"
+"heard": "Tokyo"
 },
 "kai|felt": {
 "acc": 0.0,
@@ -2293,23 +2213,15 @@
 },
 "kai|teacher's": {
 "acc": 0.0,
-"heard": "teachers"
+"heard": "Eat Chez"
 },
 "kai|If": {
 "acc": 0.0,
-"heard": "They're not."
+"heard": "ever"
 },
 "kai|guard": {
 "acc": 0.0,
-"heard": "God."
-},
-"lily|I like miss too.": {
-"acc": 0.75,
-"heard": "I like Miss 2."
-},
-"lily|I like wish too.": {
-"acc": 0.75,
-"heard": "I like Wish 2."
+"heard": "God"
 },
 "lily|I like goal too.": {
 "acc": 0.75,
@@ -2319,37 +2231,17 @@
 "acc": 0.75,
 "heard": "What's your favorite memory?"
 },
-"lily|six": {
-"acc": 0.0,
-"heard": "6"
-},
-"lily|will": {
-"acc": 0.0,
-"heard": "Well."
-},
 "lily|Li": {
 "acc": 0.0,
 "heard": "Lie."
 },
-"mia|I like introduce too.": {
-"acc": 0.75,
-"heard": "I like introduce 2."
-},
 "mia|age": {
 "acc": 0.0,
-"heard": "and they just..."
-},
-"mia|I like age too.": {
-"acc": 0.75,
-"heard": "I like age 2."
+"heard": "and they just"
 },
 "mia|grade": {
 "acc": 0.0,
 "heard": "Great"
-},
-"mia|I like grade too.": {
-"acc": 0.75,
-"heard": "I like grade 2."
 },
 "mia|I like pen pal too.": {
 "acc": 0.6,
@@ -2377,19 +2269,15 @@
 },
 "mia|Lei": {
 "acc": 0.0,
-"heard": "Late."
+"heard": "play"
 },
 "mia|I'm": {
 "acc": 0.0,
-"heard": "Sime!"
+"heard": "Sime"
 },
 "mia|or": {
 "acc": 0.0,
 "heard": "more"
-},
-"mia|your": {
-"acc": 0.0,
-"heard": "You're..."
 },
 "mia|Grade": {
 "acc": 0.0,
@@ -2397,23 +2285,11 @@
 },
 "mia|live": {
 "acc": 0.0,
-"heard": "Life."
+"heard": "life"
 },
 "mia|favourite": {
 "acc": 0.0,
-"heard": "Favorite"
-},
-"mia|write": {
-"acc": 0.0,
-"heard": "Right"
-},
-"max|I like subject too.": {
-"acc": 0.75,
-"heard": "I like subject to"
-},
-"max|I like IT too.": {
-"acc": 0.5,
-"heard": "I like IT2."
+"heard": "favorite"
 },
 "max|What's your favourite subject?": {
 "acc": 0.75,
@@ -2429,7 +2305,7 @@
 },
 "max|Mr.": {
 "acc": 0.0,
-"heard": "Messed."
+"heard": "missed"
 },
 "max|Lee.": {
 "acc": 0.0,
@@ -2437,7 +2313,7 @@
 },
 "max|We have PE on Monday afternoon.": {
 "acc": 0.83,
-"heard": "We have P.E. on Monday afternoon."
+"heard": "We have PD on Monday afternoon."
 },
 "max|Whose book is this? —It's Lucy's.": {
 "acc": 0.67,
@@ -2445,19 +2321,19 @@
 },
 "max|At": {
 "acc": 0.0,
-"heard": "And that..."
+"heard": "That"
 },
 "max|We": {
 "acc": 0.0,
-"heard": "Wait!"
+"heard": "wait"
 },
 "max|under": {
 "acc": 0.0,
-"heard": "Clunge!"
+"heard": "plunge"
 },
 "max|Yang": {
 "acc": 0.0,
-"heard": "Ziong"
+"heard": "Young"
 },
 "max|colours": {
 "acc": 0.0,
@@ -2465,67 +2341,39 @@
 },
 "max|favourite": {
 "acc": 0.0,
-"heard": "Favorite"
+"heard": "favorite"
 },
 "emma|meat": {
 "acc": 0.0,
 "heard": "Mater"
 },
-"emma|milk": {
-"acc": 0.0,
-"heard": "milker"
-},
-"emma|egg": {
-"acc": 0.0,
-"heard": "Hey, girl."
-},
 "emma|Let's make a sandwich for lunch!": {
 "acc": 0.83,
-"heard": "Let's make a sandwich for launchy."
+"heard": "Let's make a sandwich for laundry."
 },
 "emma|Two, please. And some cheese.": {
 "acc": 0.8,
-"heard": "Two plays and some cheese."
+"heard": "two plays and some cheese."
 },
 "emma|Two, please.": {
 "acc": 0.5,
 "heard": "two plays"
 },
-"emma|plate": {
-"acc": 0.0,
-"heard": "Play to"
-},
-"emma|A": {
-"acc": 0.0,
-"heard": "Hey"
-},
 "emma|or": {
 "acc": 0.0,
-"heard": "Oh, does it?"
+"heard": "boy was that"
 },
 "emma|eggs": {
 "acc": 0.0,
-"heard": "Agnesons"
+"heard": "Agassons"
 },
 "emma|beans": {
 "acc": 0.0,
-"heard": "BANDS!"
+"heard": "BANDS"
 },
 "emma|key": {
 "acc": 0.0,
 "heard": "Okay yeah"
-},
-"lily|I like club too.": {
-"acc": 0.75,
-"heard": "I like club 2."
-},
-"lily|I like member too.": {
-"acc": 0.75,
-"heard": "I like member 2."
-},
-"lily|I like show too.": {
-"acc": 0.75,
-"heard": "I like show 2."
 },
 "lily|practise": {
 "acc": 0.0,
@@ -2535,37 +2383,13 @@
 "acc": 0.75,
 "heard": "I like practice too."
 },
-"lily|OK, I'll try. Thanks!": {
-"acc": 0.75,
-"heard": "Okay, I'll try. Thanks."
-},
-"lily|OK, I'll try.": {
-"acc": 0.67,
-"heard": "Okay, I'll try."
-},
-"lily|Let's play / basketball.": {
-"acc": 0.67,
-"heard": "Let's play/basket ball."
-},
 "lily|an": {
 "acc": 0.0,
-"heard": "One."
-},
-"lily|Tuesdays": {
-"acc": 0.0,
-"heard": "Tuesday's."
-},
-"kai|I like video call too.": {
-"acc": 0.8,
-"heard": "I like video call 2."
-},
-"kai|I like wait for too.": {
-"acc": 0.8,
-"heard": "I like wait for two."
+"heard": "*s"
 },
 "kai|practise": {
 "acc": 0.0,
-"heard": "Practice"
+"heard": "practice"
 },
 "kai|I like practise too.": {
 "acc": 0.75,
@@ -2573,15 +2397,7 @@
 },
 "kai|clean": {
 "acc": 0.0,
-"heard": "Cline"
-},
-"kai|I like nap too.": {
-"acc": 0.75,
-"heard": "I like nap 2."
-},
-"kai|chat": {
-"acc": 0.0,
-"heard": "JAD"
+"heard": "Cline."
 },
 "kai|Hey!": {
 "acc": 0.0,
@@ -2593,35 +2409,27 @@
 },
 "kai|p": {
 "acc": 0.0,
-"heard": "Paya"
-},
-"kai|m": {
-"acc": 0.0,
-"heard": "them"
+"heard": "*sigh*"
 },
 "kai|Li": {
 "acc": 0.0,
-"heard": "Lie"
+"heard": "Lie."
 },
 "kai|Na": {
 "acc": 0.0,
 "heard": "Nah"
 },
-"kai|school": {
-"acc": 0.0,
-"heard": "as Google."
-},
 "kai|getting": {
 "acc": 0.0,
-"heard": "Gating"
+"heard": "gating"
 },
 "kai|up": {
 "acc": 0.0,
-"heard": "Bye bye"
+"heard": "LOBBER"
 },
 "kai|teeth": {
 "acc": 0.0,
-"heard": "DIEVA"
+"heard": "DIE"
 },
 "kai|zones": {
 "acc": 0.0,
@@ -2636,16 +2444,8 @@
 "heard": "I like neighborhood too."
 },
 "oliver|I like across from too.": {
-"acc": 0.6,
+"acc": 0.8,
 "heard": "I like a cross from two."
-},
-"oliver|I like in front of too.": {
-"acc": 0.83,
-"heard": "I like in front of two."
-},
-"oliver|I like behind too.": {
-"acc": 0.75,
-"heard": "I like behind two."
 },
 "oliver|It's across from the bank.": {
 "acc": 0.8,
@@ -2661,75 +2461,43 @@
 },
 "oliver|What's your neighbourhood like?": {
 "acc": 0.75,
-"heard": "What's your neighborhood like?"
+"heard": "what's your neighborhood like?"
 },
 "oliver|Is there a park?": {
 "acc": 0.75,
 "heard": "Is there a parking?"
 },
-"oliver|I often play there.": {
-"acc": 0.75,
-"heard": "I often play theirs."
-},
 "oliver|fresh": {
 "acc": 0.0,
-"heard": "of rest"
-},
-"oliver|where": {
-"acc": 0.0,
-"heard": "with"
+"heard": "refresh"
 },
 "oliver|each": {
 "acc": 0.0,
 "heard": "Elite"
 },
-"emma|trip": {
-"acc": 0.0,
-"heard": "and try it, boy"
-},
-"emma|I like trip too.": {
-"acc": 0.75,
-"heard": "I like trip 2."
-},
 "emma|feed": {
 "acc": 0.0,
-"heard": "Fade 'em"
+"heard": "Fade 'em."
 },
 "emma|I like learn about too.": {
 "acc": 0.8,
-"heard": "I like learn about twos."
-},
-"emma|I like boring too.": {
-"acc": 0.75,
-"heard": "I like boring twos."
-},
-"emma|our": {
-"acc": 0.0,
-"heard": "always"
+"heard": "I like learn about tooth."
 },
 "emma|class": {
 "acc": 0.0,
-"heard": "The classy"
+"heard": "Classy"
 },
 "emma|us": {
 "acc": 0.0,
-"heard": "Oh see"
-},
-"emma|could": {
-"acc": 0.0,
-"heard": "Caught it."
+"heard": "Oh, see"
 },
 "emma|chess": {
 "acc": 0.0,
-"heard": "Try this."
-},
-"emma|with": {
-"acc": 0.0,
-"heard": "We're done."
+"heard": "*in foreign language*"
 },
 "emma|space": {
 "acc": 0.0,
-"heard": "The spazer"
+"heard": "The spacer."
 },
 "emma|hall": {
 "acc": 0.0,
@@ -2737,87 +2505,43 @@
 },
 "emma|saw": {
 "acc": 0.0,
-"heard": "Sora"
+"heard": "Sore"
 },
 "emma|how": {
 "acc": 0.0,
-"heard": "How's"
-},
-"emma|In": {
-"acc": 0.0,
-"heard": "and uh"
+"heard": "house"
 },
 "emma|circuits": {
 "acc": 0.0,
-"heard": "Snokeets!"
-},
-"emma|lit": {
-"acc": 0.0,
-"heard": "later"
+"heard": "smoke kids"
 },
 "emma|bulb": {
 "acc": 0.0,
-"heard": "Baldy"
+"heard": "Bumblebee"
 },
 "emma|Everyone": {
 "acc": 0.0,
-"heard": "Everyone's"
-},
-"emma|year": {
-"acc": 0.0,
-"heard": "Yeah."
-},
-"max|I like invite too.": {
-"acc": 0.75,
-"heard": "I like and invite to."
-},
-"max|accept": {
-"acc": 0.0,
-"heard": "Except."
+"heard": "everyone's"
 },
 "max|I like accept too.": {
-"acc": 0.5,
-"heard": "I like except two."
-},
-"max|I like refuse too.": {
 "acc": 0.75,
-"heard": "I like refuse to."
+"heard": "I like except too."
 },
 "max|concert": {
 "acc": 0.0,
-"heard": "Consta"
+"heard": "constant"
 },
 "max|I like concert too.": {
 "acc": 0.75,
 "heard": "I like cons too."
 },
-"max|I like match too.": {
-"acc": 0.75,
-"heard": "I like match 2."
-},
-"max|I like until too.": {
-"acc": 0.75,
-"heard": "I like until two."
-},
-"max|Hey!": {
-"acc": 0.0,
-"heard": "Hi!"
-},
-"max|I'm having a party on Saturday.": {
-"acc": 0.83,
-"heard": "I am having a party on Saturday."
-},
 "max|our": {
 "acc": 0.0,
 "heard": "So"
 },
-"max|having": {
-"acc": 0.0,
-"heard": "TAVING"
-},
 "max|th": {
 "acc": 0.0,
-"heard": "Tia Tia"
+"heard": "T.A."
 },
 "max|gate": {
 "acc": 0.0,
@@ -2827,25 +2551,9 @@
 "acc": 0.0,
 "heard": "Sam"
 },
-"max|for": {
-"acc": 0.0,
-"heard": "4"
-},
-"max|game": {
-"acc": 0.0,
-"heard": "GAM!"
-},
 "max|Monitor": {
 "acc": 0.0,
-"heard": "It's monnet."
-},
-"max|Hope": {
-"acc": 0.0,
-"heard": "Help it."
-},
-"kai|I like diary too.": {
-"acc": 0.75,
-"heard": "I like diary 2."
+"heard": "It's Mon"
 },
 "kai|Yes, I went to Guilin.": {
 "acc": 0.8,
@@ -2853,43 +2561,19 @@
 },
 "kai|th": {
 "acc": 0.0,
-"heard": "Thai age"
-},
-"kai|Tai": {
-"acc": 0.0,
-"heard": "tie"
+"heard": "Thai Edge"
 },
 "kai|steps": {
 "acc": 0.0,
-"heard": "was dap"
+"heard": "Dabda"
 },
 "kai|reached": {
 "acc": 0.0,
-"heard": "R aged"
+"heard": "RATE"
 },
 "kai|us": {
 "acc": 0.0,
-"heard": "Aaazo"
-},
-"kai|didn't": {
-"acc": 0.0,
-"heard": "Dead end."
-},
-"kai|buy": {
-"acc": 0.0,
-"heard": "Bye!"
-},
-"emma|I like serious too.": {
-"acc": 0.5,
-"heard": "I like Sirius II."
-},
-"emma|I like hard-working too.": {
-"acc": 0.8,
-"heard": "I like hard working twos."
-},
-"emma|honest": {
-"acc": 0.0,
-"heard": "Honesty"
+"heard": "I was a"
 },
 "emma|We're both hard-working.": {
 "acc": 0.75,
@@ -2897,15 +2581,15 @@
 },
 "emma|asked": {
 "acc": 0.0,
-"heard": "Oh, it's good day"
+"heard": "Oh, it's good"
 },
 "emma|Lei": {
 "acc": 0.0,
-"heard": "lay"
+"heard": "they"
 },
 "emma|me": {
 "acc": 0.0,
-"heard": "My ear."
+"heard": "My"
 },
 "emma|laugh": {
 "acc": 0.0,
@@ -2919,21 +2603,9 @@
 "acc": 0.0,
 "heard": "then"
 },
-"emma|anyone": {
-"acc": 0.0,
-"heard": "Any wants"
-},
-"emma|know": {
-"acc": 0.0,
-"heard": "No."
-},
-"emma|thinks": {
-"acc": 0.0,
-"heard": "Thanks, sir."
-},
 "emma|need": {
 "acc": 0.0,
-"heard": "Noid."
+"heard": "Nied."
 },
 "emma|We're": {
 "acc": 0.0,
@@ -2943,57 +2615,21 @@
 "acc": 0.0,
 "heard": "we are"
 },
-"max|I like documentary too.": {
-"acc": 0.75,
-"heard": "I like documentary 2."
-},
-"max|I like cartoon too.": {
-"acc": 0.75,
-"heard": "I like cartoon 2."
-},
-"max|I like plan too.": {
-"acc": 0.75,
-"heard": "I like plan 2."
-},
-"max|I like expect too.": {
-"acc": 0.75,
-"heard": "I like expect to."
-},
-"max|OK, let's watch a comedy. I need to laugh after this week!": {
-"acc": 0.83,
-"heard": "Okay, let's watch a comedy. I need to laugh af this week."
-},
-"max|OK, let's watch a comedy.": {
-"acc": 0.8,
-"heard": "Okay, let's watch a comedy."
-},
 "max|Mickey": {
 "acc": 0.0,
-"heard": "Mitty"
-},
-"max|him": {
-"acc": 0.0,
-"heard": "Tim"
+"heard": "Mummy"
 },
 "max|he": {
 "acc": 0.0,
-"heard": "T"
-},
-"max|face": {
-"acc": 0.0,
-"heard": "FASER"
+"heard": "See"
 },
 "max|danger": {
 "acc": 0.0,
 "heard": "Dansha"
 },
-"max|hundred": {
-"acc": 0.0,
-"heard": "100"
-},
 "max|later": {
 "acc": 0.0,
-"heard": "Blade"
+"heard": "Lay it."
 },
 "max|characters": {
 "acc": 0.0,
@@ -3015,45 +2651,13 @@
 "acc": 0.0,
 "heard": "board"
 },
-"oliver|walk": {
-"acc": 0.0,
-"heard": "You work."
-},
 "oliver|recognise": {
 "acc": 0.0,
 "heard": "Recognize it."
 },
-"oliver|year": {
-"acc": 0.0,
-"heard": "Yes."
-},
-"mia|I like storm too.": {
-"acc": 0.75,
-"heard": "I like Storm 2."
-},
-"mia|I like alarm too.": {
-"acc": 0.75,
-"heard": "I like Alarm 2."
-},
-"mia|I like wake up too.": {
-"acc": 0.8,
-"heard": "I like Wake Up 2."
-},
 "mia|I like while too.": {
 "acc": 0.75,
 "heard": "I like well too."
-},
-"mia|I like strange too.": {
-"acc": 0.75,
-"heard": "I like Strange 2."
-},
-"mia|I like event too.": {
-"acc": 0.75,
-"heard": "I like event 2."
-},
-"mia|wind": {
-"acc": 0.0,
-"heard": "wins"
 },
 "mia|as": {
 "acc": 0.0,
@@ -3061,19 +2665,15 @@
 },
 "mia|Miller": {
 "acc": 0.0,
-"heard": "to mill"
-},
-"mia|mum": {
-"acc": 0.0,
-"heard": "to mom"
+"heard": "milk"
 },
 "mia|putting": {
 "acc": 0.0,
-"heard": "PORTING"
+"heard": "[buzz"
 },
 "mia|over": {
 "acc": 0.0,
-"heard": "No."
+"heard": "No!"
 },
 "mia|were": {
 "acc": 0.0,
@@ -3081,15 +2681,11 @@
 },
 "mia|rain": {
 "acc": 0.0,
-"heard": "Rind"
+"heard": "Ran"
 },
 "mia|played": {
 "acc": 0.0,
-"heard": "Play it."
-},
-"mia|by": {
-"acc": 0.0,
-"heard": "Bye!"
+"heard": "Play it"
 },
 "mia|saw": {
 "acc": 0.0,
@@ -3097,11 +2693,11 @@
 },
 "mia|Neighbours": {
 "acc": 0.0,
-"heard": "Nabs"
+"heard": "nibs"
 },
 "mia|each": {
 "acc": 0.0,
-"heard": "Leaches!"
+"heard": "reaches"
 },
 "mia|other": {
 "acc": 0.0,
@@ -3110,14 +2706,6 @@
 "mia|realised": {
 "acc": 0.0,
 "heard": "realized"
-},
-"mia|although": {
-"acc": 0.0,
-"heard": "Saldo"
-},
-"mia|apart": {
-"acc": 0.0,
-"heard": "The part."
 },
 "lily|chore": {
 "acc": 0.0,
@@ -3129,67 +2717,35 @@
 },
 "lily|make the bed": {
 "acc": 0.67,
-"heard": "Make the bad."
-},
-"lily|lend": {
-"acc": 0.0,
-"heard": "Land"
-},
-"lily|I like lend too.": {
-"acc": 0.75,
-"heard": "I like Lend 2."
-},
-"lily|mess": {
-"acc": 0.0,
-"heard": "Mass"
+"heard": "make the bad"
 },
 "lily|Today let's talk about \"Chores & Requests\".": {
 "acc": 0.83,
 "heard": "Today let's talk about shores and requests."
 },
-"lily|their": {
-"acc": 0.0,
-"heard": "There."
-},
-"lily|teaches": {
-"acc": 0.0,
-"heard": "teachers"
-},
-"lily|fairness": {
-"acc": 0.0,
-"heard": "Varness"
-},
 "lily|of": {
 "acc": 0.0,
 "heard": "Love."
 },
-"kai|I like population too.": {
-"acc": 0.75,
-"heard": "I like population 2."
-},
 "kai|desert": {
 "acc": 0.0,
-"heard": "Does it?"
+"heard": "Dazz it."
 },
 "kai|square kilometre": {
 "acc": 0.5,
-"heard": "square kilometer"
+"heard": "square kilometer."
 },
 "kai|I like square kilometre too.": {
-"acc": 0.6,
-"heard": "I like square kilometer 2."
+"acc": 0.8,
+"heard": "I like square kilometer too."
 },
 "kai|deep": {
 "acc": 0.0,
 "heard": "diaper"
 },
-"kai|I like challenge too.": {
-"acc": 0.75,
-"heard": "I like Challenge 2."
-},
 "kai|Qomolangma is 8,848.86 metres high.": {
-"acc": 0.71,
-"heard": "ComoLammer is 8,848.86 meters high."
+"acc": 0.43,
+"heard": "ComoLammer is 8848.86 meters high."
 },
 "kai|It's about 344,000 square kilometres.": {
 "acc": 0.83,
@@ -3209,31 +2765,27 @@
 },
 "kai|Qomolangma": {
 "acc": 0.0,
-"heard": "Kamalangma"
+"heard": "Koma Langma"
 },
 "kai|Nepal": {
 "acc": 0.0,
-"heard": "nay paul"
+"heard": "napal"
 },
 "kai|winds": {
 "acc": 0.0,
-"heard": "whens"
+"heard": "when"
 },
 "kai|thin": {
 "acc": 0.0,
-"heard": "Then"
-},
-"kai|air": {
-"acc": 0.0,
-"heard": "Yeah"
+"heard": "then"
 },
 "kai|Tenzing": {
 "acc": 0.0,
-"heard": "tensing"
+"heard": "Tansing"
 },
 "kai|Norgay": {
 "acc": 0.0,
-"heard": "naw gay"
+"heard": "Noggy"
 },
 "kai|Edmund": {
 "acc": 0.0,
@@ -3245,7 +2797,7 @@
 },
 "kai|reach": {
 "acc": 0.0,
-"heard": "Raider"
+"heard": "rate"
 },
 "kai|Junko": {
 "acc": 0.0,
@@ -3257,11 +2809,7 @@
 },
 "kai|keep": {
 "acc": 0.0,
-"heard": "K-B-"
-},
-"kai|One": {
-"acc": 0.0,
-"heard": "1"
+"heard": "caper"
 },
 "kai|reason": {
 "acc": 0.0,
@@ -3269,19 +2817,15 @@
 },
 "kai|face": {
 "acc": 0.0,
-"heard": "Vaze"
-},
-"kai|spirit": {
-"acc": 0.0,
-"heard": "Let's bear it."
+"heard": "bays"
 },
 "kai|these": {
 "acc": 0.0,
-"heard": "The is..."
+"heard": "thighs"
 },
 "kai|achieve": {
 "acc": 0.0,
-"heard": "on sleeve."
+"heard": "I'd leave."
 },
 "kai|dreams": {
 "acc": 0.0,
@@ -3289,7 +2833,7 @@
 },
 "max|ever": {
 "acc": 0.0,
-"heard": "dev"
+"heard": "I don't"
 },
 "max|I like ever too.": {
 "acc": 0.5,
@@ -3297,43 +2841,19 @@
 },
 "max|never": {
 "acc": 0.0,
-"heard": "NES"
+"heard": "Nest"
 },
 "max|I like never too.": {
-"acc": 0.5,
-"heard": "I like Nef 2."
-},
-"max|I like yet too.": {
 "acc": 0.75,
-"heard": "I like yet to."
-},
-"max|I like just too.": {
-"acc": 0.75,
-"heard": "I like just two."
+"heard": "I like Neft 2."
 },
 "max|since": {
 "acc": 0.0,
-"heard": "Sensor"
-},
-"max|I like since too.": {
-"acc": 0.75,
-"heard": "I like since two."
-},
-"max|I like for too.": {
-"acc": 0.75,
-"heard": "I like for two."
-},
-"max|I like theme park too.": {
-"acc": 0.8,
-"heard": "I like theme park 2."
+"heard": "sensor"
 },
 "max|I like abroad too.": {
 "acc": 0.75,
 "heard": "I like a broad too."
-},
-"max|It can be.": {
-"acc": 0.67,
-"heard": "That can be"
 },
 "max|been": {
 "acc": 0.0,
@@ -3341,27 +2861,27 @@
 },
 "max|theme": {
 "acc": 0.0,
-"heard": "Sam"
+"heard": "See him."
 },
 "max|Theme": {
 "acc": 0.0,
-"heard": "Sam"
+"heard": "See him."
 },
 "max|Each": {
 "acc": 0.0,
-"heard": "Waitress!"
+"heard": "Waitress"
 },
 "max|movies": {
 "acc": 0.0,
-"heard": "Movis"
+"heard": "Movus"
 },
 "max|or": {
 "acc": 0.0,
-"heard": "(speaking in foreign language)"
+"heard": "more"
 },
 "max|Disneyland": {
 "acc": 0.0,
-"heard": "Disnilland"
+"heard": "Disnillant"
 },
 "max|parades": {
 "acc": 0.0,
@@ -3373,31 +2893,11 @@
 },
 "max|days": {
 "acc": 0.0,
-"heard": "This"
-},
-"max|your": {
-"acc": 0.0,
-"heard": "You're..."
-},
-"emma|I like afraid of too.": {
-"acc": 0.8,
-"heard": "I like afraid of two."
-},
-"emma|dark": {
-"acc": 0.0,
-"heard": "DOGGY"
-},
-"emma|I like deal with too.": {
-"acc": 0.8,
-"heard": "I like deal with two."
-},
-"emma|I like pay attention to too.": {
-"acc": 0.83,
-"heard": "I like pay attention to two."
+"heard": "this"
 },
 "emma|use": {
 "acc": 0.0,
-"heard": "You, sir."
+"heard": "you son"
 },
 "emma|were": {
 "acc": 0.0,
@@ -3405,11 +2905,7 @@
 },
 "emma|had": {
 "acc": 0.0,
-"heard": "Have a idea."
-},
-"emma|talent": {
-"acc": 0.0,
-"heard": "Tallon 2"
+"heard": "How about it?"
 },
 "emma|front": {
 "acc": 0.0,
@@ -3425,15 +2921,7 @@
 },
 "emma|fans": {
 "acc": 0.0,
-"heard": "Fancy"
-},
-"emma|Her": {
-"acc": 0.0,
-"heard": "Hurry!"
-},
-"emma|Fear": {
-"acc": 0.0,
-"heard": "See ya!"
+"heard": "founds it"
 },
 "oliver|produce": {
 "acc": 0.0,
@@ -3441,27 +2929,19 @@
 },
 "oliver|tea": {
 "acc": 0.0,
-"heard": "a T"
+"heard": "at E."
 },
 "oliver|I like tea too.": {
 "acc": 0.5,
-"heard": "I like T2"
+"heard": "I like T2."
 },
 "oliver|I like be made of too.": {
 "acc": 0.83,
 "heard": "I like be made of two."
 },
-"oliver|I like be known for too.": {
-"acc": 0.83,
-"heard": "I like be known for two."
-},
-"oliver|It's made of silk.": {
-"acc": 0.75,
-"heard": "It's made of silky."
-},
 "oliver|It was made in Jingdezhen.": {
 "acc": 0.8,
-"heard": "It was made in Jingdashen."
+"heard": "It was made in Jingdexian."
 },
 "oliver|Is Jingdezhen known for porcelain?": {
 "acc": 0.8,
@@ -3469,11 +2949,7 @@
 },
 "oliver|Wow.": {
 "acc": 0.0,
-"heard": "as well."
-},
-"oliver|In English, 'china' also means porcelain!": {
-"acc": 0.83,
-"heard": "In English China also means porcelain."
+"heard": "well"
 },
 "oliver|The book was written by Lu Xun.": {
 "acc": 0.71,
@@ -3485,7 +2961,7 @@
 },
 "oliver|everyday": {
 "acc": 0.0,
-"heard": "and every day."
+"heard": "every day."
 },
 "oliver|Zhuge": {
 "acc": 0.0,
@@ -3493,23 +2969,11 @@
 },
 "oliver|Kongming": {
 "acc": 0.0,
-"heard": "the Kongamingsi"
+"heard": "kongamingsi"
 },
 "oliver|wars": {
 "acc": 0.0,
 "heard": "was"
-},
-"oliver|their": {
-"acc": 0.0,
-"heard": "there"
-},
-"oliver|its": {
-"acc": 0.0,
-"heard": "And it's"
-},
-"oliver|lifelike": {
-"acc": 0.0,
-"heard": "life like"
 },
 "max|inventor": {
 "acc": 0.0,
@@ -3517,23 +2981,15 @@
 },
 "max|I like inventor too.": {
 "acc": 0.75,
-"heard": "I like invent too."
+"heard": "I like invent to."
 },
 "max|calculator": {
 "acc": 0.0,
 "heard": "Calculate."
 },
-"max|I like calculator too.": {
-"acc": 0.75,
-"heard": "I like calculator 2."
-},
-"max|I like bulb too.": {
-"acc": 0.75,
-"heard": "I like bulb 2."
-},
 "max|sneakers": {
 "acc": 0.0,
-"heard": "A sneaks"
+"heard": "sneaks"
 },
 "max|I like sneakers too.": {
 "acc": 0.75,
@@ -3541,31 +2997,27 @@
 },
 "max|I like scoop too.": {
 "acc": 0.75,
-"heard": "I like scoop 2."
+"heard": "I like soup too."
 },
 "max|I like century too.": {
 "acc": 0.75,
-"heard": "I like Century 2."
+"heard": "I like Sentry 2."
 },
 "max|Tea was discovered by accident.": {
 "acc": 0.8,
-"heard": "T was discovered by accident."
+"heard": "was discovered by accident."
 },
 "max|Edison is famous for it, but others worked on it too.": {
 "acc": 0.82,
 "heard": "Addison is famous for it, but us worked on it too."
 },
 "max|Scissors are used for cutting paper.": {
-"acc": 0.67,
-"heard": "Sis are used for cutting-pape."
+"acc": 0.83,
+"heard": "Sis are used for cutting paper."
 },
 "max|Tea was first discovered by Shennong.": {
-"acc": 0.83,
-"heard": "Tea was first discovered by Shenong."
-},
-"max|know": {
-"acc": 0.0,
-"heard": "No."
+"acc": 0.67,
+"heard": "was first discovered by Shenong."
 },
 "max|tea": {
 "acc": 0.0,
@@ -3573,11 +3025,11 @@
 },
 "max|an": {
 "acc": 0.0,
-"heard": "And"
+"heard": "fun"
 },
 "max|Emperor": {
 "acc": 0.0,
-"heard": "Zenpur"
+"heard": "Semper"
 },
 "max|Shennong": {
 "acc": 0.0,
@@ -3589,7 +3041,7 @@
 },
 "max|over": {
 "acc": 0.0,
-"heard": "No!"
+"heard": "Noes"
 },
 "max|fire": {
 "acc": 0.0,
@@ -3597,39 +3049,35 @@
 },
 "max|around": {
 "acc": 0.0,
-"heard": "Round."
+"heard": "Round"
 },
 "max|BC": {
 "acc": 0.0,
-"heard": "B. Say"
+"heard": "B.C"
 },
 "max|into": {
 "acc": 0.0,
-"heard": "Zen-to"
+"heard": "Sinto"
 },
 "max|emperor": {
 "acc": 0.0,
-"heard": "Zen part"
-},
-"max|taste": {
-"acc": 0.0,
-"heard": "Test"
+"heard": "Semper"
 },
 "max|came": {
 "acc": 0.0,
-"heard": "Tam"
+"heard": "This is Tam"
 },
 "max|Later": {
 "acc": 0.0,
-"heard": "Play it!"
+"heard": "Lay it."
 },
 "max|Lu": {
 "acc": 0.0,
-"heard": "Blue"
+"heard": "SLUE"
 },
 "max|Yu": {
 "acc": 0.0,
-"heard": "You!"
+"heard": "You"
 },
 "max|saint": {
 "acc": 0.0,
@@ -3637,15 +3085,11 @@
 },
 "max|how": {
 "acc": 0.0,
-"heard": "Hell!"
+"heard": "The hell?"
 },
 "max|were": {
 "acc": 0.0,
 "heard": "What?"
-},
-"max|made": {
-"acc": 0.0,
-"heard": "Mad"
 },
 "max|Tea": {
 "acc": 0.0,
@@ -3653,19 +3097,15 @@
 },
 "max|Korea": {
 "acc": 0.0,
-"heard": "Krita"
+"heard": "Cria"
 },
 "emma|restroom": {
 "acc": 0.0,
-"heard": "Rest Dream"
-},
-"emma|I like wonder too.": {
-"acc": 0.75,
-"heard": "I like Wonder II."
+"heard": "Rest Dreamer"
 },
 "emma|mall": {
 "acc": 0.0,
-"heard": "Smell all the..."
+"heard": "MALALALAL"
 },
 "emma|I like mall too.": {
 "acc": 0.75,
@@ -3673,27 +3113,19 @@
 },
 "emma|ask": {
 "acc": 0.0,
-"heard": "Ah, it's a"
-},
-"emma|Where": {
-"acc": 0.0,
-"heard": "with"
+"heard": "Ah, it's okay"
 },
 "emma|restrooms": {
 "acc": 0.0,
-"heard": "Rest dreams"
+"heard": "Rest dreams are"
 },
 "emma|If": {
 "acc": 0.0,
-"heard": "is like"
+"heard": "is on"
 },
 "emma|please": {
 "acc": 0.0,
 "heard": "plays"
-},
-"emma|where": {
-"acc": 0.0,
-"heard": "with"
 },
 "emma|much": {
 "acc": 0.0,
@@ -3709,19 +3141,11 @@
 },
 "emma|leading": {
 "acc": 0.0,
-"heard": "Lating."
-},
-"emma|into": {
-"acc": 0.0,
-"heard": "in two"
+"heard": "Lating"
 },
 "emma|if": {
 "acc": 0.0,
-"heard": "is like"
-},
-"emma|It": {
-"acc": 0.0,
-"heard": "(in foreign language)"
+"heard": "is on"
 },
 "emma|seem": {
 "acc": 0.0,
@@ -3731,65 +3155,41 @@
 "acc": 0.0,
 "heard": "Speaker"
 },
-"mia|I like musician too.": {
-"acc": 0.75,
-"heard": "I like musician 2."
-},
-"mia|prefer": {
-"acc": 0.0,
-"heard": "Pristure"
-},
-"mia|I like remind too.": {
-"acc": 0.75,
-"heard": "I like remind to"
-},
-"mia|I like stick to too.": {
-"acc": 0.8,
-"heard": "I like stick to two."
-},
 "mia|director": {
 "acc": 0.0,
-"heard": "direct"
+"heard": "directed"
 },
 "mia|I like director too.": {
 "acc": 0.75,
 "heard": "I like direct too."
 },
 "mia|I like suppose too.": {
-"acc": 0.5,
-"heard": "I like supposed to."
-},
-"mia|I like smooth too.": {
 "acc": 0.75,
-"heard": "I like Smooth 2."
+"heard": "I like supposed to."
 },
 "mia|energetic": {
 "acc": 0.0,
-"heard": "and shut it."
+"heard": "and shut it"
 },
 "mia|I like energetic too.": {
-"acc": 0.5,
+"acc": 0.75,
 "heard": "I like Ingetic 2."
 },
 "mia|Abing": {
 "acc": 0.0,
-"heard": "Zabing"
+"heard": "saving"
 },
 "mia|who": {
 "acc": 0.0,
-"heard": "Silk"
+"heard": "Hill"
 },
 "mia|Wuxi": {
 "acc": 0.0,
-"heard": "Wuxie"
+"heard": "waxy"
 },
 "mia|young": {
 "acc": 0.0,
-"heard": "[speaking in foreign language]"
-},
-"mia|later": {
-"acc": 0.0,
-"heard": "Lead"
+"heard": "[NON"
 },
 "mia|Erquan": {
 "acc": 0.0,
@@ -3797,87 +3197,35 @@
 },
 "mia|Yingyue": {
 "acc": 0.0,
-"heard": "[speaking in foreign language]"
-},
-"mia|one": {
-"acc": 0.0,
-"heard": "1"
+"heard": "You"
 },
 "mia|Its": {
 "acc": 0.0,
-"heard": "The lads are sss"
+"heard": "The lead's"
 },
 "mia|pain": {
 "acc": 0.0,
-"heard": "pin"
+"heard": "the pin"
 },
 "mia|erhu": {
 "acc": 0.0,
-"heard": "Adverse you."
-},
-"oliver|I like belong to too.": {
-"acc": 0.8,
-"heard": "I like belong to two."
-},
-"oliver|I like clue too.": {
-"acc": 0.75,
-"heard": "I like clue tooth"
-},
-"oliver|I like circle too.": {
-"acc": 0.75,
-"heard": "I like circle 2."
-},
-"oliver|bark": {
-"acc": 0.0,
-"heard": "buck"
-},
-"oliver|I like chase too.": {
-"acc": 0.75,
-"heard": "I like chase 2."
-},
-"oliver|Whose bag is this?": {
-"acc": 0.75,
-"heard": "Who's bag is this?"
+"heard": "Adverse you"
 },
 "oliver|Whose could it be?": {
 "acc": 0.75,
 "heard": "Who's could it be?"
 },
-"oliver|It can't be hers.": {
-"acc": 0.75,
-"heard": "It can't be hers's."
-},
-"oliver|Look, there's a note: 'For your birthday.' It must be a gift!": {
-"acc": 0.85,
-"heard": "Look there's a note, for your birthday it must be a gift."
-},
-"oliver|Look, there's a note: 'For your birthday.'": {
-"acc": 0.75,
-"heard": "Look there's a note for your birthday."
-},
 "oliver|Everyone": {
 "acc": 0.0,
-"heard": "Everyone's"
-},
-"oliver|For": {
-"acc": 0.0,
-"heard": "4"
+"heard": "everyone's"
 },
 "oliver|an": {
 "acc": 0.0,
 "heard": "and"
 },
-"oliver|Mr": {
-"acc": 0.0,
-"heard": "We missed her."
-},
 "oliver|Smith": {
 "acc": 0.0,
-"heard": "as myth"
-},
-"oliver|farmer's": {
-"acc": 0.0,
-"heard": "If armors"
+"heard": "as myth."
 },
 "oliver|footprints": {
 "acc": 0.0,
@@ -3885,7 +3233,7 @@
 },
 "oliver|what's": {
 "acc": 0.0,
-"heard": "It was."
+"heard": "what?"
 },
 "kai|raise money": {
 "acc": 0.5,
@@ -3897,7 +3245,7 @@
 },
 "kai|award": {
 "acc": 0.0,
-"heard": "a wad."
+"heard": "a wad"
 },
 "kai|I like award too.": {
 "acc": 0.75,
@@ -3905,7 +3253,7 @@
 },
 "kai|success": {
 "acc": 0.0,
-"heard": "or the glass"
+"heard": "(speaking in foreign"
 },
 "kai|Over fifty so far!": {
 "acc": 0.75,
@@ -3921,11 +3269,11 @@
 },
 "kai|I've": {
 "acc": 0.0,
-"heard": "Bible"
+"heard": "live."
 },
 "kai|says": {
 "acc": 0.0,
-"heard": "Zaz?"
+"heard": "Zad"
 },
 "kai|be": {
 "acc": 0.0,
@@ -3933,47 +3281,31 @@
 },
 "kai|since": {
 "acc": 0.0,
-"heard": "of the end."
+"heard": "Then"
 },
 "kai|reads": {
 "acc": 0.0,
 "heard": "raid"
 },
-"kai|books": {
-"acc": 0.0,
-"heard": "Boxer"
-},
 "kai|Seeing": {
 "acc": 0.0,
 "heard": "Sighing."
 },
-"kai|their": {
-"acc": 0.0,
-"heard": "there"
-},
 "kai|patient": {
 "acc": 0.0,
-"heard": "(speaking in foreign language)"
+"heard": "pay a shandha."
 },
 "lily|ant": {
 "acc": 0.0,
-"heard": "Nant."
-},
-"max|duck": {
-"acc": 0.0,
-"heard": "Ducky"
+"heard": "and that"
 },
 "max|igloo": {
 "acc": 0.0,
-"heard": "Take glue."
+"heard": "Tigloo"
 },
 "emma|goat": {
 "acc": 0.0,
-"heard": "Go outta."
-},
-"emma|kite": {
-"acc": 0.0,
-"heard": "Kaita"
+"heard": "go out"
 },
 "emma|ox": {
 "acc": 0.0,
@@ -3981,7 +3313,7 @@
 },
 "kai|egg": {
 "acc": 0.0,
-"heard": "lego"
+"heard": "Lego"
 },
 "kai|hat": {
 "acc": 0.0,
@@ -3989,23 +3321,11 @@
 },
 "lily|fox": {
 "acc": 0.0,
-"heard": "Vox"
-},
-"oliver|van": {
-"acc": 0.0,
-"heard": "Ivan"
+"heard": "box"
 },
 "oliver|bat": {
 "acc": 0.0,
-"heard": "But"
-},
-"oliver|man": {
-"acc": 0.0,
-"heard": "Demand"
-},
-"emma|pig": {
-"acc": 0.0,
-"heard": "Piggy."
+"heard": "but"
 },
 "emma|lip": {
 "acc": 0.0,
@@ -4017,15 +3337,15 @@
 },
 "emma|fin": {
 "acc": 0.0,
-"heard": "thinner"
+"heard": "Then"
 },
 "emma|hip": {
 "acc": 0.0,
-"heard": "Hey boys"
+"heard": "Hit boys"
 },
 "max|pot": {
 "acc": 0.0,
-"heard": "But..."
+"heard": "But"
 },
 "max|mop": {
 "acc": 0.0,
@@ -4033,15 +3353,11 @@
 },
 "mia|cup": {
 "acc": 0.0,
-"heard": "Copy"
+"heard": "copy"
 },
 "mia|nut": {
 "acc": 0.0,
-"heard": "Not"
-},
-"mia|hug": {
-"acc": 0.0,
-"heard": "Huggy"
+"heard": "Not it."
 },
 "mia|pup": {
 "acc": 0.0,
@@ -4053,15 +3369,7 @@
 },
 "emma|jet": {
 "acc": 0.0,
-"heard": "Goodnight!"
-},
-"oliver|pig": {
-"acc": 0.0,
-"heard": "I'm Peggy"
-},
-"oliver|ten": {
-"acc": 0.0,
-"heard": "to 10"
+"heard": "the dread"
 },
 "kai|ship": {
 "acc": 0.0,
@@ -4069,23 +3377,15 @@
 },
 "kai|fish": {
 "acc": 0.0,
-"heard": "VESHA"
+"heard": "VESHE"
 },
 "kai|dish": {
 "acc": 0.0,
-"heard": "D'Echo"
+"heard": "-"
 },
 "lily|chick": {
 "acc": 0.0,
-"heard": "Check"
-},
-"lily|bench": {
-"acc": 0.0,
-"heard": "Bunch"
-},
-"max|three": {
-"acc": 0.0,
-"heard": "3"
+"heard": "check"
 },
 "max|thumb": {
 "acc": 0.0,
@@ -4095,25 +3395,13 @@
 "acc": 0.0,
 "heard": "Bass"
 },
-"max|teeth": {
-"acc": 0.0,
-"heard": "Teetha"
-},
 "kai|sock": {
 "acc": 0.0,
 "heard": "Zog"
 },
-"kai|swing": {
-"acc": 0.0,
-"heard": "as Wang."
-},
 "mia|crab": {
 "acc": 0.0,
-"heard": "Crib"
-},
-"kai|spoon": {
-"acc": 0.0,
-"heard": "It's bone"
+"heard": "Crap"
 },
 "kai|snow": {
 "acc": 0.0,
@@ -4122,10 +3410,6 @@
 "max|cake": {
 "acc": 0.0,
 "heard": "Take"
-},
-"max|snake": {
-"acc": 0.0,
-"heard": "Snack!"
 },
 "max|plane": {
 "acc": 0.0,
@@ -4137,11 +3421,11 @@
 },
 "max|hat": {
 "acc": 0.0,
-"heard": "I don't."
+"heard": "I'm not"
 },
 "max|cape": {
 "acc": 0.0,
-"heard": "Tampa"
+"heard": "TAP"
 },
 "max|cane": {
 "acc": 0.0,
@@ -4155,81 +3439,61 @@
 "acc": 0.0,
 "heard": "Kater"
 },
-"emma|bit": {
-"acc": 0.0,
-"heard": "better"
-},
 "mia|cute": {
 "acc": 0.0,
-"heard": "HUITER"
+"heard": "HUIT"
 },
 "lily|bee": {
 "acc": 0.0,
 "heard": "B"
 },
-"lily|sea": {
-"acc": 0.0,
-"heard": "C."
-},
 "lily|tea": {
 "acc": 0.0,
-"heard": "Let's see"
+"heard": "see"
 },
 "emma|bowl": {
 "acc": 0.0,
 "heard": "Bowel"
 },
-"emma|slow": {
-"acc": 0.0,
-"heard": "Sloam"
-},
 "lily|high": {
 "acc": 0.0,
-"heard": "Hi"
+"heard": "Bye bye."
 },
 "kai|sister": {
 "acc": 0.0,
-"heard": "zesta"
+"heard": "Zesta"
 },
 "mia|house": {
 "acc": 0.0,
-"heard": "Hell see"
+"heard": "Hell, sick"
 },
 "mia|cow": {
 "acc": 0.0,
-"heard": "Koe"
+"heard": "K-O"
 },
 "mia|owl": {
 "acc": 0.0,
-"heard": "Ow!"
+"heard": "No"
 },
 "emma|soil": {
 "acc": 0.0,
-"heard": "Soar oil"
+"heard": "Soiled"
 },
 "emma|boy": {
 "acc": 0.0,
-"heard": "Bye!"
+"heard": "Bye"
 },
 "emma|toy": {
 "acc": 0.0,
-"heard": "Toreys"
+"heard": "Tori"
 },
 "emma|point": {
 "acc": 0.0,
 "heard": "pointer"
 },
-"oliver|knife": {
-"acc": 0.0,
-"heard": "nice"
-},
-"oliver|write": {
-"acc": 0.0,
-"heard": "Right"
-},
 "oliver|wrong": {
 "acc": 0.0,
-"heard": "RONGED"
+"heard": "rung'd"
 },
 "oliver|wrist": {
 "acc": 0.0,
@@ -4241,126 +3505,118 @@
 },
 "kai|needed": {
 "acc": 0.0,
-"heard": "Nighted."
+"heard": "nighted"
 },
 "emma|unlock": {
 "acc": 0.0,
-"heard": "Unloggy"
+"heard": "unlog"
 },
 "oliver|colourful": {
 "acc": 0.0,
-"heard": "your colorful"
+"heard": "colorful"
 },
 "oliver|useless": {
 "acc": 0.0,
 "heard": "You slither"
 },
-"kai|Are you OK": {
-"acc": 0.67,
-"heard": "Are you okay?"
-},
-"kai|Are you OK?": {
-"acc": 0.67,
-"heard": "Are you okay?"
-},
 "max|bread and butter": {
 "acc": 0.67,
-"heard": "bread and but"
+"heard": "bread and butts"
 },
 "kai|sea": {
 "acc": 0.0,
-"heard": "as nay"
+"heard": "Bye!"
 },
 "kai|see": {
 "acc": 0.0,
-"heard": "as nay"
-},
-"kai|write": {
-"acc": 0.0,
-"heard": "Right"
+"heard": "Bye!"
 },
 "mia|cot": {
 "acc": 0.0,
-"heard": "Cut"
+"heard": "CUT!"
 },
 "mia|caught": {
 "acc": 0.0,
-"heard": "Quarter"
+"heard": "quarter"
 },
 "max|rain": {
 "acc": 0.0,
-"heard": "brand"
-},
-"max|bike": {
-"acc": 0.0,
-"heard": "bite"
+"heard": "Rin"
 },
 "max|ear": {
 "acc": 0.0,
-"heard": "See here."
-},
-"emma|pear": {
-"acc": 0.0,
-"heard": "Pairs"
+"heard": "here."
 },
 "emma|fan": {
 "acc": 0.0,
-"heard": "Finally"
-},
-"kai|toothbrush": {
-"acc": 0.0,
-"heard": "to the brush."
-},
-"emma|the red one": {
-"acc": 0.67,
-"heard": "The red wands."
+"heard": "found me"
 },
 "emma|the RED one": {
 "acc": 0.67,
-"heard": "The RED 1s"
-},
-"max|seen": {
-"acc": 0.0,
-"heard": "Sin"
+"heard": "the RED 1's"
 },
 "max|eaten": {
 "acc": 0.0,
-"heard": "Peter"
+"heard": "sweeter"
 },
 "max|bought": {
 "acc": 0.0,
-"heard": "But..."
-},
-"kai|hundred": {
-"acc": 0.0,
-"heard": "100"
+"heard": "But"
 },
 "kai|percent": {
 "acc": 0.0,
-"heard": "present"
-},
-"max|She can swim can't she": {
-"acc": 0.8,
-"heard": "She can swim catchy."
+"heard": "post end"
 },
 "max|She can swim can't she?": {
 "acc": 0.8,
 "heard": "She can swim catchy."
 },
-"oliver|create": {
-"acc": 0.0,
-"heard": "a creator"
-},
 "max|good bye": {
 "acc": 0.0,
-"heard": "Goodbye."
+"heard": "Goodbye"
 },
 "max|a cup of": {
 "acc": 0.67,
-"heard": "The cup of"
+"heard": "My cup of..."
 },
 "emma|assist": {
 "acc": 0.0,
-"heard": "I lost it."
+"heard": "exist"
+},
+"brown|sap": {
+"acc": 0.0,
+"heard": "is app"
+},
+"brown|Sat at a tap.": {
+"acc": 0.5,
+"heard": "Is that it a tap?"
+},
+"zh|蒂姆坐在坑里。": {
+"acc": 0.83,
+"heard": "地姆坐在坑里"
+},
+"brown|hen": {
+"acc": 0.0,
+"heard": "hand"
+},
+"brown|cup": {
+"acc": 0.0,
+"heard": "and copy."
+},
+"brown|puff": {
+"acc": 0.0,
+"heard": "Perfect"
+},
+"brown|off": {
+"acc": 0.0,
+"heard": "Noth."
+},
+"brown|The doll is on the bed.": {
+"acc": 0.83,
+"heard": "The dial is on the bed."
+},
+"brown|jet": {
+"acc": 0.0,
+"heard": "is rat."
 }
 }
