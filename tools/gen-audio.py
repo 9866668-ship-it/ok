@@ -121,10 +121,10 @@ def main():
         else: qa.pop(x["v"] + "|" + x["t"], None)
         sf.write(tmp_in, aud, sr)
         r = 2 ** (st / 12)
-        af = (f"asetrate={sr}*{r:.5f},aresample={sr},atempo={1/r:.5f}," if st else "") + \
+        af = (f"asetrate={round(sr * r)},aresample={sr},atempo={1/r:.5f}," if st else "") + \
              "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse," + \
              "apad=pad_dur=0.08,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=24000"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp_in, "-af", af, "-ac", "1", "-c:a", "libmp3lame", "-b:a", "48k", out], check=True)
+        subprocess.run(["ffmpeg", "-y", "-nostdin", "-loglevel", "error", "-i", tmp_in, "-af", af, "-ac", "1", "-c:a", "libmp3lame", "-b:a", "48k", out], check=True)
         dur = len(aud) / sr / (r if st else 1)
         lib.setdefault(x["v"], {})[key] = round(dur, 2)
         n += 1

@@ -432,3 +432,41 @@ body[data-view=game] main { padding: 0; max-width: none }
 .stars button.on { color: #ffc531; text-shadow: 0 2px 0 #f0a400 } .stars button:active { transform: scale(1.25) } .stars small { margin-left: 8px }
 @media (max-width: 760px) { .plans.p3 { grid-template-columns: 1fr } }
 .plan ul li > :first-child { flex: none } .plans-page .note div { text-align: left; justify-items: start }
+/* ===== 自然拼读 ===== */
+.phon-hero { display: flex; gap: 22px; align-items: center; background: linear-gradient(120deg, #e9f6ff, #fff1f7 60%, #fff8e1) }
+.ph-abc { display: flex; gap: 6px } .ph-abc b { width: 54px; height: 62px; display: grid; place-items: center; border-radius: 16px; font: 700 38px var(--en); color: #fff; box-shadow: inset 0 -6px 0 rgba(0,0,0,.14), 0 8px 18px rgba(60,40,120,.15); transform: rotate(-6deg) }
+.ph-abc b:nth-child(1) { background: linear-gradient(180deg, #ff7a8a, #f0476a) } .ph-abc b:nth-child(2) { background: linear-gradient(180deg, #5aa8ff, #2f74e6); transform: translateY(-8px) rotate(4deg) } .ph-abc b:nth-child(3) { background: linear-gradient(180deg, #5bd3a1, #22a873); transform: rotate(-2deg) }
+.ph-prog { height: 12px; background: #eee6f7; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; max-width: 420px } .ph-prog i { display: block; height: 100%; background: linear-gradient(90deg, #ffcf3a, #ff7aa8); border-radius: 6px }
+.ph-how .hw { min-width: 110px }
+.plevel { padding: 18px 20px; margin: 14px 0 } .plh { display: flex; gap: 14px; align-items: center } .plh > div { flex: 1 } .plh h2 { margin: 2px 0 } .plh p { margin: 2px 0 0 }
+.plessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 14px }
+.plb { display: grid; gap: 4px; padding: 14px 12px; border-radius: 18px; border: 0; background: linear-gradient(180deg, #fff, #f5f0ff); box-shadow: 0 4px 0 #e3d9f5, 0 8px 16px rgba(90,60,160,.08); cursor: pointer; text-align: center; transition: transform .15s }
+.plb b { font-size: 18px } .plb span { font-size: 13px; color: var(--ink2); min-height: 18px }
+.plb:hover:not(:disabled) { transform: translateY(-3px) } .plb:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #e3d9f5 }
+.plb.done { background: linear-gradient(180deg, #fffbe9, #fff2c4); box-shadow: 0 4px 0 #f1d98b, 0 8px 16px rgba(200,150,20,.12) }
+.plb.next { background: linear-gradient(180deg, #ff8fb8, #ff5f9e); color: #fff; box-shadow: 0 4px 0 #d9407c, 0 10px 20px rgba(255,95,158,.3); animation: pulse 1.6s ease-in-out infinite } .plb.next span { color: #fff; font-weight: 700 }
+.plb.lock { opacity: .55; cursor: default }
+@keyframes pulse { 50% { transform: scale(1.04) } }
+.tile2.phon { background: linear-gradient(160deg, #eaf4ff, #fff) }
+/* 字母块：元音红、辅音蓝、魔法 e 紫（国际通用的拼读颜色） */
+.ptiles { position: relative; display: inline-flex; gap: 8px; justify-content: center; padding: 6px 4px 14px }
+.pt { position: relative; min-width: 46px; height: 58px; padding: 0 10px; display: grid; place-items: center; border-radius: 14px; font: 700 34px var(--en); color: #fff; box-shadow: inset 0 -5px 0 rgba(0,0,0,.15), 0 6px 12px rgba(40,30,90,.12); transition: transform .18s, box-shadow .18s; cursor: default }
+.pt.c { background: linear-gradient(180deg, #5aa8ff, #2f74e6) } .pt.v { background: linear-gradient(180deg, #ff7a8a, #ec4467) } .pt.magic { background: linear-gradient(180deg, #c3a6ff, #9a6bff); opacity: .85 }
+.pt i { position: absolute; bottom: -10px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #d8cdee; transition: background .18s }
+.pt.on { transform: translateY(-6px) scale(1.08); box-shadow: inset 0 -5px 0 rgba(0,0,0,.15), 0 12px 22px rgba(40,30,90,.22) } .pt.on i { background: #ffcf3a; box-shadow: 0 0 0 4px rgba(255,207,58,.3) }
+.ptiles.big .pt { min-width: 64px; height: 80px; font-size: 48px; border-radius: 18px; cursor: pointer }
+.ptiles.mini .pt { min-width: 34px; height: 42px; font-size: 24px; border-radius: 10px }
+.opt .ptiles .pt { min-width: 36px; height: 46px; font-size: 26px }
+.ptiles .arc { position: absolute; left: 30%; right: 6%; top: -14px; height: 16px; width: 64%; color: #9a6bff; pointer-events: none }
+.psound { display: grid; gap: 14px; justify-items: center; padding: 22px; max-width: 560px; margin: 0 auto }
+.pgraph { display: flex; gap: 10px } .pgraph b { font: 700 72px/1 var(--en); color: #ec4467; background: linear-gradient(180deg, #fff, #fff0f4); padding: 10px 22px; border-radius: 22px; box-shadow: inset 0 -6px 0 #ffd3de }
+.pipa { font: 700 26px var(--en); color: var(--ink2) }
+.pkey { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center } .pkw { font: 700 36px var(--en) } .pkw mark { background: none; color: #ec4467; text-decoration: underline 4px #ffcf3a; text-underline-offset: 6px }
+.ptip { background: #f3f7ff; border-radius: 14px; padding: 10px 14px; font-weight: 600; color: var(--ink) }
+.opts.pwords { grid-template-columns: repeat(3, minmax(0, 1fr)) } .opts.pwords .opt { padding: 14px 6px }
+.pslots .slot { min-width: 64px } .pitem.tricky b { font-size: 30px; color: #9a6bff }
+@media (max-width: 760px) { .phon-hero { flex-direction: column; text-align: center } .opts.pwords { grid-template-columns: 1fr } .pgraph b { font-size: 56px } .ptiles.big .pt { min-width: 52px; height: 66px; font-size: 38px } }
+.opts.pics.p3 { grid-template-columns: repeat(3, minmax(0, 1fr)) } .pkwbox { display: grid; justify-items: center; gap: 4px }
+.pt.focus { outline: 4px solid #ffcf3a; outline-offset: 3px }
+.lbtns.center { display: flex; gap: 10px; justify-content: center; align-items: center }
+@media (max-width: 760px) { .opts.pics.p3 { gap: 8px } }

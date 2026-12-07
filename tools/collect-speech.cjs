@@ -10,7 +10,8 @@ const ctx = { console }; ctx.window = ctx;
 vm.createContext(ctx);
 for (const f of ["core", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9"])
   vm.runInContext(fs.readFileSync(path.join(root, "js/data", f + ".js"), "utf8"), ctx);
-const EP = ctx.window.EP;
+vm.runInContext(fs.readFileSync(path.join(root, "js/data/phonics.js"), "utf8"), ctx);
+const EP = ctx.window.EP, PH = ctx.window.PHONICS;
 const out = new Map();
 const norm = (t) => String(t).replace(/\s+/g, " ").trim();
 function add(t, v, l = "en") {
@@ -26,6 +27,13 @@ for (const id of Object.keys(EP.chars)) {
   add("Hi! I'm " + c.name + ". I'm from " + c.from.en + ". I like " + c.like.en + ". Let's talk!", id);
   add("Hi! I'm " + c.name + " from " + c.from.en + ".", id);
   PRAISE.concat(CHEERS).forEach((p) => add(p, id));
+}
+// 自然拼读课：练习词、关键词、认读词、可解码句子 —— 全部用成人标准音（Ms. Brown）
+for (const lv of PH.levels) for (const x of lv.lessons) {
+  x.w.split(" ").forEach((w) => add(w.replace(/\./g, ""), "brown"));
+  x.g.forEach((g) => g[2].split(" ").forEach((w) => add(w, "brown")));
+  (x.tr || "").split(" ").filter(Boolean).forEach((w) => add(w, "brown"));
+  x.s.forEach((s) => { add(s[0], "brown"); if (s[1]) add(s[1], "zh", "zh"); });
 }
 ["Hi! I'm Momo. Let's learn English together!", "Hello! This is how I sound.", "You can do it!", "Let's learn English!", "Practice makes perfect!", "I believe in you!"].concat(PRAISE).forEach((p) => add(p, "momo"));
 

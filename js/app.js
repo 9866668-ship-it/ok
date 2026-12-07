@@ -81,6 +81,7 @@
     if ((m = h.match(/^chat-(\w+)$/))) return vChat(m[1]);
     if (h === "talk") return vTalk();
     if (h === "games") return vGames();
+    if (h === "phonics") return vPhonics();
     if ((m = h.match(/^game-(\w+)$/))) return vGame(m[1]);
     if (h === "parents") return vParents();
     if (h === "plans") return vPlans();
@@ -176,7 +177,7 @@
           '<div class="tiles2">' +
             '<button class="tile2" data-h="review">' + E("🧠", "mid") + "<b>" + T("review") + "</b><small>" + (due ? due + " " + T("dueReview") : Z("已全部完成", "All done")) + "</small>" + (due ? '<i class="dot">' + due + "</i>" : "") + "</button>" +
             '<button class="tile2" data-h="chat-' + fid + '">' + K.avatar(fid, "sm") + "<b>" + esc(f.name) + "</b><small>" + T("freeTalk") + "</small></button>" +
-            '<button class="tile2" data-h="map">' + E("🗺️", "mid") + "<b>" + T("map") + "</b><small>" + Math.round(K.gradeProgress() * 100) + "%</small></button>" +
+            '<button class="tile2 phon" data-h="phonics">' + E("🔤", "mid") + "<b>" + T("phonics") + "</b><small>" + phonDone() + " / " + phonTotal() + " " + Z("课", "lessons") + "</small></button>" +
             '<button class="tile2 hot" data-h="games">' + E("🎮", "mid") + "<b>" + T("games") + "</b><small>" + Z("3D 小游戏", "3D mini-games") + "</small></button>" +
           "</div></div></section>" +
       '<button class="trust card" data-h="parents">' + E("🛡️", "mid") + '<span><b>' + Z("家长放心", "Made for families") + "</b><small>" +
@@ -190,6 +191,32 @@
     $$("[data-h]", view).forEach(function (b) { b.onclick = function () { App.go(b.dataset.h); }; });
   }
   M3.onClick(function () { M3.play("jump"); Sound.say(K.pick(["You can do it!", "Let's learn English!", "Practice makes perfect!", "I believe in you!"])); });
+
+  /* ================= 自然拼读课 ================= */
+  function phonList() { var a = []; PHONICS.levels.forEach(function (l) { l.lessons.forEach(function (x) { a.push(x.id); }); }); return a; }
+  function phonTotal() { return phonList().length; }
+  function phonDone() { return phonList().filter(function (id) { return (S.phon || {})[id]; }).length; }
+  function phonOpen(id) { var a = phonList(), i = a.indexOf(id); return S.set.unlockAll || i === 0 || !!(S.phon || {})[a[i - 1]]; }
+  function vPhonics() {
+    var P = window.PHONICS, done = S.phon || {}, next = phonList().filter(function (id) { return !done[id]; })[0];
+    var steps = [["👂", Z("认识音", "Meet"), Z("关键词 + 口型", "Keyword & mouth tip")], ["🔎", Z("听音选词", "Hear"), Z("听到的是哪个词", "Which word?")], ["🧩", Z("拼读", "Blend"), Z("一个音一个音连起来", "Push sounds together")],
+      ["🧱", Z("拆音拼词", "Build"), Z("听音拼出单词", "Hear it, spell it")], ["🎙️", Z("朗读句子", "Read"), Z("发音逐词打分", "Scored read-aloud")]];
+    view.innerHTML = '<section class="phonics">' +
+      '<div class="phero card phon-hero"><div class="ph-abc"><b>a</b><b>b</b><b>c</b></div><div><h1>' + Z("自然拼读 · 看到单词就会读", "Phonics: read any word you see") + '</h1><p class="muted">' +
+        Z("8 个级别、" + phonTotal() + " 节课，从字母发音一步步学到拼读长单词。每节课只用学过的字母组合，学完就能读、能写。", "8 levels, " + phonTotal() + " lessons — from letter sounds to long words, using only patterns you've learned.") +
+        '</p><div class="ph-prog"><i style="width:' + Math.round(phonDone() / phonTotal() * 100) + '%"></i></div><small class="muted">' + phonDone() + " / " + phonTotal() + " " + Z("节课已完成", "lessons done") + "</small></div></div>" +
+      '<div class="howto ph-how">' + steps.map(function (x) { return '<div class="hw">' + E(x[0], "mid") + "<b>" + x[1] + "</b><small>" + x[2] + "</small></div>"; }).join('<span class="arr">→</span>') + "</div>" +
+      P.levels.map(function (lv) {
+        var n = lv.lessons.filter(function (x) { return done[x.id]; }).length;
+        return '<div class="plevel card"><div class="plh">' + E(lv.e, "mid") + '<div><small class="muted">Level ' + lv.id + "</small><h2>" + esc(K.zhOn() ? lv.z : lv.t) + ' <span class="en muted small">' + (K.zhOn() ? esc(lv.t) : "") + "</span></h2><p class='muted small'>" + esc(K.L(lv.d)) + '</p></div><span class="chip">' + n + " / " + lv.lessons.length + "</span></div>" +
+          '<div class="plessons">' + lv.lessons.map(function (x) {
+            var open = phonOpen(x.id), st = done[x.id] || 0;
+            return '<button class="plb ' + (open ? "" : "lock ") + (x.id === next ? "next " : "") + (st ? "done" : "") + '" data-ph="' + x.id + '"' + (open ? "" : " disabled") + '><b class="en">' + esc(x.t) + "</b><span>" + (open ? (st ? "⭐".repeat(st) : x.id === next ? Z("开始", "Start") : "") : "🔒") + "</span></button>";
+          }).join("") + "</div></div>";
+      }).join("") +
+      '<p class="muted small center">' + Z("音频全部由标准美式发音朗读并经过语音识别核验；字母组合的单独发音通过关键词和“拉长音”示范，避免机器合成的孤立音误导孩子。", "All audio is standard American English, machine-verified. Sounds are modelled inside real keywords and stretched words.") + "</p></section>";
+    $$("[data-ph]", view).forEach(function (b) { b.onclick = function () { Sound.fx("tap"); Lesson.play(Lesson.buildPhonics(b.dataset.ph), function () { vPhonics(); renderTop(); }); }; });
+  }
 
   /* ================= 3D 游戏乐园 ================= */
   function vGames() { Games.hub(view, function (id) { App.go("game-" + id); }); }

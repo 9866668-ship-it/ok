@@ -58,7 +58,7 @@
   /* ================= 界面多语言 ================= */
   var I18N = {
     zh: {
-      home: "首页", map: "学习地图", talk: "外教伙伴", games: "游戏", review: "复习", me: "我的", parent: "家长", shop: "装扮", badges: "成就",
+      home: "首页", map: "学习地图", phonics: "自然拼读", talk: "外教伙伴", games: "游戏", review: "复习", me: "我的", parent: "家长", shop: "装扮", badges: "成就",
       start: "开始", cont: "继续学习", next: "下一题", check: "检查", skip: "跳过", again: "再来一次", close: "关闭", ok: "好的", back: "返回",
       locked: "完成上一关后解锁", unitTest: "单元测验", pass: "通过", passNeed: "正确率达到 70% 解锁下一单元",
       right: ["太棒了！", "答对啦！", "Excellent!", "真厉害！", "Great job!", "Perfect!"], wrong: "再想想～正确答案是：",
@@ -74,7 +74,7 @@
       friendsTitle: "我的外国小伙伴", friendsSub: "每位小伙伴都有标准的母语口音，陪你练习真实对话", chatWith: "和 TA 聊天", from: "来自"
     },
     en: {
-      home: "Home", map: "Learn", talk: "Friends", games: "Games", review: "Review", me: "Me", parent: "Parents", shop: "Closet", badges: "Badges",
+      home: "Home", map: "Learn", phonics: "Phonics", talk: "Friends", games: "Games", review: "Review", me: "Me", parent: "Parents", shop: "Closet", badges: "Badges",
       start: "Start", cont: "Continue", next: "Next", check: "Check", skip: "Skip", again: "Try again", close: "Close", ok: "OK", back: "Back",
       locked: "Finish the previous step to unlock", unitTest: "Unit test", pass: "Passed", passNeed: "Score 70% to unlock the next unit",
       right: ["Awesome!", "Correct!", "Excellent!", "Amazing!", "Great job!", "Perfect!"], wrong: "Not quite. The answer is:",

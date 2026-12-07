@@ -81,7 +81,7 @@
       if (playing !== token) return;
       if (i >= seq.length) return fin();
       player.src = seq[i++].url;
-      player.playbackRate = o.slow ? 0.72 : (A.opts.rate || 1);
+      player.playbackRate = o.rate || (o.slow ? 0.72 : (A.opts.rate || 1));
       try { player.preservesPitch = true; player.webkitPreservesPitch = true; } catch (e) {}
       player.onended = function () { setTimeout(next, 90); };
       player.onerror = onfail;
