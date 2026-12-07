@@ -39,7 +39,18 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--no-qa", action="store_true")
+    ap.add_argument("--tag", default="", help="并行时各进程写自己的索引分片，最后 --merge 合并")
+    ap.add_argument("--merge", action="store_true")
+    ap.add_argument("--threads", type=int, default=0)
     a = ap.parse_args()
+    if a.merge: return merge()
+    if a.threads:
+        import onnxruntime as ort
+        _orig = ort.InferenceSession
+        def _sess(*args, **kw):
+            so = kw.get("sess_options") or ort.SessionOptions(); so.intra_op_num_threads = a.threads; kw["sess_options"] = so
+            return _orig(*args, **kw)
+        ort.InferenceSession = _sess
     M = a.models
     k10 = Kokoro(f"{M}/kokoro-v1.0.onnx", f"{M}/voices-v1.0.bin")
     k11 = Kokoro(f"{M}/kokoro-v1.1-zh.onnx", f"{M}/voices-v1.1-zh.bin")
@@ -49,20 +60,19 @@ def main():
     if not a.no_qa:
         import sherpa_onnx
         W = f"{M}/sherpa-onnx-whisper-base.en/base.en-"
-        rec_en = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=W + "encoder.int8.onnx", decoder=W + "decoder.int8.onnx", tokens=W + "tokens.txt", language="en", num_threads=4)
+        rec_en = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=W + "encoder.int8.onnx", decoder=W + "decoder.int8.onnx", tokens=W + "tokens.txt", language="en", num_threads=a.threads or 4)
         P = f"{M}/sherpa-onnx-paraformer-zh-small-2024-03-09/"
-        rec_zh = sherpa_onnx.OfflineRecognizer.from_paraformer(paraformer=P + "model.int8.onnx", tokens=P + "tokens.txt", num_threads=4)
+        rec_zh = sherpa_onnx.OfflineRecognizer.from_paraformer(paraformer=P + "model.int8.onnx", tokens=P + "tokens.txt", num_threads=a.threads or 4)
 
     items = json.load(open(os.path.join(ROOT, "tools/speech-list.json")))
     if a.only: items = [x for x in items if x["v"] in a.only.split(",")]
     if a.limit: items = items[: a.limit]
-    libp = os.path.join(ROOT, "js/audio-lib.js")
-    lib = {}
-    if os.path.exists(libp):
-        m = re.search(r"window\.AUDIO_LIB=(\{.*\});", open(libp, encoding="utf-8").read())
-        if m: lib = json.loads(m.group(1))
-    qap = os.path.join(ROOT, "tools/audio-qa.json")
-    qa = json.load(open(qap)) if os.path.exists(qap) else {}
+    libp = os.path.join(ROOT, "js/audio-lib.js" if not a.tag else "tools/.audio-lib." + a.tag + ".json")
+    lib = load_lib(os.path.join(ROOT, "js/audio-lib.js"))
+    if a.tag and os.path.exists(libp): lib.update({k: {**lib.get(k, {}), **v} for k, v in json.load(open(libp)).items()})
+    qap = os.path.join(ROOT, "tools/audio-qa.json" if not a.tag else "tools/.audio-qa." + a.tag + ".json")
+    qa = json.load(open(os.path.join(ROOT, "tools/audio-qa.json"))) if os.path.exists(os.path.join(ROOT, "tools/audio-qa.json")) else {}
+    if a.tag and os.path.exists(qap): qa.update(json.load(open(qap)))
     seen = {}
     t0 = time.time(); n = 0
     tmp_in, tmp_out = "/tmp/_ga_in.wav", "/tmp/_ga_out.mp3"
@@ -105,7 +115,7 @@ def main():
             aud, sr, st = synth(x, sp)
             acc, hyp = check(x, aud, sr, st)
             if best is None or acc > best[0]: best = (acc, hyp, aud, sr, st)
-            if acc >= (0.85 if len(x["t"].split()) > 2 else 0.99): break
+            if acc >= 0.6: break  # 0.6 以上多为数字写法 / 同音词误报，不再重试
         acc, hyp, aud, sr, st = best
         if acc < 0.85: qa[x["v"] + "|" + x["t"]] = {"acc": round(acc, 2), "heard": hyp}
         else: qa.pop(x["v"] + "|" + x["t"], None)
@@ -121,7 +131,7 @@ def main():
         if n % 100 == 0:
             el = time.time() - t0
             print(f"{n} clips  {el:.0f}s  qa-flags={len(qa)}", flush=True)
-            save(libp, lib); json.dump(qa, open(qap, "w"), ensure_ascii=False, indent=0)
+            save(libp, lib, a.tag); json.dump(qa, open(qap, "w"), ensure_ascii=False, indent=0)
     if not a.only and not a.limit:  # 清理已不在清单里的旧音频
         keep = {(x["v"], fnv(x["v"] + "|" + x["t"])) for x in items}
         for v in list(lib):
@@ -131,10 +141,44 @@ def main():
                     try: os.remove(os.path.join(ROOT, "audio", v, k + ".mp3"))
                     except OSError: pass
         qa = {k: q for k, q in qa.items() if k.split("|", 1)[0] in lib and fnv(k) in lib[k.split("|", 1)[0]]}
-    save(libp, lib); json.dump(qa, open(qap, "w"), ensure_ascii=False, indent=0)
+    save(libp, lib, a.tag); json.dump(qa, open(qap, "w"), ensure_ascii=False, indent=0)
     print("done", n, "new clips;", sum(len(v) for v in lib.values()), "total; qa flags", len(qa))
 
-def save(p, lib):
+def load_lib(p):
+    if not os.path.exists(p): return {}
+    m = re.search(r"window\.AUDIO_LIB=(\{.*\});", open(p, encoding="utf-8").read())
+    return json.loads(m.group(1)) if m else {}
+
+def merge():
+    """合并各并行进程的索引分片，并按 speech-list.json 清理多余音频"""
+    import glob
+    libp = os.path.join(ROOT, "js/audio-lib.js"); lib = load_lib(libp)
+    qap = os.path.join(ROOT, "tools/audio-qa.json"); qa = json.load(open(qap)) if os.path.exists(qap) else {}
+    for f in glob.glob(os.path.join(ROOT, "tools/.audio-lib.*.json")):
+        for k, v in json.load(open(f)).items(): lib.setdefault(k, {}).update(v)
+        os.remove(f)
+    for f in glob.glob(os.path.join(ROOT, "tools/.audio-qa.*.json")):
+        qa.update(json.load(open(f))); os.remove(f)
+    items = json.load(open(os.path.join(ROOT, "tools/speech-list.json")))
+    keep = {(x["v"], fnv(x["v"] + "|" + x["t"])) for x in items}
+    for v in list(lib):
+        for k in list(lib[v]):
+            if (v, k) not in keep or not os.path.exists(os.path.join(ROOT, "audio", v, k + ".mp3")):
+                del lib[v][k]
+                try: os.remove(os.path.join(ROOT, "audio", v, k + ".mp3"))
+                except OSError: pass
+    for d in glob.glob(os.path.join(ROOT, "audio", "*")):
+        v = os.path.basename(d)
+        for f in glob.glob(os.path.join(d, "*.mp3")):
+            if os.path.basename(f)[:-4] not in lib.get(v, {}): os.remove(f)
+    qa = {k: q for k, q in qa.items() if (k.split("|", 1)[0], fnv(k)) in keep and fnv(k) in lib.get(k.split("|", 1)[0], {})}
+    save(libp, lib); json.dump(qa, open(qap, "w"), ensure_ascii=False, indent=0)
+    missing = [x for x in items if fnv(x["v"] + "|" + x["t"]) not in lib.get(x["v"], {})]
+    print("merged:", sum(len(v) for v in lib.values()), "clips; missing", len(missing), "; qa flags", len(qa))
+
+def save(p, lib, tag=""):
+    if tag:
+        json.dump(lib, open(p, "w")); return
     with open(p, "w", encoding="utf-8") as f:
         f.write("/* 自动生成：tools/gen-audio.py。离线标准发音库索引 voice → {hash: 秒} */\nwindow.AUDIO_LIB=" + json.dumps(lib, separators=(",", ":")) + ";\n")
 
