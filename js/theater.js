@@ -9,7 +9,7 @@
   var Th = window.Theater = {};
   var Z = function (zh, en) { return K.zhOn() ? zh : en; };
 
-  /* Tom（B 角）的配音：和 A 角口音相配、音色不同（见 tools/collect-speech.cjs 的 PARTNER） */
+  /* Tom（B 角）的配音：借用另一位男孩角色的声音，尽量与 A 角同口音（Max 当 A 时没有第二个美式男孩，用 Kai）；见 tools/collect-speech.cjs 的 PARTNER */
   var PARTNER = { lily: "max", mia: "max", emma: "oliver", max: "kai", oliver: "kai", kai: "oliver" };
   Th.partner = function (cid) { return PARTNER[cid] || "max"; };
 
