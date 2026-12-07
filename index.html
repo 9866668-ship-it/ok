@@ -3,190 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>智见未来 · 首页优化原型 v1</title>
+<title>智见未来</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
+/* 单一世界:近黑底 + 香槟金一个强调色 + 发丝线。版式:左对齐,留白,数字用衬线 */
 :root{
-  --bg:#07050d; --card:#13101c; --line:rgba(255,255,255,.08);
-  --gold:#e8c675; --gold2:#b8903f; --violet:#b58cf0; --violet2:#8a5fd6;
-  --text:#f4f1fa; --mute:#9a93ab; --win:#5fd39a; --loss:#ef6a6a;
+  color-scheme:dark;
+  --ink:#09090b; --ink2:#111114; --line:rgba(236,224,196,.13);
+  --gold:#d9bb7c; --gold-dim:#8b7549; --text:#eee9de; --mute:#8a8780;
+  --up:#86b79b; --down:#c47b72;
+  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+  --num:"Cormorant Garamond","Noto Serif SC",Georgia,serif;
+  --sans:-apple-system,"PingFang SC","Noto Sans SC","Helvetica Neue",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#000;color:var(--text);font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+html,body{background:var(--ink);color:var(--text);font-family:var(--sans)}
 .phone{max-width:430px;min-height:100vh;margin:0 auto;position:relative;overflow:hidden;
-  background:radial-gradient(120% 60% at 50% 18%,#1d1233 0%,var(--bg) 60%);
-  padding:calc(env(safe-area-inset-top) + 14px) 20px 110px}
-.top{display:flex;justify-content:flex-end;gap:8px}
-.pill{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#0d0a14}
-.pill span{padding:6px 12px;border-radius:999px;font-size:13px;color:var(--mute)}
-.pill span.on{background:linear-gradient(#d9c2fa,#a67be0);color:#1a0f2e;font-weight:600}
-.ico{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:#0d0a14;color:var(--text);font-size:15px}
-.brand{display:flex;align-items:center;gap:10px;margin-top:14px}
-.brand svg{width:46px;height:30px}
-.brand b{font-size:20px;letter-spacing:2px}
-.brand small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
-.online{text-align:center;font-size:12px;color:var(--mute);margin-top:12px}
-.online b{color:var(--gold);font-size:15px;margin:0 4px}
-.online i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--win);margin-left:4px;animation:blink 2s infinite}
-@keyframes blink{50%{opacity:.3}}
+  background:radial-gradient(90% 38% at 50% 30%,rgba(217,187,124,.07),transparent 70%),var(--ink);
+  padding:calc(env(safe-area-inset-top) + 18px) 24px 120px}
+.bar{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:26px}
+.brand b{display:block;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.18em}
+.brand small{display:block;font-size:9px;letter-spacing:.32em;color:var(--gold-dim);margin-top:3px}
+.tools{display:flex;gap:16px;font-size:12px;color:var(--mute);letter-spacing:.08em}
+.tools .on{color:var(--gold)}
+.tools span+span::before{content:"";display:inline-block;width:1px;height:10px;background:var(--line);margin-right:16px;vertical-align:-1px}
 
-/* ball */
-.stage{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:18px auto 0}
-.ring{position:absolute;inset:-18px;animation:spin 40s linear infinite}
-.ring line{stroke:var(--gold2);stroke-width:2;stroke-linecap:round;opacity:.35}
-.ring line.lit{stroke:var(--gold);opacity:1;animation:tick 3.2s infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes tick{0%,100%{opacity:.25}50%{opacity:1}}
-.ball{position:absolute;inset:0;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 0 40px rgba(232,198,117,.35))}
-@keyframes float{50%{transform:translateY(-6px)}}
-.halo{position:absolute;inset:-30%;background:radial-gradient(circle,rgba(232,198,117,.18),transparent 60%);pointer-events:none}
+.stage{position:relative;width:min(74vw,284px);aspect-ratio:1;margin:18px auto 0}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit{transform-origin:150px 150px;animation:rot 90s linear infinite}
+.orbit2{transform-origin:150px 150px;animation:rot 140s linear infinite reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+.dot{fill:var(--gold-dim);animation:lit 7.5s ease-in-out infinite}
+@keyframes lit{0%,8%{fill:var(--gold);r:3.4}16%,100%{fill:var(--gold-dim);r:2.4}}
+.sphere{animation:breathe 7s ease-in-out infinite;transform-origin:150px 150px}
+@keyframes breathe{50%{transform:scale(1.015)}}
+.online{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font-size:11px;color:var(--mute);letter-spacing:.14em}
+.online b{font-family:var(--num);font-size:15px;color:var(--text);letter-spacing:.04em;margin:0 4px}
+.online i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--up);margin-left:6px;vertical-align:1px}
 
-h1{font-size:38px;line-height:1.2;margin-top:26px;font-weight:800;letter-spacing:1px}
-h1 em{font-style:normal;background:linear-gradient(90deg,#f6e0a0,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{margin-top:10px;color:var(--mute);font-size:14px}
+h1{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.3;letter-spacing:.06em;margin-top:30px}
+h1 span{color:var(--gold)}
+.sub{margin-top:12px;font-size:13px;color:var(--mute);letter-spacing:.06em}
 
-/* record strip */
-.record{margin-top:20px;border:1px solid rgba(232,198,117,.28);border-radius:18px;padding:14px 14px 12px;
-  background:linear-gradient(160deg,rgba(232,198,117,.10),rgba(19,16,28,.9) 55%)}
-.rhead{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
-.rhead .tag{color:var(--gold);border:1px solid rgba(232,198,117,.35);border-radius:999px;padding:2px 8px}
-.rmain{display:flex;align-items:flex-end;justify-content:space-between;margin-top:8px}
-.big{font-size:44px;font-weight:800;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
-.big small{font-size:20px}
-.cap{font-size:12px;color:var(--mute);margin-top:6px}
-canvas{width:132px;height:44px}
-.dots{display:flex;gap:4px;margin-top:12px}
-.dots span{flex:1;height:6px;border-radius:3px;background:var(--win)}
-.dots span.l{background:var(--loss)}
-.rfoot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.rfoot div{background:rgba(255,255,255,.04);border-radius:10px;padding:8px 6px;text-align:center}
-.rfoot b{display:block;font-size:16px}
-.rfoot small{font-size:11px;color:var(--mute)}
-.rlink{display:block;text-align:right;font-size:12px;color:var(--violet);margin-top:10px}
-.demo{font-size:10.5px;color:#7d7590;margin-top:6px;text-align:right}
+.rec{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.rec .cap{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);letter-spacing:.1em}
+.rec .cap em{font-style:normal;color:var(--gold-dim)}
+.nums{display:grid;grid-template-columns:1.35fr 1fr 1fr;margin-top:12px;align-items:end}
+.nums .big{font-family:var(--num);font-weight:600;font-size:54px;line-height:.95;color:var(--gold);letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums}
+.nums .big sup{font-size:24px;vertical-align:top;margin-left:2px;position:relative;top:6px}
+.nums .s{padding-left:16px;border-left:1px solid var(--line)}
+.nums .s b{display:block;font-family:var(--num);font-weight:600;font-size:26px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.nums small{display:block;font-size:11px;color:var(--mute);margin-top:6px;letter-spacing:.06em}
+.dots{display:flex;gap:5px;margin-top:14px}
+.dots i{flex:1;height:2px;background:var(--up)}
+.dots i.l{background:var(--down)}
+.rec a{display:flex;justify-content:space-between;margin-top:14px;font-size:12px;color:var(--mute);text-decoration:none;letter-spacing:.06em}
+.rec a span:last-child{color:var(--gold)}
+.demo{font-size:10px;color:#5d5a55;margin-top:10px;letter-spacing:.06em}
 
-.cta{display:block;width:100%;margin-top:18px;padding:17px;border:0;border-radius:16px;font-size:17px;font-weight:700;letter-spacing:6px;
-  background:linear-gradient(#e6d2fb,#a67be0);color:#1a0f2e;box-shadow:0 8px 30px rgba(138,95,214,.4);cursor:pointer}
-.cta:active{transform:scale(.98)}
-.cta:focus{outline:none}
-.disc{text-align:center;font-size:11.5px;color:#7d7590;margin-top:12px}
+.cta{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin-top:18px;padding:16px;border:0;border-radius:14px;
+  background:var(--gold);color:#17120a;font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.5em;text-indent:.5em;cursor:pointer;text-decoration:none}
+.cta svg{width:18px;height:18px}
+.cta:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.disc{text-align:center;font-size:10.5px;color:#5d5a55;margin-top:10px;letter-spacing:.06em}
 
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:rgba(11,9,16,.95);
-  border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr 1fr;padding:10px 0 calc(env(safe-area-inset-bottom) + 8px);backdrop-filter:blur(12px)}
-nav a{text-align:center;font-size:12px;color:var(--mute);text-decoration:none}
-nav a i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
-nav a.on{color:var(--violet)}
-nav .mid i{width:58px;height:58px;margin:-34px auto 4px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(#e6d2fb,#9a6ee0);border:3px solid #2a1a4a;box-shadow:0 0 24px rgba(138,95,214,.6);color:#1a0f2e}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:rgba(9,9,11,.94);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:12px 0 calc(env(safe-area-inset-bottom) + 10px)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.12em;color:var(--mute);text-decoration:none}
+nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--gold)}
+nav a.on::after{content:"";width:3px;height:3px;border-radius:50%;background:var(--gold);margin-top:-2px}
+@media (prefers-reduced-motion:reduce){.orbit,.orbit2,.sphere,.dot{animation:none}}
 </style>
 </head>
 <body>
 <div class="phone">
-  <div class="top">
-    <div class="pill"><span class="on">中文</span><span>English</span></div>
-    <div class="ico">🔊</div>
-  </div>
-
-  <div class="brand">
-    <svg viewBox="0 0 46 30"><path d="M2 15C10 3 36 3 44 15 36 27 10 27 2 15Z" fill="#2c1a55" stroke="#e8c675" stroke-width="1.5"/><circle cx="23" cy="15" r="7" fill="#7b4fd0"/><path d="M23 9l1.6 4.4L29 15l-4.4 1.6L23 21l-1.6-4.4L17 15l4.4-1.6Z" fill="#e8c675"/></svg>
-    <div><b>智见未来</b><small>比分预测</small></div>
-  </div>
-
-  <div class="online">实时在线<b id="online">--</b>人<i></i></div>
+  <header class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 26" fill="none" stroke="#d9bb7c" stroke-width="1.2"><path d="M2 13C9 2 31 2 38 13 31 24 9 24 2 13Z"/><circle cx="20" cy="13" r="5.5"/><path d="M20 9.2l1.1 2.7 2.7 1.1-2.7 1.1L20 16.8l-1.1-2.7-2.7-1.1 2.7-1.1Z" fill="#d9bb7c" stroke="none"/></svg>
+      <div><b>智见未来</b><small>VISION · DATA · PREDICTION</small></div>
+    </div>
+    <div class="tools"><span class="on">中</span><span>EN</span></div>
+  </header>
 
   <div class="stage">
-    <div class="halo"></div>
-    <svg class="ring" viewBox="0 0 200 200" id="ring"></svg>
-    <svg class="ball" viewBox="0 0 200 200">
+    <svg viewBox="0 0 300 300" aria-hidden="true">
       <defs>
-        <radialGradient id="g" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fbe9b4"/><stop offset=".6" stop-color="#d9a94f"/><stop offset="1" stop-color="#8a6420"/></radialGradient>
+        <radialGradient id="sp" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#f4e6bf"/><stop offset=".45" stop-color="#c9a561"/><stop offset="1" stop-color="#4a3819"/></radialGradient>
+        <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d9bb7c" stop-opacity=".22"/><stop offset="1" stop-color="#d9bb7c" stop-opacity="0"/></radialGradient>
       </defs>
-      <circle cx="100" cy="100" r="96" fill="url(#g)"/>
-      <g stroke="#7a5518" stroke-width="2" opacity=".7" id="rays"></g>
-      <g stroke="#6b4a14" stroke-width="3" fill="none"><path d="M100 4V56M196 100H146M164 172L130 134M36 172L70 134M4 100H54M36 28L70 66M164 28L130 66"/></g>
-      <polygon points="100,56 144,88 128,138 72,138 56,88" fill="#07050d" stroke="#6b4a14" stroke-width="3"/>
-      <path d="M78 78Q90 66 108 70" stroke="#ffffff55" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="150" cy="150" r="150" fill="url(#gl)"/>
+      <g class="orbit2"><circle cx="150" cy="150" r="118" fill="none" stroke="rgba(236,224,196,.16)" stroke-width=".7" stroke-dasharray="1 5"/></g>
+      <circle cx="150" cy="150" r="140" fill="none" stroke="rgba(236,224,196,.22)" stroke-width=".7"/>
+      <g class="orbit" id="orb"></g>
+      <g class="sphere">
+        <circle cx="150" cy="150" r="82" fill="url(#sp)"/>
+        <g stroke="rgba(40,28,8,.55)" stroke-width="1" fill="none">
+          <path d="M150 68V104M232 150H196M206 208L178 184M94 208L122 184M68 150H104M94 92L122 116M206 92L178 116"/>
+          <polygon points="150,104 187,131 173,175 127,175 113,131" fill="#0b0a08" stroke="rgba(217,187,124,.7)"/>
+        </g>
+        <path d="M104 118Q116 98 142 94" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
     </svg>
+    <div class="online">实时在线<b id="online">8,858</b>人<i></i></div>
   </div>
 
-  <h1>洞察全局。<br><em>先见胜机。</em></h1>
-  <p class="sub">15 位专家 + 1 位主脑,同时看这一场</p>
+  <h1>洞察全局,<br><span>先见胜机。</span></h1>
+  <p class="sub">15 位专家 · 1 位主脑 · 同时看这一场</p>
 
-  <section class="record" aria-label="近期战绩">
-    <div class="rhead"><span>近 30 天 · 已结算 <b id="n">--</b> 场</span><span class="tag">赛前锁定 · 公开结算</span></div>
-    <div class="rmain">
-      <div><div class="big"><span id="rate">--</span><small>%</small></div><div class="cap">综合命中率</div></div>
-      <canvas id="spark" width="264" height="88"></canvas>
+  <section class="rec" aria-label="近期战绩">
+    <div class="cap"><span>近 30 天 · 赛前锁定 · 公开结算</span><em>示例数据</em></div>
+    <div class="nums">
+      <div><div class="big"><span id="rate">63.5</span><sup>%</sup></div><small>综合命中率</small></div>
+      <div class="s"><b>126</b><small>已结算场次</small></div>
+      <div class="s"><b>7<span style="font-size:15px;color:var(--up)"> 连红</span></b><small>当前</small></div>
     </div>
-    <div class="dots" id="dots"></div>
-    <div class="rfoot">
-      <div><b id="r1">--</b><small>让球</small></div>
-      <div><b id="r2">--</b><small>大小球</small></div>
-      <div><b id="r3">--</b><small>角球</small></div>
-    </div>
-    <a class="rlink" href="#">查看完整战绩(含未命中) ›</a>
-    <div class="demo">原型示例数据 · 上线后接入真实结算数据</div>
+    <div class="dots" id="dots" aria-label="最近 24 场结果"></div>
+    <a href="stats.html"><span>最近 24 场 · 未命中同样公开</span><span>查看完整战绩 ›</span></a>
   </section>
 
-  <button class="cta" onclick="location.href='arena.html'">进 入</button>
-  <p class="disc">预测为概率估计,不构成任何保证。请理性参考。</p>
+  <a class="cta" href="arena.html">进入<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+  <p class="disc">预测为概率估计,不构成任何保证</p>
 </div>
 
 <nav>
-  <a href="#"><i>💬</i>互动</a>
-  <a href="stats.html"><i>📊</i>统计</a>
-  <a href="#" class="mid on"><i>👁</i>预测</a>
-  <a href="energy.html"><i>💎</i>能量</a>
-  <a href="#"><i>👤</i>我的</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/></svg>互动</a>
+  <a href="stats.html"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>统计</a>
+  <a href="arena.html" class="on"><svg viewBox="0 0 24 24"><path d="M2 12C6 5 18 5 22 12 18 19 6 19 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>预测</a>
+  <a href="energy.html"><svg viewBox="0 0 24 24"><path d="M12 3l7 6-7 12L5 9Z"/><path d="M5 9h14"/></svg>能量</a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>我的</a>
 </nav>
 
 <script>
-/* ===== 数据层:上线时只需把这个对象换成接口返回的真实结算数据 ===== */
-const DATA = {
-  online: 8858,
-  settled: 126,
-  rate: 63.5,
-  byType: { 让球: 61.2, 大小球: 65.8, 角球: 62.4 },
-  last20: [1,1,0,1,1,1,0,1,1,0,1,1,1,1,0,1,1,0,1,1],   // 1=命中 0=未命中
-  trend: [54,57,56,60,59,62,61,64,63,62,65,64,63.5]
-};
-
-/* 刻度环 */
-const ring=document.getElementById('ring');
-for(let i=0;i<36;i++){
-  const a=i*10*Math.PI/180, r1=96, r2=i%3?100:104;
-  const l=document.createElementNS('http://www.w3.org/2000/svg','line');
-  l.setAttribute('x1',100+r1*Math.sin(a));l.setAttribute('y1',100-r1*Math.cos(a));
-  l.setAttribute('x2',100+r2*Math.sin(a));l.setAttribute('y2',100-r2*Math.cos(a));
-  if(i%3===0){l.classList.add('lit');l.style.animationDelay=(i*0.09)+'s'}
-  ring.appendChild(l);
-}
-/* 球体放射线 */
-const rays=document.getElementById('rays');
-for(let i=0;i<60;i++){
-  const a=i*6*Math.PI/180;
-  rays.insertAdjacentHTML('beforeend',`<line x1="${100+60*Math.sin(a)}" y1="${100-60*Math.cos(a)}" x2="${100+92*Math.sin(a)}" y2="${100-92*Math.cos(a)}"/>`);
-}
-/* 战绩 */
-const $=id=>document.getElementById(id);
-$('n').textContent=DATA.settled;
-$('r1').textContent=DATA.byType.让球+'%';
-$('r2').textContent=DATA.byType.大小球+'%';
-$('r3').textContent=DATA.byType.角球+'%';
-DATA.last20.forEach(v=>$('dots').insertAdjacentHTML('beforeend',`<span class="${v?'':'l'}"></span>`));
-
-/* 数字滚动 */
-function count(el,to,dec,ms){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);
-  el.textContent=(to*e).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g,',');if(p<1)requestAnimationFrame(f)})(t0)}
-count($('rate'),DATA.rate,1,1400);count($('online'),DATA.online,0,1200);
-
-/* 趋势线 */
-const c=$('spark'),x=c.getContext('2d'),W=c.width,H=c.height,t=DATA.trend,mn=Math.min(...t)-2,mx=Math.max(...t)+2;
-const pts=t.map((v,i)=>[i/(t.length-1)*(W-8)+4,H-6-(v-mn)/(mx-mn)*(H-12)]);
-const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(232,198,117,.35)');gr.addColorStop(1,'rgba(232,198,117,0)');
-x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));
-x.lineTo(W-4,H);x.lineTo(4,H);x.fillStyle=gr;x.fill();
-x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.strokeStyle='#e8c675';x.lineWidth=3;x.lineJoin='round';x.stroke();
-x.beginPath();x.arc(...pts[pts.length-1],5,0,7);x.fillStyle='#e8c675';x.fill();
+/* 数据层:上线时替换为真实结算数据(1=命中 0=未命中) */
+const LAST=[1,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,1,1,1,1,1,1,1,1];
+document.getElementById('dots').innerHTML=LAST.map(v=>`<i class="${v?'':'l'}"></i>`).join('');
+/* 15 位专家:外环 15 个点,依次点亮 */
+const o=document.getElementById('orb');
+for(let i=0;i<15;i++){const a=i/15*2*Math.PI-Math.PI/2;
+  o.insertAdjacentHTML('beforeend',`<circle class="dot" cx="${150+140*Math.cos(a)}" cy="${150+140*Math.sin(a)}" r="2.4" style="animation-delay:${(i*0.5).toFixed(2)}s"/>`)}
 </script>
 </body>
 </html>
