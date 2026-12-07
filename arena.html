@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>智见未来 · 选择赛场 v1</title>
+<style>
+:root{--gold:#e8c675;--gold2:#b8903f;--mute:#9a93ab;--text:#f4f1fa;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:var(--text);font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.phone{max-width:430px;min-height:100vh;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 0 0;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 18px}
+.ico{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:#0d0a14;color:inherit;text-decoration:none}
+.online{font-size:12px;color:var(--mute)}.online b{color:var(--gold);font-size:15px;margin:0 3px}
+.hd{padding:14px 18px 16px}
+.hd h2{font-size:28px;font-weight:800}.hd p{font-size:13px;color:var(--mute);margin-top:4px}
+.arena{flex:1;position:relative;padding:22px 18px 22px;overflow:hidden;color:inherit;text-decoration:none;display:flex;flex-direction:column;justify-content:center;min-height:250px}
+.arena.f{background:linear-gradient(135deg,#1f4a35,#0f2419)}
+.arena.b{background:linear-gradient(135deg,#4a2e1a,#21140b);margin-bottom:96px}
+.arena svg{position:absolute;right:-70px;top:50%;width:260px;transform:translateY(-50%);opacity:.9}
+.arena h3{font-size:44px;font-weight:800}
+.mk{display:flex;gap:12px;font-size:13px;color:#cfc8dc;margin-top:6px}
+.live{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative}
+.live span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14)}
+.live span b{color:var(--gold)}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-size:15px;font-weight:700;color:var(--gold);position:relative}
+.go i{width:42px;height:42px;border-radius:50%;background:linear-gradient(#f6e0a0,var(--gold2));display:grid;place-items:center;color:#1a1204;font-style:normal;font-size:20px}
+.demo{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-size:10.5px;color:#7d7590;z-index:1}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:rgba(11,9,16,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr 1fr;padding:10px 0 calc(env(safe-area-inset-bottom) + 8px)}
+nav a{text-align:center;font-size:12px;color:var(--mute);text-decoration:none}
+nav a i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+nav a.on{color:#b58cf0}
+nav .mid i{width:58px;height:58px;margin:-34px auto 4px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#e6d2fb,#9a6ee0);border:3px solid #2a1a4a;color:#1a0f2e}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top"><a class="ico" href="index.html">‹</a><div class="online">实时在线<b>8,854</b>人</div><div class="ico">☀</div></div>
+  <div class="hd"><h2>选择你的赛场</h2><p>选一场比赛,15 位专家各看一个维度,主脑综合出结论</p></div>
+
+  <a class="arena f" href="predict.html">
+    <svg viewBox="0 0 200 200" fill="none" stroke="#5fd39a" stroke-width="2"><circle cx="100" cy="100" r="96"/><polygon points="100,62 136,88 122,130 78,130 64,88"/><path d="M100 4V62M196 100H136M164 172L122 130M36 172L78 130M4 100H64M36 28L64 88M164 28L136 88"/></svg>
+    <h3>足球</h3>
+    <div class="mk"><span>让球</span><span>大小球</span><span>角球</span><span>黄牌</span></div>
+    <div class="live"><span>今日 <b>75</b> 场可预测</span><span>近30天命中 <b>--%</b></span></div>
+    <div class="go"><i>→</i>进入分析</div>
+  </a>
+  <a class="arena b" href="predict.html">
+    <svg viewBox="0 0 200 200" fill="none" stroke="#e0a05a" stroke-width="2"><circle cx="100" cy="100" r="96"/><path d="M100 4V196M4 100H196M30 40Q70 100 30 160M170 40Q130 100 170 160"/></svg>
+    <h3>篮球</h3>
+    <div class="mk"><span>让分</span><span>大小分</span></div>
+    <div class="live"><span>今日 <b>12</b> 场可预测</span><span>近30天命中 <b>--%</b></span></div>
+    <div class="go"><i>→</i>进入分析</div>
+  </a>
+  <div class="demo">原型示例 · 场次与命中率上线后接真实数据</div>
+</div>
+<nav><a href="#"><i>💬</i>互动</a><a href="stats.html"><i>📊</i>统计</a><a href="index.html" class="mid on"><i>👁</i>预测</a><a href="#"><i>💎</i>能量</a><a href="#"><i>👤</i>我的</a></nav>
+<script>
+/* 上线时用真实的近30天分赛场命中率替换 */
+const HIT={f:64.1,b:58.7};
+document.querySelectorAll('.arena').forEach(a=>a.querySelector('.live span:last-child b').textContent=HIT[a.classList.contains('f')?'f':'b']+'%');
+</script>
+</body>
+</html>
