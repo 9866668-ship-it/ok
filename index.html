@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoMo 英语星球</title>
+<meta name="claude:search" content="MoMo English Planet is a playful English-learning app for primary school Grade 1 through junior high Grade 9, with a 3D star-bunny mascot named Momo. Children pick a grade planet, then practise vocabulary flashcards, listening, spelling, letter tracing, sentence building, read-aloud scoring, role-play dialogues, reading comprehension, grammar quizzes and mini games, earning stars, coins, badges and mascot outfits. It also has a chat tutor and a parent report dashboard, similar to Duolingo-style kids learning apps.">
+<meta name="theme-color" content="#7dd3ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B0%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#home" aria-label="MoMo 英语星球 首页">
+    <span class="logo">M</span>
+    <span><b>MoMo 英语星球</b><small>English Planet · Grade 1–9</small></span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#home" data-r="home">🏠 首页</a>
+    <a href="#grade-1" data-r="grade" id="navGrade">🗺️ 学习地图</a>
+    <a href="#tutor" data-r="tutor">💬 Momo老师</a>
+    <a href="#shop" data-r="shop">🛍️ 装扮</a>
+    <a href="#badges" data-r="badges">🏅 成就</a>
+    <a href="#parent" data-r="parent">👨‍👩‍👧 家长</a>
+  </nav>
+  <div class="stats">
+    <button class="chip grade" id="gchip" aria-label="切换年级">一年级</button>
+    <span class="chip hide-s" title="等级" id="sLv">Lv.1</span>
+    <span class="chip" title="星星">⭐ <b id="sStars">0</b></span>
+    <span class="chip" title="金币">🪙 <b id="sCoins">0</b></span>
+    <span class="chip hide-s" title="连续学习天数">🔥 <b id="sStreak">0</b></span>
+  </div>
+</header>
+
+<main id="view" tabindex="-1">
+  <p style="text-align:center;padding:80px 0;font-size:20px">🚀 MoMo 英语星球加载中……</p>
+</main>
+
+<nav class="bnav" aria-label="底部导航">
+  <a href="#home" data-r="home"><span>🏠</span>首页</a>
+  <a href="#grade-1" data-r="grade" id="bnavGrade"><span>🗺️</span>地图</a>
+  <a href="#tutor" data-r="tutor"><span>💬</span>Momo</a>
+  <a href="#badges" data-r="badges"><span>🏅</span>成就</a>
+  <a href="#parent" data-r="parent"><span>👨‍👩‍👧</span>家长</a>
+</nav>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/mascot3d.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
