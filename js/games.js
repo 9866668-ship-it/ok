@@ -4,6 +4,8 @@
  *   🐹 地鼠乐园    看单词 → 敲出举着对应图片的小地鼠（认读）
  *   🧱 字母积木    看图听音 → 按顺序点字母积木拼单词（拼写）
  *   🃏 记忆翻翻乐  翻牌找“图片 + 单词”配对（记忆）
+ *   更多游戏见 games-more.js（通过 G._lib 复用这里的舞台、贴图与特效）
+ * 动漫打击感：答对连击（COMBO）弹字、闪白、震屏、速度线，所有游戏共用（ctx.pop / flash / shake / speed）
  * 全部用学过的单词出题；大按钮、轻触即可，没有倒计时压力；答错温柔提示，两次后自动给提示。
  * 不支持 WebGL 时显示提示并回到列表。
  * ========================================================= */
@@ -36,9 +38,13 @@
     var S = K.S, gr = K.G(g), MAP = window.EMOJI_MAP || {};
     var units = gr.units.filter(function (u, i) { return K.unitProgress(gr.id, i) > 0; });
     if (!units.length) units = [gr.units[0]];
-    var items = [];
-    units.forEach(function (u) { u.items.forEach(function (it) { if (MAP[it.e]) items.push(it); }); });
-    return { items: items, ch: (units[units.length - 1].d || ["lily"])[0] };
+    var items = [], sents = [];
+    units.forEach(function (u) {
+      u.items.forEach(function (it) { if (MAP[it.e]) items.push(it); });
+      (u.s || []).forEach(function (x) { sents.push({ en: x[0], zh: x[1] }); });
+      ((u.d || [])[1] || []).forEach(function (x) { sents.push({ en: x[1], zh: x[2] }); });
+    });
+    return { items: items, sents: sents, ch: (units[units.length - 1].d || ["lily"])[0] };
   };
 
   G.webgl = (function () { try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))) && !!T3; } catch (e) { return false; } })();
@@ -73,14 +79,18 @@
     this.clock = new T3.Clock();
     var ray = new T3.Raycaster(), v2 = new T3.Vector2();
     this.onPick = null;
-    r.domElement.addEventListener("pointerdown", function (e) {
-      if (!st.onPick) return;
+    this.pickAt = function (cx, cy) {
       var b = r.domElement.getBoundingClientRect();
-      v2.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
+      v2.set(((cx - b.left) / b.width) * 2 - 1, -((cy - b.top) / b.height) * 2 + 1);
       ray.setFromCamera(v2, cam);
       var hit = ray.intersectObjects(st.pickables, true)[0];
       var o = hit && hit.object; while (o && !o.userData.pick) o = o.parent;
-      if (o) { try { navigator.vibrate && navigator.vibrate(12); } catch (x) {} st.onPick(o.userData.pick, o, hit.point); }
+      return o ? { pick: o.userData.pick, obj: o, point: hit.point, ray: ray } : null;
+    };
+    r.domElement.addEventListener("pointerdown", function (e) {
+      if (!st.onPick) return;
+      var h = st.pickAt(e.clientX, e.clientY);
+      if (h) { try { navigator.vibrate && navigator.vibrate(12); } catch (x) {} st.onPick(h.pick, h.obj, h.point); }
     });
     function resize() {
       var w = host.clientWidth || 600, h = host.clientHeight || 400;
@@ -322,24 +332,40 @@
    * ========================================================= */
   G.play = function (id, view, onExit) {
     var meta = G.byId(id), g = K.S.grade, pool = G.pool(g);
-    view.innerHTML = '<section class="gwrap" style="--a:' + meta.c1 + ";--b:" + meta.c2 + '">' +
+    view.innerHTML = '<section class="gwrap g-' + id + '" style="--a:' + meta.c1 + ";--b:" + meta.c2 + '">' +
       '<div class="ghud"><button class="gx" data-exit aria-label="exit">✕</button><div class="gdots"></div><div class="gscore">' + E("⭐", "xs") + ' <b>0</b></div></div>' +
-      '<div class="gstage"><div class="gprompt"></div></div>' +
+      '<div class="gstage"><div class="gfx"><i class="gspeed"></i><i class="gflash"></i></div><div class="gprompt"></div></div>' +
       '<div class="gfoot"><button class="gbtn" data-replay>' + E("🔊", "mid") + "<span>" + Z("再听一遍", "Listen again") + "</span></button></div></section>";
-    var host = view.querySelector(".gstage"), hud = view.querySelector(".ghud"), prompt = view.querySelector(".gprompt");
+    var host = view.querySelector(".gstage"), hud = view.querySelector(".ghud"), prompt = view.querySelector(".gprompt"), fx = view.querySelector(".gfx");
     if (!G.webgl) { K.toast(Z("这台设备不支持 3D，换一台试试吧", "3D is not supported on this device")); onExit && onExit(); return; }
     if (pool.items.length < 4) { K.toast(Z("先学完一个单元的单词再来玩吧", "Learn a unit's words first")); onExit && onExit(); return; }
     var ctx = {
-      meta: meta, host: host, prompt: prompt, ch: K.char(pool.ch), items: pool.items,
-      right: 0, wrong: 0, score: 0, rounds: 8, round: 0,
+      meta: meta, host: host, prompt: prompt, ch: K.char(pool.ch), items: pool.items, sents: pool.sents, grade: g,
+      right: 0, wrong: 0, score: 0, rounds: 8, round: 0, combo: 0, best: 0,
       say: function (t, o) { Sound.say(t, Object.assign({ char: ctx.ch }, o || {})); },
       replay: function () {}, stage: null,
       dots: function () {
         hud.querySelector(".gdots").innerHTML = Array.from({ length: ctx.rounds }, function (_, i) { return '<i class="' + (i < ctx.round ? "on" : i === ctx.round ? "cur" : "") + '"></i>'; }).join("");
         hud.querySelector(".gscore b").textContent = ctx.score;
       },
-      good: function (pts) { ctx.right++; ctx.score += pts || 10; Sound.fx("right"); ctx.dots(); },
-      bad: function () { ctx.wrong++; Sound.fx("wrong"); },
+      good: function (pts, quiet) {
+        ctx.right++; ctx.combo++; ctx.best = Math.max(ctx.best, ctx.combo);
+        var bonus = ctx.combo >= 3 ? 2 * Math.min(5, ctx.combo - 2) : 0;  // 连击加分，最多 +10
+        ctx.score += (pts || 10) + bonus; Sound.fx("right"); ctx.dots();
+        if (quiet) return;
+        if (ctx.combo >= 3) { ctx.pop("COMBO ×" + ctx.combo, "combo"); Sound.fx("combo"); }
+        else ctx.pop(pts >= 10 || pts == null ? K.pick(["GREAT!", "NICE!", "SUPER!", "PERFECT!"]) : K.pick(["GOOD!", "YES!"]));
+      },
+      bad: function () { ctx.wrong++; ctx.combo = 0; Sound.fx("wrong"); },
+      /* 动漫风特效：弹字 / 闪白 / 震屏 / 速度线 */
+      pop: function (text, kind) {
+        var el = document.createElement("div"); el.className = "gpop " + (kind || "");
+        el.innerHTML = "<span>" + esc(text) + "</span>"; fx.appendChild(el);
+        setTimeout(function () { el.remove(); }, 1100);
+      },
+      flash: function () { var f = fx.querySelector(".gflash"); f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); },
+      shake: function (big) { host.classList.remove("shake", "shake2"); void host.offsetWidth; host.classList.add(big ? "shake2" : "shake"); },
+      speed: function (ms) { var s = fx.querySelector(".gspeed"); s.classList.add("on"); clearTimeout(ctx._spd); ctx._spd = setTimeout(function () { s.classList.remove("on"); }, ms || 700); },
       finish: function () { finish(); }
     };
     view.querySelector("[data-exit]").onclick = function () { cleanup(); onExit && onExit(); };
@@ -357,7 +383,7 @@
       Sound.fx("win"); K.confetti(140);
       ctx.say(DONE_LINES[stars === 3 ? 0 : 1], { char: null });
       K.modal('<div class="gres"><img class="ganim" src="img/anim/party.webp" alt=""><h2>' + Z("太棒了！", "Fantastic!") + '</h2><div class="rstars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= stars ? "on" : "") + '">★</span>'; }).join("") + "</div>" +
-        '<p class="muted">' + Z("得分", "Score") + " <b>" + ctx.score + "</b> · " + Z("最高", "Best") + " " + rec.best + "</p>" +
+        '<p class="muted">' + Z("得分", "Score") + " <b>" + ctx.score + "</b> · " + Z("最高", "Best") + " " + rec.best + (ctx.best >= 3 ? " · " + Z("最高连击 ", "Best combo ") + ctx.best : "") + "</p>" +
         '<div class="rew">' + E("⚡", "xs") + " +" + xp + " XP　" + E("🪙", "xs") + " +" + coins + "</div>" +
         '<div class="row"><button class="btn ghost" data-back>' + Z("换个游戏", "Other games") + '</button><button class="btn" data-again>' + Z("再玩一次", "Play again") + "</button></div></div>",
         function (m) {
@@ -758,6 +784,11 @@
       }
     };
   };
+
+  /* ---------- 给 games-more.js 用的工具箱 ---------- */
+  G._lib = { Stage: Stage, EASE: EASE, C: C, candy: candy, emojiTex: emojiTex, emojiSprite: emojiSprite, textTex: textTex, roundRect: roundRect,
+    roundedBox: roundedBox, canvasTex: canvasTex, glowSprite: glowSprite, puffCloud: puffCloud, backdrop: backdrop, grassTex: grassTex, woodTex: woodTex,
+    PALETTE: PALETTE, showWord: showWord, GAMES: GAMES, INTRO: INTRO };
 
   /* ---------- 游戏大厅 ---------- */
   G.hub = function (view, onPlay) {

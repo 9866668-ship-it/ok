@@ -69,7 +69,7 @@ Object.keys(EP.phonics).forEach((g) => {
   });
 });
 // 中文童声：练习题的中文指令（低年级孩子不用识字也能听懂）+ 小游戏指令
-const src = ["js/lesson.js", "js/games.js", "js/app.js"].filter((f) => fs.existsSync(path.join(root, f))).map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
+const src = ["js/lesson.js", "js/games.js", "js/games-more.js", "js/app.js"].filter((f) => fs.existsSync(path.join(root, f))).map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
 (src.match(/(?:prompt\((?:Z\(|zh \? )|zsay\(|sayZh\()"[^"]+"/g) || []).forEach((m) => add(m.replace(/^.*"([^"]+)"$/, "$1"), "zhkid", "zh"));
 (src.match(/esay\("[^"]+"/g) || []).forEach((m) => add(m.replace(/^.*"([^"]+)"$/, "$1"), "momo"));
 const list = [...out.values()];

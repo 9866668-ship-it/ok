@@ -165,6 +165,14 @@
     g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(vol || 0.18, s + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, s + d);
     o.connect(g); g.connect(c.destination); o.start(s); o.stop(s + d + 0.05);
   }
+  function noise(d, vol, freq, hp) {  // 滤波白噪声：爆炸 / 挥刀 / 踢球
+    var c = ac(); if (!c) return;
+    var n = Math.floor(c.sampleRate * d), buf = c.createBuffer(1, n, c.sampleRate), ch = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+    var src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = buf; f.type = hp ? "bandpass" : "lowpass"; f.frequency.value = freq || 1000; g.gain.value = vol || 0.2;
+    src.connect(f); f.connect(g); g.connect(c.destination); src.start();
+  }
   var FX = {
     tap: function () { tone(660, 0, 0.07, "triangle", 0.08); },
     pop: function () { tone(900, 0, 0.09, "sine", 0.2, 220); tone(1400, 0.02, 0.05, "triangle", 0.06); },
@@ -176,6 +184,12 @@
     star: function () { tone(1568, 0, 0.12, "sine", 0.12); tone(2093, 0.08, 0.2, "sine", 0.1); },
     combo: function () { [880, 1108, 1318, 1760].forEach(function (f, i) { tone(f, i * 0.06, 0.12, "triangle", 0.12); }); },
     whoosh: function () { tone(300, 0, 0.25, "sine", 0.06, 1200); },
+    laser: function () { tone(1800, 0, 0.18, "sawtooth", 0.06, 300); tone(2400, 0.01, 0.12, "square", 0.03, 600); },
+    boom: function () { noise(0.45, 0.35, 1200); tone(120, 0, 0.35, "sine", 0.25, 40); },
+    slash: function () { noise(0.16, 0.18, 5000, 1); tone(1200, 0, 0.1, "triangle", 0.05, 2400); },
+    kick: function () { tone(160, 0, 0.12, "sine", 0.3, 60); noise(0.06, 0.15, 2500); },
+    toot: function () { tone(392, 0, 0.35, "square", 0.06); tone(494, 0, 0.35, "square", 0.05); tone(392, 0.4, 0.5, "square", 0.06); tone(494, 0.4, 0.5, "square", 0.05); },
+    jump: function () { tone(400, 0, 0.16, "square", 0.05, 900); },
     unlock: function () { tone(523, 0, 0.1, "square", 0.06); tone(784, 0.1, 0.1, "square", 0.06); tone(1046, 0.2, 0.3, "triangle", 0.12); }
   };
   A.fx = function (n) { if (!A.opts.sfx) return; try { FX[n] && FX[n](); } catch (e) {} };
