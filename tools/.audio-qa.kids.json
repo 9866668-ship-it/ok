@@ -1410,5 +1410,229 @@
 "max|flowers": {
 "acc": 0.0,
 "heard": "Flows"
+},
+"kai|swim": {
+"acc": 0.0,
+"heard": "as a whim."
+},
+"kai|I like jump too.": {
+"acc": 0.75,
+"heard": "I like jump 2."
+},
+"kai|I like climb too.": {
+"acc": 0.75,
+"heard": "I like Climb 2."
+},
+"kai|skip": {
+"acc": 0.0,
+"heard": "Let's get"
+},
+"kai|I like skip too.": {
+"acc": 0.75,
+"heard": "I like skip 2."
+},
+"kai|I like fly a kite too.": {
+"acc": 0.67,
+"heard": "I like Flya Kite too."
+},
+"kai|I like do kung fu too.": {
+"acc": 0.67,
+"heard": "I like dukung fu too."
+},
+"kai|Fish can not fly.": {
+"acc": 0.5,
+"heard": "Fish cannot fly."
+},
+"kai|This": {
+"acc": 0.0,
+"heard": "That's all."
+},
+"kai|Robby": {
+"acc": 0.0,
+"heard": "Robbie"
+},
+"kai|He": {
+"acc": 0.0,
+"heard": "I have"
+},
+"kai|sing": {
+"acc": 0.0,
+"heard": "Zeng"
+},
+"kai|me": {
+"acc": 0.0,
+"heard": "my"
+},
+"kai|with": {
+"acc": 0.0,
+"heard": "weather"
+},
+"kai|he": {
+"acc": 0.0,
+"heard": "I have"
+},
+"kai|can't": {
+"acc": 0.0,
+"heard": "Conde"
+},
+"kai|for": {
+"acc": 0.0,
+"heard": "Ford"
+},
+"kai|him": {
+"acc": 0.0,
+"heard": "Hem."
+},
+"kai|eat": {
+"acc": 0.0,
+"heard": "later"
+},
+"kai|ice": {
+"acc": 0.0,
+"heard": "Eyes."
+},
+"kai|too": {
+"acc": 0.0,
+"heard": "Do."
+},
+"mia|I like spring too.": {
+"acc": 0.75,
+"heard": "I like spring 2."
+},
+"mia|summer": {
+"acc": 0.0,
+"heard": "Some"
+},
+"mia|I like summer too.": {
+"acc": 0.75,
+"heard": "I like some too."
+},
+"mia|autumn": {
+"acc": 0.0,
+"heard": "Florida"
+},
+"mia|I like winter too.": {
+"acc": 0.5,
+"heard": "I like when to."
+},
+"mia|hot": {
+"acc": 0.0,
+"heard": "Oh, how it..."
+},
+"mia|I like season too.": {
+"acc": 0.75,
+"heard": "I like season two."
+},
+"mia|picnic": {
+"acc": 0.0,
+"heard": "PECNEC"
+},
+"mia|I like winter best.": {
+"acc": 0.75,
+"heard": "I like when best."
+},
+"mia|I like summer best.": {
+"acc": 0.75,
+"heard": "I like some best."
+},
+"mia|It's cold in winter.": {
+"acc": 0.5,
+"heard": "It's cold and wet."
+},
+"mia|four": {
+"acc": 0.0,
+"heard": "4"
+},
+"mia|in": {
+"acc": 0.0,
+"heard": "Then"
+},
+"mia|In": {
+"acc": 0.0,
+"heard": "Then"
+},
+"mia|it's": {
+"acc": 0.0,
+"heard": "The lads are sss"
+},
+"mia|out": {
+"acc": 0.0,
+"heard": "Now two."
+},
+"mia|It": {
+"acc": 0.0,
+"heard": "You're led to"
+},
+"emma|shop": {
+"acc": 0.0,
+"heard": "Shobby"
+},
+"emma|cheap": {
+"acc": 0.0,
+"heard": "treeper"
+},
+"emma|buy": {
+"acc": 0.0,
+"heard": "Bye!"
+},
+"emma|I like buy too.": {
+"acc": 0.75,
+"heard": "I like bye too."
+},
+"emma|They're twenty pounds.": {
+"acc": 0.33,
+"heard": "They are 20 pounds."
+},
+"emma|Hmm, they're a bit expensive.": {
+"acc": 0.8,
+"heard": "Hum, they're a bit expensive."
+},
+"emma|It's only five pounds.": {
+"acc": 0.5,
+"heard": "It's only £5."
+},
+"emma|her": {
+"acc": 0.0,
+"heard": "Hurry!"
+},
+"emma|sees": {
+"acc": 0.0,
+"heard": "Siesa"
+},
+"emma|she": {
+"acc": 0.0,
+"heard": "I see, yeah."
+},
+"emma|buys": {
+"acc": 0.0,
+"heard": "BIES"
+},
+"emma|for": {
+"acc": 0.0,
+"heard": "Thor, huh?"
+},
+"emma|mum": {
+"acc": 0.0,
+"heard": "to mommy"
+},
+"emma|Mum": {
+"acc": 0.0,
+"heard": "to mommy"
+},
+"oliver|I like never too.": {
+"acc": 0.75,
+"heard": "I like never to."
+},
+"oliver|I like early too.": {
+"acc": 0.75,
+"heard": "I like early tooth."
+},
+"oliver|exercise": {
+"acc": 0.0,
+"heard": "exercisey"
+},
+"oliver|habit": {
+"acc": 0.0,
+"heard": "I love it."
 }
 }
