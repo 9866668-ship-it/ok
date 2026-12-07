@@ -7,6 +7,7 @@ OUT="$(mktemp -d)"
 cd "$ROOT"
 cp -r index.html css js img vendor audio LICENSE-ASSETS.txt "$OUT"/
 [ -f manifest.webmanifest ] && cp manifest.webmanifest "$OUT"/
+[ -d video ] && cp -r video "$OUT"/  # 情景小剧场的视频（在 js/data/videos.js 登记）
 touch "$OUT/.nojekyll"
 SHA="$(git rev-parse --short HEAD)"
 cd "$OUT"

@@ -39,6 +39,8 @@
     var g = K.G(gid); if (!g) return [];
     return g.units.map(function (u, i) { return { g: gid, i: i, u: u, id: gid + "-" + i, sc: sceneOf(u), vid: (window.EP_VIDEOS || {})[gid + "-" + i] }; });
   }
+  /* 视频标签：videos.js 里可写 label（如 { zh: "动画视频", en: "Cartoon" }），默认“真人版” */
+  function vlabel(v) { return v.label ? (typeof v.label === "string" ? v.label : K.L(v.label)) : Z("真人版", "Live"); }
   function rec() { var S = K.S; S.theater = S.theater || {}; return S.theater; }
 
   /* ---------- 剧场大厅 ---------- */
@@ -55,7 +57,7 @@
         var ch = K.char(e.u.d[0]), r = R[e.id];
         return '<button class="tcard" data-ep="' + e.id + '" style="--s1:' + e.sc.sky[0] + ";--s2:" + e.sc.sky[1] + ";--fl:" + e.sc.floor + '">' +
           '<span class="tposter"><span class="tp1">' + E(e.sc.props[0], "mid") + '</span><span class="tp2">' + E(ch.face, "mid") + '</span><span class="tp3">' + E("👦🏻", "mid") + "</span>" +
-          (e.vid ? '<i class="tbadge vid">' + E("🎥", "xs") + " " + Z("真人版", "Live") + "</i>" : "") + (r ? '<i class="tbadge done">' + "★".repeat(r.stars || 1) + "</i>" : "") + "</span>" +
+          (e.vid ? '<i class="tbadge vid">' + E("🎥", "xs") + " " + esc(vlabel(e.vid)) + "</i>" : "") + (r ? '<i class="tbadge done">' + "★".repeat(r.stars || 1) + "</i>" : "") + "</span>" +
           '<span class="tmeta"><small>' + Z("第 " + (n + 1) + " 集", "Ep " + (n + 1)) + " · " + esc(Z(e.sc.n[0], e.sc.n[1])) + '</small><b class="en">' + esc(e.u.t) + "</b><small>" + esc(e.u.z || "") + " · " + e.u.d[1].length + Z(" 句", " lines") + "</small></span></button>";
       }).join("") + "</div></section>";
     K.$$("[data-tg]", view).forEach(function (b) { b.onclick = function () { Sound.fx("tap"); Th.hub(view, +b.dataset.tg, onPlay); }; });
@@ -77,7 +79,7 @@
     view.innerHTML = '<section class="theater" style="--s1:' + sc.sky[0] + ";--s2:" + sc.sky[1] + ";--fl:" + sc.floor + '">' +
       '<div class="thbar"><button class="ic" data-x aria-label="close">✕</button><div class="thtitle"><b class="en">' + esc(u.t) + "</b><small>" + esc(u.z || "") + " · " + esc(Z(sc.n[0], sc.n[1])) + "</small></div>" +
       '<div class="thopts"><button class="chipbtn" data-sub></button><button class="chipbtn" data-slow></button></div></div>' +
-      (vid ? '<div class="thtabs"><button class="chipbtn on" data-tab="anim">' + E("🎬", "xs") + " " + Z("动画版", "Animated") + '</button><button class="chipbtn" data-tab="live">' + E("🎥", "xs") + " " + Z("真人版", "Live action") + "</button></div>" : "") +
+      (vid ? '<div class="thtabs"><button class="chipbtn on" data-tab="anim">' + E("🎬", "xs") + " " + Z("互动动画", "Interactive") + '</button><button class="chipbtn" data-tab="live">' + E("🎥", "xs") + " " + esc(vlabel(vid)) + "</button></div>" : "") +
       '<div class="stagebox">' +
         '<div class="scene"><div class="thsky"></div><div class="sun"></div><div class="cl c1"></div><div class="cl c2"></div>' +
         sc.props.map(function (e, n) { return '<span class="thprop p' + n + '">' + E(e, "big") + "</span>"; }).join("") +
