@@ -231,6 +231,88 @@
     o = o || {};
     return new T3.MeshPhysicalMaterial({ color: C(color), roughness: o.rough != null ? o.rough : 0.28, metalness: 0, clearcoat: o.coat != null ? o.coat : 1, clearcoatRoughness: 0.12, sheen: o.sheen || 0, envMapIntensity: 1 });
   }
+  /* ---------- 场景装饰：程序化贴图 + 远景（不依赖外部资源，体积为 0） ---------- */
+  function canvasTex(w, h, draw, rep) {
+    var c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+    var t = new T3.CanvasTexture(c); t.encoding = T3.sRGBEncoding; t.anisotropy = 8;
+    if (rep) { t.wrapS = t.wrapT = T3.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
+    return t;
+  }
+  var _wood = null;
+  function woodTex() {  // 暖色枫木纹
+    return _wood || (_wood = canvasTex(1024, 512, function (x, W, H) {
+      x.fillStyle = "#e0a86e"; x.fillRect(0, 0, W, H);
+      for (var p = 0; p < 6; p++) { x.fillStyle = p % 2 ? "rgba(150,85,35,.10)" : "rgba(255,230,190,.10)"; x.fillRect(0, p * H / 6, W, H / 6); }
+      for (var i = 0; i < 140; i++) {
+        var y = Math.random() * H, a = 0.04 + Math.random() * 0.1;
+        x.strokeStyle = "rgba(120,62,20," + a + ")"; x.lineWidth = 0.6 + Math.random() * 2.2; x.beginPath(); x.moveTo(0, y);
+        for (var X = 0; X <= W; X += 32) x.lineTo(X, y + Math.sin(X / (90 + i % 40) + i) * (3 + i % 7));
+        x.stroke();
+      }
+      for (var k = 0; k < 3; k++) {  // 木节
+        var kx = Math.random() * W, ky = Math.random() * H;
+        for (var r = 22; r > 2; r -= 4) { x.strokeStyle = "rgba(110,55,18,.16)"; x.lineWidth = 1.5; x.beginPath(); x.ellipse(kx, ky, r * 2.2, r * 0.7, 0, 0, Math.PI * 2); x.stroke(); }
+      }
+      x.strokeStyle = "rgba(90,45,15,.18)"; x.lineWidth = 3;
+      for (var b = 1; b < 6; b++) { x.beginPath(); x.moveTo(0, b * H / 6); x.lineTo(W, b * H / 6); x.stroke(); }
+    }, [1, 1]));
+  }
+  var _grass = null;
+  function grassTex() {  // 有层次的草地
+    return _grass || (_grass = canvasTex(512, 512, function (x, W, H) {
+      x.fillStyle = "#86d46f"; x.fillRect(0, 0, W, H);
+      for (var i = 0; i < 900; i++) {
+        var px = Math.random() * W, py = Math.random() * H, l = Math.random();
+        x.strokeStyle = l > 0.5 ? "rgba(70,160,60," + (0.25 + l * 0.3) + ")" : "rgba(200,245,160," + (0.25 + l * 0.4) + ")";
+        x.lineWidth = 2; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + 3, py - 6, px + (Math.random() - 0.5) * 8, py - 12); x.stroke();
+      }
+      for (var j = 0; j < 40; j++) { x.fillStyle = "rgba(255,255,255,.35)"; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, 2, 0, Math.PI * 2); x.fill(); }
+    }, [6, 6]));
+  }
+  function glowSprite(color, size, op) {
+    var t = canvasTex(256, 256, function (x, W) {
+      var g = x.createRadialGradient(W / 2, W / 2, 0, W / 2, W / 2, W / 2);
+      g.addColorStop(0, color); g.addColorStop(0.35, color.replace(/[\d.]+\)$/, (op || 0.5) + ")")); g.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = g; x.fillRect(0, 0, W, W);
+    });
+    var s = new T3.Sprite(new T3.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(size, size, 1); return s;
+  }
+  /* 蓬松云朵：上亮下微蓝，带体积感 */
+  function puffCloud(scale) {
+    var g = new T3.Group(), top = new T3.MeshStandardMaterial({ color: C(0xffffff), roughness: 1, emissive: C(0xffffff), emissiveIntensity: 0.18 }),
+      bot = new T3.MeshStandardMaterial({ color: C(0xdfeaff), roughness: 1, emissive: C(0xcfe0ff), emissiveIntensity: 0.12 });
+    var n = 5 + Math.floor(Math.random() * 3);
+    for (var j = 0; j < n; j++) {
+      var r = 0.7 + Math.random() * 0.7, s = new T3.Mesh(new T3.SphereGeometry(r, 24, 16), bot);
+      s.position.set((j - (n - 1) / 2) * 0.85, -0.35 + Math.random() * 0.15, Math.random() * 0.3); s.scale.y = 0.75; g.add(s);
+      if (j > 0 && j < n - 1) { var t = new T3.Mesh(new T3.SphereGeometry(r * 0.95, 24, 16), top); t.position.set(s.position.x + 0.2, 0.25 + Math.random() * 0.35, s.position.z + 0.15); g.add(t); }
+    }
+    g.scale.setScalar(scale || 1); return g;
+  }
+  /* 远景：起伏小山 + 棒棒糖小树 */
+  function backdrop(st, o) {
+    o = o || {};
+    var grp = new T3.Group(), y = o.y != null ? o.y : -6, z = o.z != null ? o.z : -14;
+    var hillCols = o.cols || [0x86cf6f, 0x6dbd5c, 0x9ad884];
+    [[-14, 7.5, 0], [-4, 6, 1], [7, 8.5, 2], [17, 6.5, 0], [-22, 6, 1]].forEach(function (h, i) {
+      var m = new T3.Mesh(new T3.SphereGeometry(h[1], 40, 24), new T3.MeshStandardMaterial({ color: C(hillCols[h[2]]), roughness: 1, envMapIntensity: 0.25 }));
+      m.scale.set(1.5, 0.6, 0.6); m.position.set(h[0], y, z - (i % 2) * 2); grp.add(m);
+    });
+    var trunkM = new T3.MeshStandardMaterial({ color: C(0xa0683f), roughness: 0.9 });
+    var leafCols = [0x4fbf5a, 0x6fd16a, 0x3aa957, 0xffa9c6];
+    (o.trees || [[-9, 0], [-6.5, 1], [5.5, 2], [9.5, 0], [12.5, 3], [-12.5, 2]]).forEach(function (tp, i) {
+      var t = new T3.Group();
+      var tr = new T3.Mesh(new T3.CylinderGeometry(0.12, 0.16, 1.1, 10), trunkM); tr.position.y = 0.55; t.add(tr);
+      var lf = new T3.Mesh(new T3.SphereGeometry(0.75, 24, 18), candy(leafCols[tp[1] % leafCols.length], { rough: 0.55, coat: 0.3 })); lf.position.y = 1.5; t.add(lf);
+      var lf2 = new T3.Mesh(new T3.SphereGeometry(0.5, 20, 14), lf.material); lf2.position.set(0.35, 1.9, 0.1); t.add(lf2);
+      t.position.set(tp[0], y + (o.treeY != null ? o.treeY : 3.2) - Math.abs(tp[0]) * 0.06, z + 2.5); t.scale.setScalar(o.treeS || 1);
+      t.userData.ph = i; grp.add(t);
+    });
+    st.scene.add(grp);
+    st.updaters.push(function (dt, t) { grp.children.forEach(function (c) { if (c.userData.ph != null) c.rotation.z = Math.sin(t * 1.2 + c.userData.ph) * 0.03; }); });
+    return grp;
+  }
+
   /* r149 默认 legacy 色彩管理：把 sRGB 十六进制色转成线性，颜色才饱满不发灰 */
   function C(hex) { return new T3.Color(hex).convertSRGBToLinear(); }
   var PALETTE = [0xff5d8f, 0xffb02e, 0x3fc1ff, 0x7ed957, 0xb07cff, 0xff7a45, 0x2ed3b7, 0xffd23f];
@@ -307,15 +389,17 @@
   GAMES.balloon = function (ctx) {
     var st = ctx.stage = new Stage(ctx.host, { camZ: 15, width: 13, widthP: 8.2 });
     // 远处的云朵
-    var cloudMat = new T3.MeshStandardMaterial({ color: C(0xffffff), roughness: 0.9 });
     var clouds = [];
     for (var c = 0; c < 5; c++) {
-      var cl = new T3.Group();
-      for (var j = 0; j < 4; j++) { var s = new T3.Mesh(new T3.SphereGeometry(0.9 + Math.random() * 0.6, 24, 16), cloudMat); s.position.set(j * 0.95 - 1.4, Math.random() * 0.4, Math.random() * 0.3); cl.add(s); }
-      cl.position.set(-14 + c * 7, 3 + Math.random() * 4, -8 - Math.random() * 4); cl.scale.setScalar(0.9 + Math.random() * 0.6);
+      var cl = puffCloud(0.55 + Math.random() * 0.4);
+      cl.position.set(-16 + c * 8, 4 + Math.random() * 3.5, -10 - Math.random() * 5); cl.userData.sp = 0.2 + Math.random() * 0.3;
       st.scene.add(cl); clouds.push(cl);
     }
-    st.updaters.push(function (dt) { clouds.forEach(function (cl) { cl.position.x += dt * 0.35; if (cl.position.x > 18) cl.position.x = -18; }); });
+    st.updaters.push(function (dt) { clouds.forEach(function (cl) { cl.position.x += dt * cl.userData.sp; if (cl.position.x > 20) cl.position.x = -20; }); });
+    var sunG = glowSprite("rgba(255,236,150,1)", 9, 0.35); sunG.position.set(-9, 7.5, -16); st.scene.add(sunG);
+    var sunB = new T3.Mesh(new T3.SphereGeometry(1.3, 32, 20), new T3.MeshBasicMaterial({ color: C(0xffe27a) })); sunB.position.copy(sunG.position); st.scene.add(sunB);
+    st.updaters.push(function (dt, t) { sunG.scale.setScalar(9 + Math.sin(t * 1.5) * 0.6); });
+    backdrop(st, { y: -9.5, z: -12, treeY: 3.6 });
 
     // 气球外形（车床旋转体）
     var prof = [];
@@ -396,7 +480,9 @@
     var st = ctx.stage = new Stage(ctx.host, { camZ: 12, camY: 9, lookY: -0.6, width: 11.5, widthP: 9, fov: 38 });
     st.ground(-1.2, 0.2);
     // 草地小岛
-    var island = new T3.Mesh(new T3.CylinderGeometry(7.8, 8.2, 1, 64), new T3.MeshStandardMaterial({ color: C(0x7ccf6a), roughness: 0.85 }));
+    var island = new T3.Mesh(new T3.CylinderGeometry(7.8, 8.2, 1, 64), [new T3.MeshStandardMaterial({ color: C(0x6cc35c), roughness: 0.9 }), new T3.MeshStandardMaterial({ map: grassTex(), roughness: 0.9 }), new T3.MeshStandardMaterial({ color: C(0x6cc35c) })]);
+    backdrop(st, { y: -5.5, z: -13, treeY: 2.0, treeS: 0.95, trees: [[-10, 0], [-7, 1], [-3.5, 3], [3, 0], [7, 2], [10.5, 1]] });
+    [[-8, 5.5, -16], [6, 6.5, -18]].forEach(function (p) { var cl = puffCloud(1.1); cl.position.set(p[0], p[1], p[2]); st.scene.add(cl); });
     island.position.y = -1.7; island.receiveShadow = true; st.scene.add(island);
     var dirt = new T3.Mesh(new T3.CylinderGeometry(8.2, 7.6, 1.2, 64), new T3.MeshStandardMaterial({ color: C(0xc58a5b), roughness: 0.95 }));
     dirt.position.y = -2.75; st.scene.add(dirt);
@@ -504,7 +590,11 @@
     if (words.length < 3) words = ctx.items.filter(function (it) { return /^[a-z ]{2,10}$/i.test(it.en); });
     var st = ctx.stage = new Stage(ctx.host, { camZ: 8.5, camY: 10.5, lookY: -0.4, width: 12.5, widthP: 8.4 });
     st.ground(-1.6, 0.22);
-    var table = new T3.Mesh(roundedBox(15, 0.6, 10, 0.25, 4), new T3.MeshStandardMaterial({ color: C(0xd4945a), roughness: 0.6 }));
+    var wt = woodTex();
+    var table = new T3.Mesh(roundedBox(15, 0.6, 10, 0.25, 4), new T3.MeshPhysicalMaterial({ map: wt, color: C(0xe9cfae), roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.4, envMapIntensity: 0.6 }));
+    // 桌面上的软垫托盘，承托字母槽
+    var mat = new T3.Mesh(roundedBox(11.5, 0.06, 2.0, 0.03, 2), new T3.MeshStandardMaterial({ color: C(0x5aa9ff), roughness: 0.8 }));
+    mat.position.set(0, -1.57, 2.7); mat.receiveShadow = true; st.scene.add(mat); var matRef = mat;
     table.position.set(0, -1.9, 0.4); table.receiveShadow = true; st.scene.add(table);
     var boxGeo = roundedBox(1.15, 1.15, 1.15, 0.2, 5);
     var blocks = [], slots = [], target, word, pos = 0, tries = 0, busy = false, slotW = 1.35;
@@ -530,6 +620,7 @@
         var s = new T3.Mesh(roundedBox(sw * 0.92, 0.18, sw * 0.92, 0.08, 3), new T3.MeshStandardMaterial({ color: C(0xfff6e8), roughness: 0.5 }));
         s.position.set((i - (L - 1) / 2) * sw, -1.5, st.portrait ? 3.4 : 2.7); st.scene.add(s); slots.push(s);
       }
+      matRef.scale.set((L * sw + 0.5) / 11.5, 1, (sw + 0.5) / 2.0); matRef.position.z = st.portrait ? 3.4 : 2.7;
       // 字母 = 单词字母 + 干扰字母（低年级少一些）
       var extra = Math.min(3, Math.max(1, 9 - L)), letters = word.split("");
       var abc = "abcdefghijklmnopqrstuvwxyz".split("").filter(function (c) { return word.indexOf(c) < 0; });
@@ -600,8 +691,14 @@
     var cols = st.portrait ? 3 : 4, rows = Math.ceil(cards.length / cols);
     var W = 2.3, H = 2.9, geo = roundedBox(W, H, 0.16, 0.2, 4);
     var backTex = textTex("?", { base: "#ffffff", bg: ["#b69cff", "#7f5cff"], color: "rgba(255,255,255,.95)", shadow: "rgba(40,0,120,.25)", size: 300, r: 60, border: "#ffffff", borderW: 22 });
-    var backMat = new T3.MeshPhysicalMaterial({ map: backTex, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.1 });
+    var backMat = new T3.MeshPhysicalMaterial({ map: backTex, roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.25, envMapIntensity: 0.45 });
     var edgeMat = candy(0xffffff, { rough: 0.4 });
+    // 卡片后面的绒面展示板，衬托卡片
+    var bw = cols * (W + 0.35) + 0.5, bh = rows * (H + 0.3) + 0.4;
+    var board = new T3.Mesh(roundedBox(bw, bh, 0.3, 0.3, 4), new T3.MeshPhysicalMaterial({ color: C(0x6a4fd6), roughness: 0.95, sheen: 1, sheenColor: new T3.Color(0xc9b8ff), envMapIntensity: 0.4 }));
+    board.position.set(0, 0, -1.45); board.receiveShadow = true; st.scene.add(board);
+    var frame = new T3.Mesh(roundedBox(bw + 0.4, bh + 0.4, 0.2, 0.35, 4), candy(0xffffff, { rough: 0.35 }));
+    frame.position.set(0, 0, -1.65); st.scene.add(frame);
     var meshes = cards.map(function (c, i) {
       var front;
       if (c.kind === "pic") {
