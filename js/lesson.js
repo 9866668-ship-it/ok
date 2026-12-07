@@ -355,15 +355,20 @@
     var mic = $(".mic", w), lab = $(".mlab", w), heard = $(".heard", w), busy = false;
     $(".selfok", w).onclick = function () { if (busy) return; onScore({ score: 70, self: true }); };
     if (!hasHear) { mic.classList.add("off"); return w; }
+    if (!(Sound.api.assess) && Sound.offlineASR) Sound.prepareASR().catch(function () {});  // 提前在后台准备离线识别
     mic.onclick = function () {
       if (busy) { Sound.stopRecording(); return; }
       busy = true; mic.classList.add("rec"); lab.textContent = T("listening");
-      Sound.hear(target, { char: ch, onLevel: function (l) { mic.style.setProperty("--lv", Math.min(1, l * 8)); } }).then(function (r) {
+      var off = Sound.onAsrProgress(function (p) { if (!mic.classList.contains("rec")) lab.textContent = Z("正在准备语音小耳朵 ", "Getting my ears ready ") + Math.round(p * 100) + "%"; });
+      Sound.hear(target, { char: ch, onLevel: function (l) { mic.style.setProperty("--lv", Math.min(1, l * 8)); },
+        onbusy: function () { mic.classList.remove("rec"); mic.classList.add("think"); lab.textContent = Sound.asrState().ready ? Z("正在认真听…", "Checking…") : Z("正在准备语音小耳朵…", "Getting my ears ready…"); } }).then(function (r) {
+        off(); mic.classList.remove("think");
         busy = false; mic.classList.remove("rec"); lab.textContent = T("tapToSpeak");
         if (!r || !r.ok) { heard.innerHTML = Z("没听清，再说一次吧", "I didn't catch that. Try again!"); return; }
         heard.innerHTML = renderHeard(r, target);
         onScore(r);
       }).catch(function (e) {
+        off(); mic.classList.remove("think");
         busy = false; mic.classList.remove("rec"); lab.textContent = T("tapToSpeak");
         heard.innerHTML = /not-allowed|denied|unsupported/i.test(e.message) ? T("noMic") : Z("没听清，再说一次吧", "I didn't catch that. Try again!");
       });
@@ -374,7 +379,8 @@
     var h = "";
     if (r.words && r.words.length) {
       h += '<div class="wscore">' + r.words.map(function (x) { var c = x.error === "Omission" ? "om" : x.score >= 80 ? "g" : x.score >= 60 ? "m" : "b"; return '<span class="' + c + '">' + esc(x.word) + "<i>" + (x.error === "Omission" ? "–" : x.score) + "</i></span>"; }).join("") + "</div>";
-      h += '<div class="pscore"><span>' + Z("准确", "Accuracy") + " <b>" + r.accuracy + "</b></span><span>" + Z("流利", "Fluency") + " <b>" + r.fluency + "</b></span><span>" + Z("完整", "Complete") + " <b>" + r.completeness + "</b></span></div>";
+      h += '<div class="pscore"><span>' + Z("准确", "Accuracy") + " <b>" + r.accuracy + "</b></span>" + (r.fluency != null ? "<span>" + Z("流利", "Fluency") + " <b>" + r.fluency + "</b></span>" : "") + "<span>" + Z("完整", "Complete") + " <b>" + r.completeness + "</b></span></div>";
+      if (r.text && r.engine === "offline") h += '<div class="htext">' + Z("我听到：", "I heard: ") + '<i class="en">' + esc(r.text) + "</i></div>";
     } else if (r.text) {
       var tw = Sound.norm(target);
       h += '<div class="wscore">' + Sound.norm(r.text).map(function (x) { return '<span class="' + (tw.indexOf(x) >= 0 ? "g" : "b") + '">' + esc(x) + "</span>"; }).join("") + "</div>";

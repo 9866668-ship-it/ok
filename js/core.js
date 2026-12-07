@@ -172,6 +172,35 @@
   K.skill = function (k, ok) { var s = S.skill[k] || (S.skill[k] = [0, 0]); s[1]++; if (ok) s[0]++; };
 
   /* ================= 通用 UI ================= */
+  /* ---------- 家长反馈 / 订阅预约：提交到配置的地址，失败时存入本机待发队列，下次打开自动补发 ---------- */
+  var CFG = window.MOMO_CONFIG || {};
+  K.endpoint = function () { return CFG.feedbackUrl || (window.Sound && Sound.api.server && Sound.api.feedback ? "api/feedback" : ""); };
+  K.send = function (kind, data) {
+    var rec = Object.assign({ kind: kind, at: Date.now(), meta: { grade: String(S.grade), ui: S.set.ui, ver: CFG.version || "" } }, data);
+    S.outbox = (S.outbox || []).concat([rec]).slice(-50); K.save();
+    return K.flush().then(function () { return { sent: !(S.outbox || []).some(function (x) { return x === rec || x.at === rec.at; }) }; });
+  };
+  K.flush = function () {
+    var url = K.endpoint(), box = S.outbox || [];
+    if (!url || !box.length) return Promise.resolve();
+    return box.reduce(function (p, rec) {
+      return p.then(function () {
+        return fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(rec) })
+          .then(function (r) { if (r.ok || r.status === 400) { S.outbox = (S.outbox || []).filter(function (x) { return x.at !== rec.at; }); K.save(); } });
+      });
+    }, Promise.resolve()).catch(function () {});
+  };
+  /* ---------- 会员权益（支付接通前 paywall=false，全部开放）---------- */
+  K.PLANS = {
+    free: ["units1", "games", "review", "phonics1"],
+    starter: ["units1", "games", "review", "phonics", "lowGrades"],
+    plus: ["units1", "games", "review", "phonics", "lowGrades", "allUnits", "assess", "friends", "report"],
+    pro: ["units1", "games", "review", "phonics", "lowGrades", "allUnits", "assess", "friends", "report", "aiChat", "aiWrite"]
+  };
+  K.plan = function () { return (S.sub && S.sub.status === "active" && K.PLANS[S.sub.plan]) ? S.sub.plan : "free"; };
+  K.can = function (f) { return !CFG.paywall || K.PLANS[K.plan()].indexOf(f) >= 0; };
+  K.gate = function (f, ok) { if (K.can(f)) return ok(); window.App && App.go("plans"); };
+
   K.toast = function (msg, ms) { var t = K.el('<div class="toast" role="status"></div>'); t.innerHTML = msg; document.body.appendChild(t); setTimeout(function () { t.parentNode && t.parentNode.removeChild(t); }, ms || 2200); };
   K.modal = function (html, onMount, cls) {
     var m = K.el('<div class="modal" role="dialog" aria-modal="true"><div class="mbox ' + (cls || "") + '">' + html + "</div></div>");

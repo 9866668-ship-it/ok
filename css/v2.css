@@ -405,3 +405,30 @@ body[data-view=game] main { padding: 0; max-width: none }
 .eyeb { display: grid; justify-items: center; text-align: center } .eyeb .cd { font: 700 64px var(--en); color: var(--mint) }
 .timeup { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(18, 24, 69, .75); backdrop-filter: blur(8px) }
 .timeup .card { display: grid; justify-items: center; gap: 6px; padding: 30px 34px; border-radius: 30px; text-align: center; max-width: 88vw }
+/* 离线识别：思考中 */
+.mic.think { animation: think 1s ease-in-out infinite; filter: saturate(.7) }
+@keyframes think { 0%, 100% { transform: rotate(-6deg) scale(.96) } 50% { transform: rotate(6deg) scale(1.02) } }
+.htext { margin-top: 6px; font-size: 13px; color: var(--mut, #7a6f8f) }
+.htext i { font-style: normal; font-weight: 700; color: var(--ink, #3b2f55) }
+/* 会员订阅 */
+.pcta { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 16px 18px; border: 0; cursor: pointer; background: linear-gradient(120deg, #fff6d9, #ffe9f3) }
+.pcta span { flex: 1; display: grid; gap: 2px } .pcta small { color: var(--ink2) } .pcta .go { font: 700 28px var(--en); color: var(--pink); font-style: normal }
+.plans-hero { background: linear-gradient(120deg, #fff3c9, #ffe3f0 55%, #e4ecff) }
+.plan .pico { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(160deg, #fff, #f3edff); box-shadow: inset 0 -4px 0 rgba(90, 60, 160, .08) }
+.plan b { font-size: 22px } .plan .who { color: var(--ink2); font-weight: 600 }
+.plan .price.soon { font: 700 15px/1 var(--body); color: var(--pink); background: #fff0f6; border-radius: 12px; padding: 10px 12px; justify-self: start }
+.plan.mine { box-shadow: 0 0 0 3px var(--mint, #2fd39a), var(--shadow) }
+.plan ul li { display: flex; gap: 6px; align-items: flex-start; line-height: 1.35 }
+.plans-page .note { display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 14px 16px; background: #f0fbf6 }
+.plans-page .note div { display: grid; gap: 2px } .plans-page .note small { color: var(--ink2) }
+.seg.cyc { margin: 10px 0 }
+.fld { display: grid; gap: 6px; text-align: left; font-weight: 600; margin: 8px 0 } .fld input, .fld textarea, .fbform textarea, .fbform input { font: inherit; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line, #e6def3); background: #fff; resize: vertical; width: 100%; box-sizing: border-box }
+/* 反馈 */
+.fbform { display: grid; gap: 12px; padding: 18px }
+.fbtypes { display: flex; flex-wrap: wrap; gap: 8px }
+.chipbtn { border: 2px solid var(--line, #e6def3); background: #fff; border-radius: 999px; padding: 6px 12px; font: 600 14px var(--body); cursor: pointer; display: inline-flex; align-items: center; gap: 4px }
+.chipbtn.on { border-color: var(--pink); background: #fff0f6; color: var(--pink) }
+.stars { display: flex; align-items: center; gap: 4px } .stars button { font-size: 30px; line-height: 1; border: 0; background: none; color: #e3dcef; cursor: pointer; transition: transform .15s }
+.stars button.on { color: #ffc531; text-shadow: 0 2px 0 #f0a400 } .stars button:active { transform: scale(1.25) } .stars small { margin-left: 8px }
+@media (max-width: 760px) { .plans.p3 { grid-template-columns: 1fr } }
+.plan ul li > :first-child { flex: none } .plans-page .note div { text-align: left; justify-items: start }

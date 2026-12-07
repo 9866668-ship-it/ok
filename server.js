@@ -219,7 +219,7 @@ async function apiAssess(req, url) {
 
 /* ---------------- HTTP plumbing ---------------- */
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json", ".ico": "image/x-icon",
+  ".webp": "image/webp", ".wasm": "application/wasm", ".mjs": "text/javascript; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json", ".ico": "image/x-icon",
   ".mp3": "audio/mpeg", ".webmanifest": "application/manifest+json", ".txt": "text/plain; charset=utf-8" };
 const PUBLIC = new Set(["index.html", "css", "js", "img", "audio", "vendor", "manifest.webmanifest", "LICENSE-ASSETS.txt"]);
 
@@ -281,9 +281,11 @@ const server = http.createServer(async (req, res) => {
       return serveStatic(req, res, url);
     }
     if (url.pathname === "/api/status") {
-      return sendJson(res, 200, { server: true, ai: aiReady(), model: aiReady() ? MODEL : null, tts: speechReady(), assess: speechReady(), aiNote: claudeError || undefined });
+      return sendJson(res, 200, { server: true, feedback: true, ai: aiReady(), model: aiReady() ? MODEL : null, tts: speechReady(), assess: speechReady(), aiNote: claudeError || undefined });
     }
+    if (url.pathname === "/api/admin/feedback" && req.method === "GET") return adminFeedback(req, res, url);
     if (req.method !== "POST") return sendJson(res, 405, { error: "method" });
+    if (url.pathname === "/api/feedback") return sendJson(res, 200, await apiFeedback(req, ip));
     if (limited(ip)) return sendJson(res, 429, { error: "too_many_requests" });
 
     if (url.pathname === "/api/chat" || url.pathname === "/api/write") {
@@ -309,6 +311,46 @@ const server = http.createServer(async (req, res) => {
     sendJson(res, d.status, { ...d, fallback: true });
   }
 });
+
+/* ---------- 家长反馈 / 订阅预约：追加写入 data/feedback.jsonl ---------- */
+const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, "data");
+const fbBuckets = new Map();
+function str(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, n); }
+async function apiFeedback(req, ip) {
+  const now = Date.now(), b = fbBuckets.get(ip) || { t: now, n: 0 };
+  if (now - b.t > 3600000) { b.t = now; b.n = 0; }
+  if (++b.n > 20) throw Object.assign(new Error("too many feedback posts"), { status: 429, code: "too_many_requests" });
+  fbBuckets.set(ip, b);
+  const j = await readJson(req);
+  const kind = j.kind === "subscribe" ? "subscribe" : "feedback";
+  const rec = {
+    id: crypto.randomUUID(), at: new Date().toISOString(), kind,
+    type: str(j.type, 20), rating: Math.max(0, Math.min(5, Math.round(+j.rating || 0))), text: str(j.text, 2000), contact: str(j.contact, 120),
+    plan: str(j.plan, 20), cycle: str(j.cycle, 20),
+    meta: { grade: str(j.meta && j.meta.grade, 4), ui: str(j.meta && j.meta.ui, 4), ver: str(j.meta && j.meta.ver, 20), ua: str(req.headers["user-agent"], 160) }
+  };
+  if (kind === "feedback" && rec.text.length < 2 && !rec.rating) throw Object.assign(new Error("empty"), { status: 400, code: "empty" });
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.appendFileSync(path.join(DATA_DIR, "feedback.jsonl"), JSON.stringify(rec) + "\n");
+  return { ok: true, id: rec.id };
+}
+function adminFeedback(req, res, url) {
+  const tok = process.env.ADMIN_TOKEN || "", got = url.searchParams.get("token") || "";
+  const ok = tok.length >= 8 && got.length === tok.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(tok));
+  if (!ok) return sendJson(res, 403, { error: "forbidden", hint: "在 .env 设置 ADMIN_TOKEN（至少 8 位），用 /api/admin/feedback?token=… 访问" });
+  const f = path.join(DATA_DIR, "feedback.jsonl");
+  const rows = fs.existsSync(f) ? fs.readFileSync(f, "utf8").split("\n").filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean).reverse() : [];
+  if (url.searchParams.get("format") === "json") return sendJson(res, 200, rows);
+  const e = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const sub = rows.filter(r => r.kind === "subscribe"), fb = rows.filter(r => r.kind !== "subscribe");
+  const table = (list, cols) => "<table><tr>" + cols.map(c => "<th>" + c[0] + "</th>").join("") + "</tr>" + list.map(r => "<tr>" + cols.map(c => "<td>" + e(c[1](r)) + "</td>").join("") + "</tr>").join("") + "</table>";
+  res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
+  res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>家长反馈后台</title>
+<style>body{font:14px system-ui,sans-serif;margin:24px;color:#2b2340}table{border-collapse:collapse;width:100%;margin:8px 0 28px}th,td{border:1px solid #e3dcef;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f6f2fd}td{white-space:pre-wrap}</style>
+<h1>家长反馈后台</h1><p>共 ${fb.length} 条反馈，${sub.length} 条订阅预约。<a href="?token=${e(got)}&format=json">导出 JSON</a></p>
+<h2>订阅预约</h2>${table(sub, [["时间", r => r.at.replace("T", " ").slice(0, 16)], ["方案", r => r.plan], ["周期", r => r.cycle], ["联系方式", r => r.contact], ["备注", r => r.text], ["年级", r => r.meta.grade]])}
+<h2>意见反馈</h2>${table(fb, [["时间", r => r.at.replace("T", " ").slice(0, 16)], ["类型", r => r.type], ["评分", r => r.rating ? "★".repeat(r.rating) : ""], ["内容", r => r.text], ["联系方式", r => r.contact], ["年级", r => r.meta.grade], ["设备", r => r.meta.ua]])}`);
+}
 
 function loadDotEnv(file) {
   if (!fs.existsSync(file)) return;

@@ -198,7 +198,8 @@
           try { proc.disconnect(); src.disconnect(); } catch (e) {}
           stream.getTracks().forEach(function (t) { t.stop(); });
           var rate = c.sampleRate; c.close();
-          resolve({ wav: toWav(bufs, rate), heard: heard });
+          var w = toWav(bufs, rate);
+          resolve({ wav: w.blob, pcm: w.pcm, heard: heard });
         }
         A._stopRec = stop;
       });
@@ -208,14 +209,18 @@
   function toWav(bufs, rate) {
     var len = bufs.reduce(function (n, b) { return n + b.length; }, 0), all = new Float32Array(len), o = 0;
     bufs.forEach(function (b) { all.set(b, o); o += b.length; });
-    var ratio = rate / 16000, n = Math.floor(len / ratio), pcm = new Int16Array(n);
-    for (var i = 0; i < n; i++) { var s = all[Math.floor(i * ratio)]; s = Math.max(-1, Math.min(1, s)); pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff; }
+    var ratio = rate / 16000, n = Math.floor(len / ratio), pcm = new Int16Array(n), f32 = new Float32Array(n);
+    for (var i = 0; i < n; i++) {  // 线性插值 + 简单平均抗混叠，降到 16k
+      var x = i * ratio, i0 = Math.floor(x), s = 0, c = 0;
+      for (var k = Math.max(0, Math.floor(x - ratio / 2)); k <= Math.min(len - 1, Math.ceil(x + ratio / 2)); k++) { s += all[k]; c++; }
+      s = c ? s / c : all[i0] || 0; s = Math.max(-1, Math.min(1, s)); f32[i] = s; pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+    }
     var buf = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(buf);
     function w(p, s) { for (var k = 0; k < s.length; k++) v.setUint8(p + k, s.charCodeAt(k)); }
     w(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
     v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, pcm.length * 2, true);
     new Int16Array(buf, 44).set(pcm);
-    return new Blob([buf], { type: "audio/wav" });
+    return { blob: new Blob([buf], { type: "audio/wav" }), pcm: f32 };
   }
 
   /* ---------- 浏览器识别（兜底） ---------- */
@@ -242,9 +247,65 @@
     });
   }
 
+  /* ---------- 离线语音识别（Whisper tiny.en，浏览器本地运行，不上传声音）---------- */
+  var asr = { worker: null, ready: false, p: 0, n: 0, wait: {}, listeners: [] };
+  A.offlineASR = !!(window.Worker && window.WebAssembly && A.canRecord && window.BigInt64Array);
+  function asrCall(msg) {
+    if (!asr.worker) {
+      asr.worker = new Worker("js/asr-worker.js");
+      asr.worker.onmessage = function (e) {
+        var d = e.data;
+        if (d.type === "progress") { asr.p = d.p; asr.listeners.forEach(function (f) { f(d.p); }); return; }
+        var w = asr.wait[d.id]; delete asr.wait[d.id];
+        if (w) { if (d.ok) { asr.ready = true; w[0](d); } else w[1](new Error(d.error || "asr")); }
+      };
+      asr.worker.onerror = function () { Object.keys(asr.wait).forEach(function (k) { asr.wait[k][1](new Error("asr worker")); }); asr.wait = {}; asr.worker = null; };
+    }
+    return new Promise(function (res, rej) { msg.id = ++asr.n; asr.wait[msg.id] = [res, rej]; asr.worker.postMessage(msg); });
+  }
+  A.asrState = function () { return { ready: asr.ready, p: asr.p }; };
+  A.onAsrProgress = function (f) { asr.listeners.push(f); return function () { asr.listeners = asr.listeners.filter(function (x) { return x !== f; }); }; };
+  A.prepareASR = function () { return A.offlineASR ? asrCall({ type: "load" }) : Promise.reject(new Error("unsupported")); };
+  /* 词的对数概率 → 0-100 分（用标准发音、最小对立词 cat/cap、ship/sheep 等校准过） */
+  var CURVE = [[-0.5, 100], [-1.5, 95], [-3, 86], [-5, 74], [-7, 60], [-9, 44], [-11, 28], [-13, 12]];
+  function lpScore(lp) {
+    if (lp >= CURVE[0][0]) return 100;
+    for (var i = 1; i < CURVE.length; i++) if (lp >= CURVE[i][0]) { var a = CURVE[i - 1], b = CURVE[i]; return Math.round(b[1] + (lp - b[0]) / (a[0] - b[0]) * (a[1] - b[1])); }
+    return 8;
+  }
+  function offlineHear(target, o) {
+    o.onstart && o.onstart();
+    var prep = A.prepareASR();  // 第一次使用时一边录音一边下载识别模型（约 45MB，之后离线缓存）
+    prep.catch(function () {});
+    return recordWav(o.timeout || 8000, o.onLevel).then(function (rec) {
+      if (!rec.heard) return { ok: false, text: "", score: 0, engine: "offline", reason: "silence" };
+      return offlineScore(rec, target, o, prep);
+    });
+  }
+  function offlineScore(rec, target, o, prep) {
+    o.onbusy && o.onbusy();
+    return (prep || A.prepareASR()).then(function () { return asrCall({ type: "run", pcm: rec.pcm, target: target ? clean(target) : "" }); }).then(function (r) {
+        var text = String(r.text || "").replace(/\[[^\]]*\]|\([^)]*\)/g, "").trim();
+        if (!target) return { ok: !!text, text: text, engine: "offline" };
+        var hw = norm(text);
+        var words = (r.words || []).filter(function (w) { return /[a-z0-9]/i.test(w.word); }).map(function (w) {
+          var s = lpScore(w.lp), n = norm(w.word)[0];
+          if (n && hw.indexOf(n) >= 0) s = Math.max(s, 82);  // 识别结果里清楚地听到了这个词
+          return { word: w.word.replace(/[^\w'’-]+$/, ""), score: s, error: s < 35 ? "Mispronunciation" : "None" };
+        });
+        if (!words.length) return { ok: false, text: text, score: 0, engine: "offline" };
+        var acc = Math.round(words.reduce(function (a, w) { return a + w.score; }, 0) / words.length);
+        var comp = Math.round(words.filter(function (w) { return w.score >= 50; }).length / words.length * 100);
+        var sim = A.similarity(text, target), cap = words.length > 1 ? sim + 30 : 100;  // 整句和目标差太远时封顶，避免“读错句子也得高分”
+        if (cap < 100) { acc = Math.min(acc, cap); comp = Math.min(comp, cap); }
+        return { ok: true, tm: r.tm, text: text, score: Math.round(acc * 0.8 + comp * 0.2), accuracy: acc, completeness: comp, words: words, engine: "offline" };
+    });
+  }
+  A._offlineScore = function (pcm, target) { return offlineScore({ pcm: pcm }, target, {}); };  // 测试用
+
   /* 统一入口：听孩子说话并打分。返回 {ok, text, score(0-100), accuracy, fluency, words:[{word,score,error}], engine}
    * target 为空表示自由说（仅识别）。 */
-  A.canHear = function () { return (A.api.assess && A.canRecord) || A.canListen; };
+  A.canHear = function () { return (A.api.assess && A.canRecord) || A.offlineASR || A.canListen; };
   A.hear = function (target, o) {
     o = o || {};
     A.stop();
@@ -256,9 +317,10 @@
         return fetch("api/assess?lang=" + encodeURIComponent(lang) + "&text=" + encodeURIComponent(clean(target)), { method: "POST", headers: { "Content-Type": "audio/wav" }, body: rec.wav })
           .then(function (r) { if (!r.ok) throw new Error("assess " + r.status); return r.json(); })
           .then(function (j) { j.engine = "azure"; if (j.ok) j.score = Math.round(j.score); return j; })
-          .catch(function () { return SR ? browserListen(target, o) : { ok: false, text: "", score: 0, reason: "error" }; });
+          .catch(function () { return A.offlineASR ? offlineScore(rec, target, o) : SR ? browserListen(target, o) : { ok: false, text: "", score: 0, reason: "error" }; });
       });
     }
+    if (A.offlineASR) return offlineHear(target, o).catch(function (e) { if (/denied|not-allowed|NotAllowed/i.test(e.message) || !SR) throw e; return browserListen(target, o); });
     if (SR) return browserListen(target, o);
     return Promise.reject(new Error("unsupported"));
   };

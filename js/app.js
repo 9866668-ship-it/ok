@@ -83,6 +83,8 @@
     if (h === "games") return vGames();
     if ((m = h.match(/^game-(\w+)$/))) return vGame(m[1]);
     if (h === "parents") return vParents();
+    if (h === "plans") return vPlans();
+    if (h === "feedback") return vFeedback();
     if (h === "review") return vReview();
     if (h === "me") return vMe();
     return vHome();
@@ -208,11 +210,6 @@
       ["🔒", Z("数据只存本机", "Data stays on this device"), Z("学习记录保存在本机浏览器，不注册也能用；家长随时可一键清除。", "Progress is stored locally; no sign-up needed; erase anytime.")],
       ["🎧", Z("标准发音", "Standard pronunciation"), Z("全部课文由神经语音逐句生成，并用语音识别逐条质检；美式 / 英式口音，成人与童声。", "Every line is neural-voiced and machine-checked; US & UK accents, adult and kid voices.")]
     ];
-    var plans = [
-      { id: "free", n: Z("免费体验", "Free"), p: Z("¥0", "$0"), per: "", f: [Z("每个年级第 1 单元", "Unit 1 of every grade"), Z("4 款 3D 小游戏", "4 3D games"), Z("每日复习", "Daily review")] },
-      { id: "year", n: Z("年度会员", "Yearly"), p: Z("¥198", "$29.99"), per: Z("/年", "/yr"), hot: Z("最划算", "Best value"), f: [Z("9 个年级全部 72 单元", "All 72 units, Grade 1–9"), Z("外教伙伴 AI 自由对话", "AI conversation friends"), Z("AI 作文批改 + 发音评测", "AI writing & pronunciation feedback"), Z("家长周报", "Weekly parent report")] },
-      { id: "month", n: Z("月度会员", "Monthly"), p: Z("¥28", "$4.99"), per: Z("/月", "/mo"), f: [Z("全部课程与游戏", "All lessons & games"), Z("AI 对话与批改", "AI chat & feedback"), Z("随时取消", "Cancel anytime")] }
-    ];
     view.innerHTML = '<section class="parents">' +
       '<div class="phero card"><div>' + E("👨‍👩‍👧", "big") + '</div><div><h1>' + Z("家长中心", "For Parents") + '</h1><p class="muted">' + Z("我们把孩子的安全和专注放在第一位。", "Your child's safety and focus come first.") + "</p></div></div>" +
       '<div class="promise">' + promises.map(function (p) { return '<div class="pm card">' + E(p[0], "mid") + "<b>" + p[1] + "</b><small>" + p[2] + "</small></div>"; }).join("") + "</div>" +
@@ -222,14 +219,97 @@
         "<label>" + Z("每日时长上限", "Daily limit") + '<select data-lim><option value="0">' + Z("不限制", "No limit") + '</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>' +
         "<label>" + Z("每 20 分钟护眼休息", "Eye break every 20 min") + '<button class="switch ' + (st.eye !== false ? "on" : "") + '" data-eye></button></label>' +
       "</div>" +
-      '<div class="sec-t"><h2>' + E("👑", "xs") + " " + Z("会员方案", "Plans") + '</h2><span class="chip">' + Z("预览：会员即将上线，目前全部内容免费开放", "Preview — all content is free for now") + "</span></div>" +
-      '<div class="plans">' + plans.map(function (p) { return '<div class="plan card ' + (p.hot ? "hot" : "") + '">' + (p.hot ? '<i class="tag">' + p.hot + "</i>" : "") + "<b>" + p.n + '</b><div class="price">' + p.p + "<small>" + p.per + "</small></div><ul>" + p.f.map(function (f) { return "<li>" + E("✅", "xs") + " " + f + "</li>"; }).join("") + '</ul><button class="btn ' + (p.hot ? "" : "ghost") + '" data-plan="' + p.id + '">' + (p.id === "free" ? Z("当前方案", "Current") : Z("7 天免费试用", "Start 7-day trial")) + "</button></div>"; }).join("") + "</div>" +
-      '<p class="muted small center">' + Z("订阅与支付需由家长在应用商店或官网完成，孩子端不会出现任何付款入口。", "Purchases are made by parents via the app store or website — never inside the kids' area.") + "</p>" +
+      '<div class="sec-t"><h2>' + E("👑", "xs") + " " + Z("会员订阅", "Membership") + "</h2></div>" +
+      '<button class="pcta card" data-h="plans">' + E("👑", "mid") + "<span><b>" + Z("启蒙版 · 进阶版 · 全能版", "Starter · Plus · Pro") + "</b><small>" +
+        (S.sub ? Z("您已预约：", "You reserved: ") + planName(S.sub.plan) : Z("三档会员方案，按孩子阶段选择；目前全部内容免费开放", "Three plans for every stage — everything is free for now")) + '</small></span><i class="go">›</i></button>' +
+      '<div class="sec-t"><h2>' + E("💌", "xs") + " " + Z("给我们提意见", "Send us feedback") + "</h2></div>" +
+      '<div class="fbslot"></div>' +
       "</section>";
     var lim = $("[data-lim]", view); lim.value = String(st.limit || 0);
     lim.onchange = function () { var v = +lim.value; parentGate(function () { st.limit = v; K.save(); K.toast(Z("已保存", "Saved")); }); lim.value = String(st.limit || 0); };
     $("[data-eye]", view).onclick = function () { st.eye = st.eye === false; K.save(); vParents(); };
-    $$("[data-plan]", view).forEach(function (b) { b.onclick = function () { if (b.dataset.plan === "free") return; parentGate(function () { K.toast(Z("订阅即将开放，感谢支持！", "Subscriptions are coming soon — thank you!")); }); }; });
+    $$("[data-h]", view).forEach(function (b) { b.onclick = function () { App.go(b.dataset.h); }; });
+    feedbackForm($(".fbslot", view));
+  }
+
+  /* ================= 会员订阅（三档，暂不显示价格） ================= */
+  var PLANS = [
+    { id: "starter", e: "🌱", n: Z("启蒙版", "Starter"), who: Z("适合刚开始学英语的孩子（1–2 年级）", "For beginners, Grades 1–2"),
+      f: [Z("自然拼读完整课程（字母音 → 拼读 → 读句子）", "Full phonics course"), Z("1–2 年级全部单元", "All Grade 1–2 units"), Z("标准发音跟读 + 离线发音评分", "Read-along with pronunciation scoring"), Z("3D 游戏乐园 + 每日复习", "3D games & daily review")] },
+    { id: "plus", e: "🚀", n: Z("进阶版", "Plus"), hot: Z("最受欢迎", "Most popular"), who: Z("系统学完小学到初中（1–9 年级）", "The full Grade 1–9 path"),
+      f: [Z("启蒙版全部内容", "Everything in Starter"), Z("1–9 年级全部 72 单元", "All 72 units, Grades 1–9"), Z("单词 → 拼读 → 语法 → 口语 → 阅读 → 写作 → 测验", "Words → phonics → grammar → speaking → reading → writing → test"), Z("外国小伙伴情景对话", "Role-play with foreign friends"), Z("学习报告 + 六维能力雷达", "Progress report & skill radar")] },
+    { id: "pro", e: "👑", n: Z("全能版", "Pro"), who: Z("想要 AI 外教一对一陪练", "With 1-on-1 AI tutoring"),
+      f: [Z("进阶版全部内容", "Everything in Plus"), Z("AI 外教自由对话 + 随时纠错", "Free AI conversation with corrections"), Z("AI 作文逐句批改 + 打分", "AI writing feedback & scores"), Z("新课程与新游戏优先体验", "Early access to new lessons & games")] }
+  ];
+  function planName(id) { var p = PLANS.filter(function (x) { return x.id === id; })[0]; return p ? p.n : id; }
+  function vPlans() {
+    var mine = S.sub && S.sub.plan;
+    view.innerHTML = '<section class="parents plans-page">' +
+      '<div class="phero card plans-hero"><div>' + E("👑", "big flt") + '</div><div><h1>' + Z("选择适合孩子的会员", "Choose a plan") + '</h1><p class="muted">' +
+        Z("一个产品，从字母学到初三。按孩子现在的阶段选择，随时可以升级。", "One app from ABC to Grade 9. Pick your child's stage and upgrade anytime.") + "</p></div></div>" +
+      '<div class="plans p3">' + PLANS.map(function (p) {
+        return '<div class="plan card ' + (p.hot ? "hot " : "") + (mine === p.id ? "mine" : "") + '">' + (p.hot ? '<i class="tag">' + p.hot + "</i>" : "") +
+          '<div class="pico">' + E(p.e, "mid") + "</div><b>" + p.n + '</b><small class="who">' + p.who + "</small>" +
+          '<div class="price soon">' + Z("价格即将公布", "Pricing coming soon") + "</div>" +
+          "<ul>" + p.f.map(function (f) { return "<li>" + E("✅", "xs") + " " + f + "</li>"; }).join("") + "</ul>" +
+          '<button class="btn ' + (p.hot ? "" : "ghost") + '" data-plan="' + p.id + '">' + (mine === p.id ? E("✅", "xs") + " " + Z("已预约", "Reserved") : Z("预约订阅", "Reserve")) + "</button></div>";
+      }).join("") + "</div>" +
+      '<div class="card note">' + E("🎁", "sm") + "<div><b>" + Z("现在全部内容免费开放", "Everything is free right now") + "</b><small>" +
+        Z("会员正式上线前不收取任何费用，也不会自动扣费。预约后我们会在上线时第一时间通知您，并为早期家庭保留优惠。", "No charges before launch and no auto-renewal. Reserve now and we'll let you know first, with an early-family discount.") + "</small></div></div>" +
+      '<p class="muted small center">' + Z("订阅、支付等操作只对家长开放（需家长验证），孩子端不会出现任何付款入口。", "Subscriptions are for parents only (parent check); kids never see a payment screen.") + "</p>" +
+      '<div class="row center"><button class="btn ghost sm" data-h="parents">' + E("🛡️", "xs") + " " + Z("返回家长中心", "Back to parents") + "</button></div></section>";
+    $$("[data-h]", view).forEach(function (b) { b.onclick = function () { App.go(b.dataset.h); }; });
+    $$("[data-plan]", view).forEach(function (b) { b.onclick = function () { parentGate(function () { reserve(b.dataset.plan); }); }; });
+  }
+  function reserve(id) {
+    var cyc = "year";
+    K.modal(E("👑", "big") + "<h2>" + Z("预约", "Reserve ") + planName(id) + '</h2><p class="muted small">' + Z("上线时我们会通知您。现在不收费。", "We'll notify you at launch. Nothing is charged now.") + "</p>" +
+      '<div class="seg cyc"><button data-c="month">' + Z("按月", "Monthly") + '</button><button data-c="year" class="on">' + Z("按年（更优惠）", "Yearly (save more)") + "</button></div>" +
+      '<label class="fld">' + Z("联系方式（选填：手机 / 微信 / 邮箱）", "Contact (optional: phone / email)") + '<input data-ct maxlength="120" autocomplete="off"></label>' +
+      '<label class="fld">' + Z("想对我们说的话（选填）", "Anything to tell us? (optional)") + '<textarea data-tx maxlength="500" rows="2"></textarea></label>' +
+      '<div class="row"><button class="btn" data-ok>' + Z("确认预约", "Reserve") + "</button></div>", function (m) {
+      $$("[data-c]", m).forEach(function (b) { b.onclick = function () { cyc = b.dataset.c; $$("[data-c]", m).forEach(function (x) { x.classList.toggle("on", x === b); }); }; });
+      $("[data-ok]", m).onclick = function () {
+        var btn = this; btn.disabled = true;
+        S.sub = { plan: id, cycle: cyc, status: "reserved", at: Date.now() }; K.save();
+        K.send("subscribe", { plan: id, cycle: cyc, contact: $("[data-ct]", m).value.trim(), text: $("[data-tx]", m).value.trim() }).then(function () {
+          m.close(); Sound.fx("win"); K.confetti && K.confetti(60);
+          K.toast(Z("预约成功！上线时第一时间通知您 🎉", "Reserved! We'll let you know at launch 🎉"), 3000); vPlans();
+        });
+      };
+    }, "wide");
+  }
+
+  /* ================= 家长反馈 ================= */
+  var FB_TYPES = [["idea", "💡", Z("功能建议", "Idea")], ["bug", "🐞", Z("遇到问题", "Problem")], ["content", "📚", Z("内容纠错", "Content fix")], ["voice", "🎧", Z("发音 / 声音", "Audio")], ["praise", "💖", Z("表扬一下", "Praise")]];
+  function feedbackForm(slot) {
+    var st = { type: "idea", rating: 0 };
+    slot.innerHTML = '<div class="card fbform">' +
+      '<p class="muted small">' + Z("您的每一条意见我们都会认真阅读，用来把课程做得更好。", "We read every message and use it to make lessons better.") + "</p>" +
+      '<div class="fbtypes">' + FB_TYPES.map(function (t) { return '<button class="chipbtn ' + (t[0] === st.type ? "on" : "") + '" data-t="' + t[0] + '">' + E(t[1], "xs") + " " + t[2] + "</button>"; }).join("") + "</div>" +
+      '<div class="stars" role="radiogroup" aria-label="rating">' + [1, 2, 3, 4, 5].map(function (i) { return '<button data-s="' + i + '" aria-label="' + i + '">★</button>'; }).join("") + '<small class="muted">' + Z("整体满意度", "Overall rating") + "</small></div>" +
+      '<textarea data-tx maxlength="2000" rows="4" placeholder="' + esc(Z("例如：希望增加……；第 3 单元的某个单词读音……；孩子最喜欢……", "e.g. I wish there were…; a word in Unit 3 sounds…; my child loves…")) + '"></textarea>' +
+      '<input data-ct maxlength="120" autocomplete="off" placeholder="' + esc(Z("联系方式（选填，方便我们回复您）", "Contact (optional, so we can reply)")) + '">' +
+      '<div class="row"><button class="btn" data-send disabled>' + E("💌", "xs") + " " + Z("提交意见", "Send") + "</button></div>" +
+      ((S.fbLog || []).length ? '<p class="muted small">' + Z("您已提交 " + S.fbLog.length + " 条意见，谢谢！", "Messages sent: " + S.fbLog.length + " — thank you!") + "</p>" : "") + "</div>";
+    var tx = $("[data-tx]", slot), send = $("[data-send]", slot);
+    function upd() { send.disabled = tx.value.trim().length < 4 && !st.rating; }
+    $$("[data-t]", slot).forEach(function (b) { b.onclick = function () { st.type = b.dataset.t; $$("[data-t]", slot).forEach(function (x) { x.classList.toggle("on", x === b); }); }; });
+    $$("[data-s]", slot).forEach(function (b) { b.onclick = function () { st.rating = +b.dataset.s; $$("[data-s]", slot).forEach(function (x) { x.classList.toggle("on", +x.dataset.s <= st.rating); }); Sound.fx("tap"); upd(); }; });
+    tx.oninput = upd;
+    send.onclick = function () {
+      send.disabled = true;
+      var rec = { type: st.type, rating: st.rating, text: tx.value.trim(), contact: $("[data-ct]", slot).value.trim() };
+      K.send("feedback", rec).then(function () {
+        S.fbLog = (S.fbLog || []).concat([{ at: Date.now(), type: st.type }]).slice(-100); K.save();
+        Sound.fx("coin"); K.toast(Z("收到啦！谢谢您的宝贵意见 💖", "Got it — thank you! 💖"), 2600); feedbackForm(slot);
+      });
+    };
+  }
+  function vFeedback() {
+    view.innerHTML = '<section class="parents"><div class="phero card"><div>' + E("💌", "big") + '</div><div><h1>' + Z("给我们提意见", "Send us feedback") + '</h1><p class="muted">' +
+      Z("功能建议、遇到的问题、内容纠错，都欢迎告诉我们。", "Ideas, problems, content fixes — we'd love to hear them.") + '</p></div></div><div class="fbslot"></div></section>';
+    feedbackForm($(".fbslot", view));
   }
 
   /* 用时统计 + 护眼休息 + 每日上限（只在页面可见且最近 2 分钟有操作时计时） */
@@ -381,14 +461,15 @@
         $$("[data-i]", m).forEach(function (b) { b.onclick = function () { m.close(); chatCtx.unit = gr.units[+b.dataset.i]; vChat(id); }; });
       }, "wide");
     };
-    if (!Sound.canListen && !(Sound.api.assess && Sound.canRecord)) mic.classList.add("off");
+    if (!Sound.canHear()) mic.classList.add("off");
     mic.onclick = function () {
       if (busy) return;
       if (mic.classList.contains("rec")) { Sound.stopRecording(); return; }
-      if (!Sound.canListen) { K.toast(T("noMic")); return; }
+      if (!Sound.canHear()) { K.toast(T("noMic")); return; }
       mic.classList.add("rec");
-      Sound.hear("", { char: c }).then(function (r) { mic.classList.remove("rec"); if (r.ok && r.text) { inp.value = r.text; send(); } })
-        .catch(function () { mic.classList.remove("rec"); K.toast(Z("没听清，再说一次吧", "I didn't catch that.")); });
+      Sound.hear("", { char: c, onbusy: function () { mic.classList.remove("rec"); mic.classList.add("think"); } })
+        .then(function (r) { mic.classList.remove("rec", "think"); if (r.ok && r.text) { inp.value = r.text; send(); } else K.toast(Z("没听清，再说一次吧", "I didn't catch that.")); })
+        .catch(function (e) { mic.classList.remove("rec", "think"); K.toast(/denied|not-allowed|NotAllowed/i.test(e.message) ? T("noMic") : Z("没听清，再说一次吧", "I didn't catch that.")); });
     };
     botTurn("");
   }
@@ -514,7 +595,7 @@
       "<p>" + E(Sound.libSize() ? "✅" : "⚪", "xs") + " " + Z("离线标准发音库", "Offline standard voice library") + "：" + Sound.libSize() + " " + Z("条神经语音（成人 / 童声，美式 / 英式 / 中文）", "neural clips (adult/kid, US/UK/Chinese)") + "</p>" +
       "<p>" + E(api.tts ? "✅" : "⚪", "xs") + " Azure " + Z("神经语音（标准母语童声）", "neural voices") + "：" + (api.tts ? Z("已开启", "on") : Z("未连接（使用离线发音库）", "offline (voice library)")) + "</p>" +
       "<p>" + E(api.assess ? "✅" : "⚪", "xs") + " Azure " + Z("发音评测", "pronunciation scoring") + "：" + (api.assess ? Z("已开启", "on") : Z("未连接（使用浏览器识别打分）", "offline (browser recognition)")) + "</p>" +
-      '<p class="muted small">' + Z("所有学习数据只保存在本机浏览器。", "Progress is stored only in this browser.") + '</p><button class="btn ghost sm" data-h="parents">' + E("🛡️", "xs") + " " + Z("家长中心：用时管理 / 会员", "Parents: screen time & plans") + '</button> <button class="btn ghost sm" data-reset>' + T("resetAll") + "</button></div>";
+      '<p class="muted small">' + Z("所有学习数据只保存在本机浏览器。", "Progress is stored only in this browser.") + '</p><button class="btn ghost sm" data-h="parents">' + E("🛡️", "xs") + " " + Z("家长中心：用时管理 / 会员", "Parents: screen time & plans") + '</button> <button class="btn ghost sm" data-h="feedback">' + E("💌", "xs") + " " + Z("意见反馈", "Feedback") + '</button> <button class="btn ghost sm" data-reset>' + T("resetAll") + "</button></div>";
     $$("[data-s]", tb).forEach(function (s) { s.value = String(st[s.dataset.s]); s.onchange = function () { var v = s.value; st[s.dataset.s] = /^[\d.]+$/.test(v) ? +v : v; Sound.opts.lang = st.accent; Sound.opts.rate = st.rate; K.save(); renderTop(); if (s.dataset.s === "ui") vMe(); else Sound.say("Hello! This is how I sound."); }; });
     $$("[data-sw]", tb).forEach(function (b) {
       b.onclick = function () {
@@ -537,5 +618,5 @@
   /* ================= 启动 ================= */
   renderTop();
   route();
-  Sound.ready.then(function () { renderTop(); if (document.body.dataset.view === "me" || document.body.dataset.view === "talk") route(); });
+  Sound.ready.then(function () { K.flush(); renderTop(); if (document.body.dataset.view === "me" || document.body.dataset.view === "talk") route(); });
 })();
