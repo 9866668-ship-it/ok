@@ -11,3 +11,9 @@ Quality-checked with sherpa-onnx (Apache-2.0) Whisper base.en (MIT) and Paraform
 Font used in custom 3D images (img/e/x-*.webp, tools/render-3d)
 ---------------------------------------------------------------
 Fredoka — SIL Open Font License 1.1.
+
+In-browser speech recognition (vendor/asr, vendor/ort)
+------------------------------------------------------
+Whisper tiny.en model weights — MIT License, Copyright (c) OpenAI. Converted to ONNX by sherpa-onnx (Apache-2.0);
+token embedding re-quantized to int8 for this project.
+onnxruntime-web — MIT License, Copyright (c) Microsoft Corporation.

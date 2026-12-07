@@ -33,6 +33,40 @@ def fnv(s):  # 与前端 Sound.key() 一致：FNV-1a 32bit，按 UTF-16 码元
         h = (h * 0x01000193) & 0xFFFFFFFF
     return "%08x" % h
 
+NUM = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten",
+       "11": "eleven", "12": "twelve", "20": "twenty", "100": "hundred", "1st": "first", "2nd": "second", "3rd": "third"}
+HOMO = [{"i", "eye", "aye"}, {"two", "to", "too"}, {"four", "for"}, {"eight", "ate"}, {"one", "won"}, {"ok", "okay"},
+        {"right", "write"}, {"see", "sea"}, {"hear", "here"}, {"know", "no"}, {"by", "bye", "buy"}, {"blue", "blew"},
+        {"there", "their"}, {"wear", "where"}, {"son", "sun"}, {"pair", "pear"}, {"mr", "mister"}, {"mrs", "missus"}, {"ms", "miss"}]
+ZH_NUM = dict(zip("〇一二三四五六七八九十", "0123456789"))
+
+def en_words(z):
+    z = z.lower().replace("’", "'").replace("-", " ")
+    out = []
+    for w in re.sub(r"[^a-z0-9' ]", " ", z).split():
+        w = w.strip("'")
+        if w in NUM: w = NUM[w]
+        out.append(w)
+    return out
+
+def en_match(t, h):
+    """目标文本中被识别出的词比例（容忍数字写法、同音词、复数 s）"""
+    ref, hyp = en_words(t), en_words(h)
+    if not ref: return 1.0
+    hs = set(hyp) | {w.rstrip("s") for w in hyp} | {w.replace("'", "") for w in hyp}
+    for g in HOMO:
+        if hs & g: hs |= g
+    return sum(1 for w in ref if w in hs or w.rstrip("s") in hs or w.replace("'", "") in hs) / len(ref)
+
+def zh_match(t, h):
+    ref = re.sub(r"[^一-鿿]", "", t)
+    if not ref: return 1.0
+    h2 = h + "".join(ZH_NUM.get(c, "") for c in h) + "".join(k for k, v in ZH_NUM.items() if v in h)
+    return sum(1 for c in ref if c in h2) / len(ref)
+
+def short(x, lang):
+    return len(re.sub(r"[^一-鿿]", "", x["t"])) <= 3 if lang == "zh" else len(en_words(x["t"])) <= 2
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", required=True)
@@ -42,6 +76,7 @@ def main():
     ap.add_argument("--tag", default="", help="并行时各进程写自己的索引分片，最后 --merge 合并")
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--threads", type=int, default=0)
+    ap.add_argument("--requa", action="store_true", help="只用新质检回听 audio-qa.json 里已标记的现有音频，不重新合成")
     a = ap.parse_args()
     if a.merge: return merge()
     if a.threads:
@@ -83,24 +118,61 @@ def main():
         if lang == "zh":
             ph, _ = g2p(x["t"]); aud, sr = k.create(ph, voice=voice, speed=speed, is_phonemes=True)
         else:
-            t = x["t"] if re.search(r"[.!?]$", x["t"]) else x["t"] + "."
+            t = re.sub(r"_{2,}", "...", re.sub(r"\s+/\s+", ", ", x["t"]))  # “A / B” 读成停顿；填空横线读成停顿，不念符号
+            t = t if re.search(r"[.!?]$", t) else t + "."
             aud, sr = k.create(t, voice=voice, speed=speed * (0.92 if len(x["t"].split()) <= 2 else 1), lang=lang)
         return aud, sr, st
 
+    carriers = {}
+    def carrier(v):  # 短词单独识别容易“脑补”（ten→10、cat→can't），前面拼一句同音色的引导语给识别器上下文
+        if v not in carriers:
+            lang = VOICES[v][3]
+            a0, sr0, _ = synth({"v": v, "t": "这个词是" if lang == "zh" else "The word is"}, VOICES[v][4])
+            carriers[v] = librosa.resample(np.asarray(a0, dtype=np.float32), orig_sr=sr0, target_sr=16000)
+        return carriers[v]
+
+    def asr(lang, b):
+        rec = rec_zh if lang == "zh" else rec_en
+        s = rec.create_stream(); s.accept_waveform(16000, b[: 16000 * 29]); rec.decode_stream(s); return s.result.text
+
+    def check16(x, b):
+        lang = VOICES[x["v"]][3]
+        match = zh_match if lang == "zh" else en_match
+        h = asr(lang, b); acc = match(x["t"], h)
+        if acc < 1 and short(x, lang):
+            gap = np.zeros(int(16000 * 0.25), dtype=np.float32)
+            h2 = asr(lang, np.concatenate([carrier(x["v"]), gap, b]))
+            h2c = re.sub(r"^.*?(这个词是|词是|word is|words is|word's)[\s,:.，。]*", "", h2, flags=re.I)
+            acc2 = match(x["t"], h2c)
+            if acc2 > acc: acc, h = acc2, h2c + "  [ctx]"
+        return acc, h
+
     def check(x, aud, sr, st):
         if a.no_qa: return 1.0, ""
+        return check16(x, librosa.resample(np.asarray(aud, dtype=np.float32), orig_sr=sr, target_sr=16000))
+
+    def decode(path, st):  # 读回 mp3 并把童声升调还原，供回听
         r = 2 ** (st / 12)
-        b = librosa.resample(aud, orig_sr=sr, target_sr=16000)
-        rec = rec_zh if VOICES[x["v"]][3] == "zh" else rec_en
-        s = rec.create_stream(); s.accept_waveform(16000, b); rec.decode_stream(s); h = s.result.text
-        if VOICES[x["v"]][3] == "zh":
-            ref = re.sub(r"[^一-鿿]", "", x["t"])
-            return (sum(1 for c in ref if c in h) / max(1, len(ref))), h
-        nm = lambda z: re.sub(r"[^a-z0-9' ]", " ", z.lower().replace("’", "'")).split()
-        ref, hyp = nm(x["t"]), nm(h)
-        if not ref: return 1.0, h
-        hs = set(hyp) | {w.rstrip("s") for w in hyp}
-        return sum(1 for w in ref if w in hs or w.rstrip("s") in hs) / len(ref), h
+        af = f"asetrate={round(24000 / r)},aresample=24000,atempo={r:.5f}," if st else ""
+        raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", path, "-af", af + "aresample=16000", "-ac", "1", "-f", "f32le", "-"],
+                             capture_output=True, check=True, timeout=30).stdout
+        return np.frombuffer(raw, dtype=np.float32)
+
+    if a.requa:
+        n = 0
+        for k in list(qa):
+            v, t = k.split("|", 1)
+            p = os.path.join(ROOT, "audio", v, fnv(k) + ".mp3")
+            if v not in VOICES or not os.path.exists(p): continue
+            try: acc, h = check16({"v": v, "t": t}, decode(p, VOICES[v][2]))
+            except Exception as e: print("skip", k, e, flush=True); continue
+            if acc >= 0.85: qa.pop(k)
+            else: qa[k] = {"acc": round(acc, 2), "heard": h}
+            n += 1
+            if n % 100 == 0:
+                print("requa", n, "flags left", len(qa), flush=True); json.dump(qa, open(qap, "w"), ensure_ascii=False, indent=0)
+        json.dump(qa, open(qap, "w"), ensure_ascii=False, indent=0)
+        print("requa done; flags", len(qa)); return
 
     for x in items:
         key = fnv(x["v"] + "|" + x["t"])

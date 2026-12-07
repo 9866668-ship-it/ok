@@ -14,8 +14,9 @@ vm.runInContext(fs.readFileSync(path.join(root, "js/data/phonics.js"), "utf8"), 
 const EP = ctx.window.EP, PH = ctx.window.PHONICS;
 const out = new Map();
 const norm = (t) => String(t).replace(/\s+/g, " ").trim();
+const zhSpeak = (t) => String(t).replace(/\s*\/[^\/\u4e00-\u9fff]+\/\s*/g, " ").replace(/([\u4e00-\u9fff）)])\s*\/\s*(?=[\u4e00-\u9fff])/g, "$1或").trim();  // 与 js/audio.js 一致
 function add(t, v, l = "en") {
-  t = norm(t); if (!t || !/[A-Za-z一-鿿]/.test(t)) return;
+  t = norm(l === "zh" ? zhSpeak(t) : t); if (!t || !/[A-Za-z一-鿿]/.test(t)) return;
   const k = v + "\u0001" + t; if (!out.has(k)) out.set(k, { t, v, l });
 }
 const PRAISE = ["Great!", "Awesome!", "Well done!", "Nice!", "Super!", "Perfect! You are a star!", "Well done! Keep going!", "Almost there. Let's try again!", "Let's try again. Listen.", "Try again!", "Good job!", "Excellent!", "You got it!", "Oops! Try again.", "Listen carefully.", "Your turn!", "Let's go!", "Time's up!", "You win!", "Ready? Go!"];

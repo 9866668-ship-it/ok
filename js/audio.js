@@ -118,8 +118,11 @@
     else fallback();
   };
   /* 中文朗读（释义 / 指令）：kid=true 用中文童声 */
+  /* 中文朗读前去掉音标（/ʃiːp/），“姐姐/妹妹”读作“姐姐或妹妹”；须与 tools/collect-speech.cjs 的 zhSpeak 一致 */
+  function zhSpeak(t) { return String(t).replace(/\s*\/[^\/\u4e00-\u9fff]+\/\s*/g, " ").replace(/([\u4e00-\u9fff）)])\s*\/\s*(?=[\u4e00-\u9fff])/g, "$1或").trim(); }
+  A.zhSpeak = zhSpeak;
   A.sayZh = function (text, kid, onend) {
-    text = nt(text); A.stop(); var token = {}; playing = token;
+    text = nt(zhSpeak(text)); A.stop(); var token = {}; playing = token;
     var hit = find(kid ? "zhkid" : "zh", text) || find(kid ? "zh" : "zhkid", text);
     if (hit) playSeq([hit], {}, function () { onend && onend(); }, token, function () { A.sayNative(text, "zh-CN"); });
     else A.sayNative(text, "zh-CN");
