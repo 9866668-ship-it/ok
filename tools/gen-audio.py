@@ -13,12 +13,14 @@ from kokoro_onnx import Kokoro
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # role: (模型, 声音, 升调半音, 语言, 语速)
 VOICES = {
+    # 角色音色按“单独读一个词是否干净”实测挑选（Whisper small.en 回听 19 个易错词：chin/sap/six/fish/cake…）：
+    # 英式角色用美式训练音色 + 英式音素（en-gb），实测比 Kokoro 自带英式女声更干净（后者单词结尾常带出多余元音）
     "lily":   ("v10", "af_bella", 3, "en-us", 0.95),
-    "max":    ("v11", "af_sol",   2, "en-us", 0.95),
-    "emma":   ("v10", "bf_lily",  4, "en-gb", 0.95),
-    "oliver": ("v10", "bf_emma",  3, "en-gb", 0.95),
-    "mia":    ("v11", "af_maple", 3, "en-us", 0.95),
-    "kai":    ("v10", "af_nova",  4, "en-gb", 0.95),
+    "max":    ("v10", "af_sky",   2, "en-us", 0.95),
+    "emma":   ("v10", "af_kore",  4, "en-gb", 0.95),
+    "oliver": ("v10", "af_nicole", 3, "en-gb", 0.95),
+    "mia":    ("v10", "af_aoede", 3, "en-us", 0.95),
+    "kai":    ("v10", "af_heart", 3, "en-gb", 0.95),
     "brown":  ("v10", "af_heart", 0, "en-us", 0.95),
     "momo":   ("v10", "af_heart", 4, "en-us", 1.0),
     "zh":     ("v11", "zf_032",   0, "zh",    1.0),
@@ -61,6 +63,11 @@ def en_match(t, h):
 def zh_match(t, h):
     ref = re.sub(r"[^一-鿿]", "", t)
     if not ref: return 1.0
+    try:  # 同音字（八 / 吧）算对、声调不同（八 / 把）算错
+        from pypinyin import lazy_pinyin, Style
+        rp, hp = lazy_pinyin(ref, style=Style.TONE3), lazy_pinyin(re.sub(r"[^一-鿿]", "", h), style=Style.TONE3)
+        if rp and " ".join(rp) in " ".join(hp): return 1.0
+    except ImportError: pass
     h2 = h + "".join(ZH_NUM.get(c, "") for c in h) + "".join(k for k, v in ZH_NUM.items() if v in h)
     return sum(1 for c in ref if c in h2) / len(ref)
 
@@ -76,6 +83,9 @@ def main():
     ap.add_argument("--tag", default="", help="并行时各进程写自己的索引分片，最后 --merge 合并")
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--threads", type=int, default=0)
+    ap.add_argument("--force", action="store_true", help="重新生成（配合 --only / --short-only），用于换音色或换合成方法后")
+    ap.add_argument("--keys", default="", help="只处理这些条目：'voice|text' 用 ;; 分隔")
+    ap.add_argument("--short-only", action="store_true", help="只处理短条目（英文 ≤2 词 / 中文 ≤3 字）")
     ap.add_argument("--requa", action="store_true", help="只用新质检回听 audio-qa.json 里已标记的现有音频，不重新合成")
     a = ap.parse_args()
     if a.merge: return merge()
@@ -87,21 +97,26 @@ def main():
             return _orig(*args, **kw)
         ort.InferenceSession = _sess
     M = a.models
-    k10 = Kokoro(f"{M}/kokoro-v1.0.onnx", f"{M}/voices-v1.0.bin")
+    timed = f"{M}/kokoro-v1.0.timed.onnx"  # tools/patch-kokoro-timed.py 生成：带音素时长输出，用于把单词从引导句里精确切出
+    if not os.path.exists(timed): sys.exit("missing " + timed + " — run: python tools/patch-kokoro-timed.py " + M)
+    k10 = Kokoro(timed, f"{M}/voices-v1.0.bin")
     k11 = Kokoro(f"{M}/kokoro-v1.1-zh.onnx", f"{M}/voices-v1.1-zh.bin")
     from misaki import zh as mzh
     g2p = mzh.ZHG2P(version="1.1")
-    rec_en = rec_zh = None
+    rec_en = rec_zh = rec_en_s = None
     if not a.no_qa:
         import sherpa_onnx
         W = f"{M}/sherpa-onnx-whisper-base.en/base.en-"
         rec_en = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=W + "encoder.int8.onnx", decoder=W + "decoder.int8.onnx", tokens=W + "tokens.txt", language="en", num_threads=a.threads or 4)
+        Ws = f"{M}/sherpa-onnx-whisper-small.en/small.en-"  # 短词回听用更准的 small.en（base 对孤立单词常“脑补”）
+        rec_en_s = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=Ws + "encoder.int8.onnx", decoder=Ws + "decoder.int8.onnx", tokens=Ws + "tokens.txt", language="en", num_threads=a.threads or 4) if os.path.exists(Ws + "encoder.int8.onnx") else rec_en
         P = f"{M}/sherpa-onnx-paraformer-zh-small-2024-03-09/"
         rec_zh = sherpa_onnx.OfflineRecognizer.from_paraformer(paraformer=P + "model.int8.onnx", tokens=P + "tokens.txt", num_threads=a.threads or 4)
 
     items = json.load(open(os.path.join(ROOT, "tools/speech-list.json")))
     if a.only: items = [x for x in items if x["v"] in a.only.split(",")]
     if a.limit: items = items[: a.limit]
+    if a.keys: ks = set(a.keys.split(";;")); items = [x for x in items if x["v"] + "|" + x["t"] in ks]
     libp = os.path.join(ROOT, "js/audio-lib.js" if not a.tag else "tools/.audio-lib." + a.tag + ".json")
     lib = load_lib(os.path.join(ROOT, "js/audio-lib.js"))
     if a.tag and os.path.exists(libp): lib.update({k: {**lib.get(k, {}), **v} for k, v in json.load(open(libp)).items()})
@@ -112,14 +127,31 @@ def main():
     t0 = time.time(); n = 0
     tmp_in, tmp_out = f"/tmp/_ga_in_{os.getpid()}.wav", f"/tmp/_ga_out_{os.getpid()}.mp3"  # 每个进程独立临时文件，并行不串音
 
+    def cut_word(aud, sr, tm, marks):
+        """引导句（“Listen... 词” / “请听：词。”）里切出目标词：从引导语后第一个音素开始，到最后一个音素结束"""
+        j = next(n for n, t in enumerate(tm) if t.phoneme in marks)  # 引导语后的第一个停顿标点
+        while tm[j].phoneme in marks: j += 1  # 从词前的空格音素开始切：擦音（s、sh）实际起音早于其标注时间
+        last = max(n for n, t in enumerate(tm) if t.phoneme not in " .…!?,，。ˈˌː")
+        st, en = max(0, int((tm[j].start - 0.02) * sr)), min(len(aud), int((tm[last].end + (0.05 if marks == "：:" else 0.04)) * sr))
+        c = np.array(aud[st:en], dtype=np.float32); f = int(0.03 * sr)
+        c[-f:] *= np.linspace(1, 0, f); c[: int(0.005 * sr)] *= np.linspace(0, 1, int(0.005 * sr))
+        return c
+
     def synth(x, speed):
         model, voice, st, lang, _ = VOICES[x["v"]]
         k = k10 if model == "v10" else k11
         if lang == "zh":
+            if short(x, lang):  # 单独合成一两个字时声调 / 起音不稳，放进“请听：X。”再切出来
+                ph, _ = g2p("请听：" + x["t"].rstrip("。！？!?.") + "。")
+                aud, sr, tm = k.create_timed(ph, voice=voice, speed=speed, is_phonemes=True)
+                if tm: return cut_word(aud, sr, tm, "：:"), sr, st
             ph, _ = g2p(x["t"]); aud, sr = k.create(ph, voice=voice, speed=speed, is_phonemes=True)
         else:
             t = re.sub(r"_{2,}", "...", re.sub(r"\s+/\s+", ", ", x["t"]))  # “A / B” 读成停顿；填空横线读成停顿，不念符号
             t = t if re.search(r"[.!?]$", t) else t + "."
+            if short(x, lang):  # 单独合成一个词，模型常在词前 / 词后带出多余元音（a-shin、fish-y）；放进“Listen... 词.”再按音素时间切出
+                aud, sr, tm = k.create_timed("Listen... " + t, voice=voice, speed=speed * 0.92, lang=lang)
+                if tm: return cut_word(aud, sr, tm, ".…"), sr, st
             aud, sr = k.create(t, voice=voice, speed=speed * (0.92 if len(x["t"].split()) <= 2 else 1), lang=lang)
         return aud, sr, st
 
@@ -131,17 +163,18 @@ def main():
             carriers[v] = librosa.resample(np.asarray(a0, dtype=np.float32), orig_sr=sr0, target_sr=16000)
         return carriers[v]
 
-    def asr(lang, b):
-        rec = rec_zh if lang == "zh" else rec_en
+    def asr(lang, b, sh=False):
+        rec = rec_zh if lang == "zh" else (rec_en_s if sh else rec_en)
         s = rec.create_stream(); s.accept_waveform(16000, b[: 16000 * 29]); rec.decode_stream(s); return s.result.text
 
     def check16(x, b):
         lang = VOICES[x["v"]][3]
         match = zh_match if lang == "zh" else en_match
-        h = asr(lang, b); acc = match(x["t"], h)
-        if acc < 1 and short(x, lang):
+        sh = short(x, lang)
+        h = asr(lang, b, sh); acc = match(x["t"], h)
+        if acc < 1 and sh:
             gap = np.zeros(int(16000 * 0.25), dtype=np.float32)
-            h2 = asr(lang, np.concatenate([carrier(x["v"]), gap, b]))
+            h2 = asr(lang, np.concatenate([carrier(x["v"]), gap, b]), True)
             h2c = re.sub(r"^.*?(这个词是|词是|word is|words is|word's)[\s,:.，。]*", "", h2, flags=re.I)
             acc2 = match(x["t"], h2c)
             if acc2 > acc: acc, h = acc2, h2c + "  [ctx]"
@@ -179,7 +212,8 @@ def main():
         if key in seen and seen[key] != x["t"]: sys.exit("hash collision: " + x["t"] + " / " + seen[key])
         seen[key] = x["t"]
         out = os.path.join(ROOT, "audio", x["v"], key + ".mp3")
-        if os.path.exists(out) and key in lib.get(x["v"], {}) and (x["v"] + "|" + x["t"]) not in qa: continue
+        if a.short_only and not short(x, VOICES[x["v"]][3]): continue
+        if not a.force and os.path.exists(out) and key in lib.get(x["v"], {}) and (x["v"] + "|" + x["t"]) not in qa: continue
         os.makedirs(os.path.dirname(out), exist_ok=True)
         base = VOICES[x["v"]][4]
         best = None
@@ -204,7 +238,7 @@ def main():
             el = time.time() - t0
             print(f"{n} clips  {el:.0f}s  qa-flags={len(qa)}", flush=True)
             save(libp, lib, a.tag); json.dump(qa, open(qap, "w"), ensure_ascii=False, indent=0)
-    if not a.only and not a.limit:  # 清理已不在清单里的旧音频
+    if not a.only and not a.limit and not a.keys:  # 清理已不在清单里的旧音频
         keep = {(x["v"], fnv(x["v"] + "|" + x["t"])) for x in items}
         for v in list(lib):
             for k in list(lib[v]):

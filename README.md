@@ -16,17 +16,25 @@ npm run smoke             # 另开一个终端：一键自检 Claude / Azure 是
 
 ### 标准发音库（离线、无需密钥）
 
-`audio/` 里预先生成了全部课程朗读（约 6,700 条）：
+`audio/` 里预先生成了全部课程朗读（约 7,200 条）：
 
 | 声音 | 用在哪里 | 模型 / 音色 |
 | --- | --- | --- |
-| 成人标准音（Ms. Brown） | 全部单词与短语、阅读全文、写作范文 | Kokoro-82M `af_heart`（美式） |
-| 6 位外国小伙伴童声 | 句子、对话、表扬 | Kokoro 美式 / 英式音色 + 轻度升调（实测基频 220–260 Hz） |
+| 成人标准音（Ms. Brown） | 全部单词与短语、拼读课、阅读全文、写作范文 | Kokoro-82M `af_heart`（美式） |
+| 6 位外国小伙伴童声 | 单词、句子、对话、表扬 | 美式：Lily `af_bella` · Max `af_sky` · Mia `af_aoede`；英式：Emma `af_kore` · Oliver `af_nicole` · Kai `af_heart`（英式音素 en-gb）；均轻度升调 2–4 个半音 |
 | Momo | 吉祥物台词、游戏指令 | `af_heart` 升调 |
 | 中文成人 / 中文童声 | 词义朗读、低年级题目指令 | Kokoro v1.1-zh `zf_032` / `zf_072` |
 
-质检：每条音频都用离线语音识别（Whisper base.en / Paraformer-zh）回听比对，识别不一致会自动换语速重生成，仍有疑问的写在 `tools/audio-qa.json`（多为数字写法如 “7” vs “seven” 的误报）。
-重新生成：`node tools/collect-speech.cjs && python tools/gen-audio.py --models <模型目录>`（模型来自 kokoro-onnx 与 sherpa-onnx 的 GitHub Releases）。
+**单词怎么保证读准**：TTS 单独合成一个词时，常在词前或词尾带出多余的元音（听起来像 “a-shin”、“fish-y”）。因此所有短条目（英文 ≤2 词、中文 ≤3 字）都放进引导句里合成（“Listen... fish.” / “请听：八。”），再按模型给出的**音素时长**把目标词精确切出来；角色音色也按“单独读词是否干净”实测挑选（Kokoro 自带英式女声在这一项上不合格，英式角色改用干净音色 + 英式音素）。
+
+**质检**：每条音频用离线语音识别回听比对：短词用 Whisper small.en、句子用 Whisper base.en、中文用 Paraformer-zh（按带声调拼音比对，声调读错会被拦下）；短词再前接一句同音色的 “The word is …” 给识别器上下文，数字写法、同音词不算错。不一致的自动换语速重生成，仍有疑问的列在 `tools/audio-qa.json` 供人工抽听。
+
+重新生成：
+```
+python tools/patch-kokoro-timed.py <模型目录>      # 给 kokoro-v1.0.onnx 加音素时长输出（一次即可，需 pip install onnx）
+node tools/collect-speech.cjs && python tools/gen-audio.py --models <模型目录>
+```
+模型来自 kokoro-onnx 与 sherpa-onnx 的 GitHub Releases（kokoro-v1.0 / v1.1-zh、whisper base.en / small.en、paraformer-zh-small）。
 配置了 Azure 时，服务器会优先使用 Azure 的**真人童声**神经语音（en-US-AnaNeural、en-GB-MaisieNeural 等），离线库作为兜底。
 
 ### 接通 AI 能力（推荐）

@@ -6,7 +6,7 @@ Packaged via @lobehub/fluent-emoji-3d and @lobehub/fluent-emoji-anim-1 (MIT).
 Speech audio (audio/)
 ---------------------
 Generated with Kokoro-82M (Apache-2.0, https://github.com/hexgrad/kokoro) via kokoro-onnx (MIT).
-Quality-checked with sherpa-onnx (Apache-2.0) Whisper base.en (MIT) and Paraformer-zh models.
+Quality-checked with sherpa-onnx (Apache-2.0) Whisper base.en / small.en (MIT) and Paraformer-zh models.
 
 Font used in custom 3D images (img/e/x-*.webp, tools/render-3d)
 ---------------------------------------------------------------
