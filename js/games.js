@@ -690,8 +690,17 @@
     cards = K.shuffle(cards);
     var cols = st.portrait ? 3 : 4, rows = Math.ceil(cards.length / cols);
     var W = 2.3, H = 2.9, geo = roundedBox(W, H, 0.16, 0.2, 4);
-    var backTex = textTex("?", { base: "#ffffff", bg: ["#b69cff", "#7f5cff"], color: "rgba(255,255,255,.95)", shadow: "rgba(40,0,120,.25)", size: 300, r: 60, border: "#ffffff", borderW: 22 });
-    var backMat = new T3.MeshPhysicalMaterial({ map: backTex, roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.25, envMapIntensity: 0.45 });
+    var backTex = textTex("?", { base: "#ffffff", bg: ["#ffb3d1", "#8f6bff"], color: "rgba(255,255,255,.97)", shadow: "rgba(40,0,120,.28)", size: 300, r: 60, border: "#ffffff", borderW: 22 });
+    (function () {  // 卡背加一圈小星星花纹，更像真正的卡牌
+      var cv = backTex.image, x = cv.getContext("2d"), W = cv.width, H = cv.height;
+      x.save(); x.globalCompositeOperation = "source-atop"; x.fillStyle = "rgba(255,255,255,.22)";
+      for (var yy = 60; yy < H; yy += 78) for (var xx = 50 + (yy / 78 % 2) * 39; xx < W; xx += 78) {
+        if (Math.abs(xx - W / 2) < 150 && Math.abs(yy - H / 2) < 170) continue;
+        x.beginPath(); for (var k = 0; k < 10; k++) { var rr = k % 2 ? 6 : 14, a = k * Math.PI / 5 - Math.PI / 2; x.lineTo(xx + Math.cos(a) * rr, yy + Math.sin(a) * rr); } x.closePath(); x.fill();
+      }
+      x.restore(); backTex.needsUpdate = true;
+    })();
+    var backMat = new T3.MeshPhysicalMaterial({ map: backTex, color: C(0xb4b4b4), roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.25, envMapIntensity: 0.45 });
     var edgeMat = candy(0xffffff, { rough: 0.4 });
     // 卡片后面的绒面展示板，衬托卡片
     var bw = cols * (W + 0.35) + 0.5, bh = rows * (H + 0.3) + 0.4;
