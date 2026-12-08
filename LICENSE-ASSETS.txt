@@ -1,0 +1,19 @@
+Emoji images in img/e and img/anim: Microsoft Fluent Emoji (3D / animated), MIT License,
+Copyright (c) Microsoft Corporation. https://github.com/microsoft/fluentui-emoji
+Packaged via @lobehub/fluent-emoji-3d and @lobehub/fluent-emoji-anim-1 (MIT).
+
+
+Speech audio (audio/)
+---------------------
+Generated with Kokoro-82M (Apache-2.0, https://github.com/hexgrad/kokoro) via kokoro-onnx (MIT).
+Quality-checked with sherpa-onnx (Apache-2.0) Whisper base.en / small.en (MIT) and Paraformer-zh models.
+
+Font used in custom 3D images (img/e/x-*.webp, tools/render-3d)
+---------------------------------------------------------------
+Fredoka — SIL Open Font License 1.1.
+
+In-browser speech recognition (vendor/asr, vendor/ort)
+------------------------------------------------------
+Whisper tiny.en model weights — MIT License, Copyright (c) OpenAI. Converted to ONNX by sherpa-onnx (Apache-2.0);
+token embedding re-quantized to int8 for this project.
+onnxruntime-web — MIT License, Copyright (c) Microsoft Corporation.
