@@ -1,8 +1,4 @@
 {
-"emma|skirt": {
-"acc": 0.0,
-"heard": "Gert"
-},
 "emma|are": {
 "acc": 0.0,
 "heard": "I"
@@ -34,10 +30,6 @@
 "emma|meet": {
 "acc": 0.0,
 "heard": "meat."
-},
-"emma|space": {
-"acc": 0.0,
-"heard": "base"
 },
 "emma|We're both hard-working.": {
 "acc": 0.25,
@@ -74,10 +66,6 @@
 "emma|I like coat too.": {
 "acc": 0.5,
 "heard": "I like co2."
-},
-"emma|scarf": {
-"acc": 0.0,
-"heard": "goth"
 },
 "emma|I like scarf too.": {
 "acc": 0.75,
@@ -176,8 +164,8 @@
 "heard": "cause"
 },
 "emma|hard-working": {
-"acc": 0.0,
-"heard": "hardworking."
+"acc": 0.5,
+"heard": "\"hot working.\"  [ctx]"
 },
 "emma|I like used to too.": {
 "acc": 0.8,
@@ -203,10 +191,6 @@
 "acc": 0.0,
 "heard": "Anomaly"
 },
-"oliver|car": {
-"acc": 0.0,
-"heard": "God"
-},
 "oliver|I like car too.": {
 "acc": 0.5,
 "heard": "I like Katsu."
@@ -222,10 +206,6 @@
 "oliver|I walk to school.": {
 "acc": 0.75,
 "heard": "I walked to school."
-},
-"oliver|or": {
-"acc": 0.0,
-"heard": "Oh."
 },
 "oliver|metres": {
 "acc": 0.0,
@@ -307,10 +287,6 @@
 "acc": 0.75,
 "heard": "Who's could it be?"
 },
-"oliver|wrist": {
-"acc": 0.0,
-"heard": "rest."
-},
 "oliver|colourful": {
 "acc": 0.0,
 "heard": "colorful."
@@ -318,10 +294,6 @@
 "oliver|Perfect! You are a star!": {
 "acc": 0.6,
 "heard": "Perfect, you are stopped."
-},
-"oliver|toy": {
-"acc": 0.0,
-"heard": "Tie"
 },
 "oliver|board": {
 "acc": 0.0,
@@ -383,10 +355,6 @@
 "acc": 0.0,
 "heard": "Bod"
 },
-"oliver|porcelain": {
-"acc": 0.0,
-"heard": "Posulin"
-},
 "oliver|I like porcelain too.": {
 "acc": 0.75,
 "heard": "I like Pozzalyn too."
@@ -426,10 +394,6 @@
 "oliver|can't": {
 "acc": 0.0,
 "heard": "cont"
-},
-"oliver|boy": {
-"acc": 0.0,
-"heard": "Bye."
 },
 "oliver|OK. Where is my scarf?": {
 "acc": 0.8,
@@ -511,10 +475,6 @@
 "acc": 0.0,
 "heard": "sale."
 },
-"kai|York": {
-"acc": 0.0,
-"heard": "YAWK"
-},
 "kai|I like lost too.": {
 "acc": 0.75,
 "heard": "I like less too."
@@ -543,10 +503,6 @@
 "acc": 0.8,
 "heard": "Yes, I went to Gillan."
 },
-"kai|desert": {
-"acc": 0.0,
-"heard": "Does it?"
-},
 "kai|I like square kilometre too.": {
 "acc": 0.8,
 "heard": "I like square kilometer 2."
@@ -562,10 +518,6 @@
 "kai|About 6,300 kilometres!": {
 "acc": 0.75,
 "heard": "about 6,300 kilometers."
-},
-"kai|Thousands of students joined the event.": {
-"acc": 0.83,
-"heard": "Thousands of students join the event."
 },
 "kai|How high is Qomolangma? —8,848.86 metres.": {
 "acc": 0.75,
@@ -586,10 +538,6 @@
 "kai|Tabei": {
 "acc": 0.0,
 "heard": "Tabay"
-},
-"kai|award": {
-"acc": 0.0,
-"heard": "A wide."
 },
 "kai|I like award too.": {
 "acc": 0.75,
@@ -635,10 +583,6 @@
 "acc": 0.5,
 "heard": "of costs."
 },
-"kai|ago": {
-"acc": 0.0,
-"heard": "A go."
-},
 "kai|parks": {
 "acc": 0.0,
 "heard": "Pox."
@@ -679,17 +623,9 @@
 "acc": 0.75,
 "heard": "I like determines too."
 },
-"kai|horse": {
-"acc": 0.0,
-"heard": "Haas."
-},
 "kai|blackboard": {
 "acc": 0.0,
 "heard": "Blackbaud."
-},
-"kai|What's more": {
-"acc": 0.5,
-"heard": "What's Ma"
 },
 "kai|No, I can't. Can you dance?": {
 "acc": 0.67,
@@ -863,10 +799,6 @@
 "acc": 0.0,
 "heard": "14"
 },
-"mia|skating": {
-"acc": 0.0,
-"heard": "Gating"
-},
 "mia|pen pal": {
 "acc": 0.0,
 "heard": "penpal"
@@ -882,10 +814,6 @@
 "mia|piece": {
 "acc": 0.0,
 "heard": "Peace."
-},
-"mia|cube": {
-"acc": 0.0,
-"heard": "Cubie"
 },
 "max|I like schoolbag too.": {
 "acc": 0.75,
@@ -1022,10 +950,6 @@
 "max|OK, I'll try. Thanks!": {
 "acc": 0.75,
 "heard": "Okay I'll try"
-},
-"lily|boy": {
-"acc": 0.0,
-"heard": "Bye."
 },
 "lily|I like surprised too.": {
 "acc": 0.75,
@@ -1190,22 +1114,6 @@
 "brown|Read by the sea.": {
 "acc": 0.75,
 "heard": "Read by the C."
-},
-"brown|soil": {
-"acc": 0.0,
-"heard": "style."
-},
-"brown|boy": {
-"acc": 0.0,
-"heard": "Bye."
-},
-"brown|toy": {
-"acc": 0.0,
-"heard": "Thai"
-},
-"brown|A boy with a toy.": {
-"acc": 0.8,
-"heard": "A boy with a tie."
 },
 "brown|Ice on my face.": {
 "acc": 0.75,

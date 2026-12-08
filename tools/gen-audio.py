@@ -140,6 +140,11 @@ def main():
         c[-f:] *= np.linspace(1, 0, f); c[: int(0.005 * sr)] *= np.linspace(0, 1, int(0.005 * sr))
         return c
 
+    def enph(text, lang):
+        # espeak 把双元音 /ɔɪ/ 拆成 ɔ + ɪ 两个符号，Kokoro v1.0 训练用的 misaki 音素里它是单个符号 Y；
+        # 不转换时 boy 念得像 bye、toy 像 Thai（两个识别模型、多个音色一致）。其余双元音实测转换与否差别不大，保持不动
+        return k10.tokenizer.phonemize(text, lang).replace("ɔɪ", "Y")
+
     def synth(x, speed, mode="listen", alt=False):
         model, voice, st, lang, _ = VOICES[x["v"]]
         if alt: voice = ALT.get(x["v"], voice)
@@ -155,9 +160,9 @@ def main():
             t = t if re.search(r"[.!?]$", t) else t + "."
             if short(x, lang) and mode != "plain":  # 单独合成一个词，模型常在词前 / 词后带出多余元音（a-shin、fish-y）；放进“Listen... 词.”再按音素时间切出
                 lead = {"listen": "Listen... ", "say": "Now say... ", "word": "The next word is... "}[mode]  # 换引导语：个别词在某个引导语里会被弱读（an → n）
-                aud, sr, tm = k.create_timed(lead + t, voice=voice, speed=speed * 0.92, lang=lang)
+                aud, sr, tm = k.create_timed(enph(lead + t, lang), voice=voice, speed=speed * 0.92, is_phonemes=True)
                 if tm: return cut_word(aud, sr, tm, ".…"), sr, st
-            aud, sr = k.create(t, voice=voice, speed=speed * (0.92 if len(x["t"].split()) <= 2 else 1), lang=lang)
+            aud, sr = k.create(enph(t, lang), voice=voice, speed=speed * (0.92 if len(x["t"].split()) <= 2 else 1), is_phonemes=True)
         return aud, sr, st
 
     carriers = {}
