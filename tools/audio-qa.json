@@ -109,7 +109,7 @@
 },
 "emma|art room": {
 "acc": 0.5,
-"heard": "O'od room."
+"heard": "Ot Room"
 },
 "emma|I like art room too.": {
 "acc": 0.6,
@@ -485,7 +485,7 @@
 },
 "kai|dark": {
 "acc": 0.0,
-"heard": "Dock."
+"heard": "Dock"
 },
 "kai|I like do kung fu too.": {
 "acc": 0.67,
@@ -505,7 +505,7 @@
 },
 "kai|born": {
 "acc": 0.0,
-"heard": "Bon."
+"heard": "Bon"
 },
 "kai|I like passport too.": {
 "acc": 0.75,
@@ -733,7 +733,7 @@
 },
 "mia|sixteen": {
 "acc": 0.0,
-"heard": "Christine."
+"heard": "Christine"
 },
 "mia|I like sixteen too.": {
 "acc": 0.75,
@@ -749,7 +749,7 @@
 },
 "mia|eighteen": {
 "acc": 0.0,
-"heard": "18"
+"heard": "18."
 },
 "mia|I like eighteen too.": {
 "acc": 0.75,
@@ -777,7 +777,7 @@
 },
 "mia|It's fifteen!": {
 "acc": 0.5,
-"heard": "It's 15"
+"heard": "It's 15."
 },
 "mia|eleven, twelve, thirteen": {
 "acc": 0.67,
@@ -867,10 +867,6 @@
 "acc": 0.0,
 "heard": "14"
 },
-"mia|Mum": {
-"acc": 0.0,
-"heard": "mom"
-},
 "mia|skating": {
 "acc": 0.0,
 "heard": "Gating"
@@ -921,7 +917,7 @@
 },
 "max|48 metres.": {
 "acc": 0.5,
-"heard": "48 meters."
+"heard": "48 meters"
 },
 "max|are": {
 "acc": 0.0,
@@ -993,7 +989,7 @@
 },
 "max|schoolbag": {
 "acc": 0.0,
-"heard": "school bag."
+"heard": "school baggy."
 },
 "max|I like watch TV too.": {
 "acc": 0.6,
@@ -1225,7 +1221,7 @@
 },
 "brown|knot": {
 "acc": 0.0,
-"heard": "not."
+"heard": "not"
 },
 "brown|are": {
 "acc": 0.0,
