@@ -68,6 +68,9 @@
 
   /* ================= 路由 ================= */
   window.addEventListener("hashchange", route);
+  /* 手机底部导航的实际高度（含全面屏底部安全区）写进 --bnav-h，内容区按它留白，最下面的内容不会被挡住 */
+  function navH() { var n = document.querySelector(".bnav"); if (n && n.offsetHeight) document.documentElement.style.setProperty("--bnav-h", n.offsetHeight + "px"); }
+  window.addEventListener("resize", navH); window.addEventListener("load", navH); setTimeout(navH, 300);
   function route() {
     Lesson.close();
     window.Games && Games.stop();
