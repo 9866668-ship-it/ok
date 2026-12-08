@@ -26,6 +26,8 @@ VOICES = {
     "zh":     ("v11", "zf_032",   0, "zh",    1.0),
     "zhkid":  ("v11", "zf_072",   0, "zh",    1.0),
 }
+# 备用底音色：某个词在角色音色里始终念不清（如 af_kore 的 s 连缀 space / skirt 几乎无声）时，换同口音的另一个底音色、按角色升调后再试，留识别最准的一版
+ALT = {"emma": "af_nicole", "oliver": "af_kore", "kai": "af_nicole", "mia": "af_bella", "max": "af_bella", "lily": "af_sky", "brown": "af_bella", "momo": "af_bella"}
 
 def fnv(s):  # 与前端 Sound.key() 一致：FNV-1a 32bit，按 UTF-16 码元
     h = 0x811C9DC5
@@ -138,8 +140,9 @@ def main():
         c[-f:] *= np.linspace(1, 0, f); c[: int(0.005 * sr)] *= np.linspace(0, 1, int(0.005 * sr))
         return c
 
-    def synth(x, speed, mode="listen"):
+    def synth(x, speed, mode="listen", alt=False):
         model, voice, st, lang, _ = VOICES[x["v"]]
+        if alt: voice = ALT.get(x["v"], voice)
         k = k10 if model == "v10" else k11
         if lang == "zh":
             if short(x, lang):  # 单独合成一两个字时声调 / 起音不稳，放进“请听：X。”再切出来
@@ -220,11 +223,11 @@ def main():
         base = VOICES[x["v"]][4]
         best = None
         sh_en = VOICES[x["v"]][3] != "zh" and short(x, VOICES[x["v"]][3])
-        tries = [(base, "listen"), (base * 0.9, "listen"), (base, "say"), (base, "word"), (base * 0.9, "plain")] if sh_en else [(base, "listen"), (base * 0.9, "listen"), (base * 1.05, "listen")]
-        for sp, mode in tries:  # 识别不一致时换语速 / 换引导语再试，留识别最准的一版
-            aud, sr, st = synth(x, sp, mode)
+        tries = [(base, "listen", 0), (base * 0.9, "listen", 0), (base, "say", 0), (base, "word", 0), (base * 0.9, "plain", 0), (base, "listen", 1), (base, "say", 1)] if sh_en else [(base, "listen", 0), (base * 0.9, "listen", 0), (base * 1.05, "listen", 0)]
+        for sp, mode, alt in tries:  # 识别不一致时换语速 / 换引导语 / 最后换备用底音色再试，留识别最准的一版
+            aud, sr, st = synth(x, sp, mode, alt)
             acc, hyp = check(x, aud, sr, st)
-            if best is None or acc > best[0]: best = (acc, hyp, aud, sr, st)
+            if best is None or acc > best[0] + (0.15 if alt else 0): best = (acc, hyp, aud, sr, st)  # 备用音色要明显更准才用，尽量保持角色原声
             if acc >= (0.85 if sh_en else 0.6): break  # 长句 0.6 以上多为数字写法 / 同音词误报，不再重试
         acc, hyp, aud, sr, st = best
         if acc < 0.85: qa[x["v"] + "|" + x["t"]] = {"acc": round(acc, 2), "heard": hyp}

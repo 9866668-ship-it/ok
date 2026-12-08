@@ -45,7 +45,7 @@
 },
 "emma|Lei": {
 "acc": 0.0,
-"heard": "Play"
+"heard": "lay"
 },
 "emma|than": {
 "acc": 0.0,
@@ -157,7 +157,7 @@
 },
 "emma|Chang'e": {
 "acc": 0.0,
-"heard": "Chang."
+"heard": "Chang"
 },
 "emma|I like share too.": {
 "acc": 0.75,
@@ -173,7 +173,7 @@
 },
 "emma|course": {
 "acc": 0.0,
-"heard": "cause."
+"heard": "cause"
 },
 "emma|hard-working": {
 "acc": 0.0,
@@ -185,7 +185,7 @@
 },
 "emma|dark": {
 "acc": 0.0,
-"heard": "Dock."
+"heard": "doc"
 },
 "emma|I like dark too.": {
 "acc": 0.75,
@@ -237,7 +237,7 @@
 },
 "oliver|than": {
 "acc": 0.0,
-"heard": "Then"
+"heard": "Then..."
 },
 "oliver|I like born too.": {
 "acc": 0.75,
@@ -301,7 +301,7 @@
 },
 "oliver|wars": {
 "acc": 0.0,
-"heard": "was."
+"heard": "Was"
 },
 "oliver|Whose could it be?": {
 "acc": 0.75,
@@ -361,7 +361,7 @@
 },
 "oliver|born": {
 "acc": 0.0,
-"heard": "BON"
+"heard": "Bon"
 },
 "oliver|I like inventor too.": {
 "acc": 0.75,
@@ -385,7 +385,7 @@
 },
 "oliver|porcelain": {
 "acc": 0.0,
-"heard": "Posselin."
+"heard": "Posulin"
 },
 "oliver|I like porcelain too.": {
 "acc": 0.75,
@@ -401,7 +401,7 @@
 },
 "oliver|been": {
 "acc": 0.0,
-"heard": "Bean."
+"heard": "Bean"
 },
 "oliver|doors": {
 "acc": 0.0,
@@ -413,7 +413,7 @@
 },
 "oliver|bark": {
 "acc": 0.0,
-"heard": "Bach."
+"heard": "Bach"
 },
 "oliver|I like bark too.": {
 "acc": 0.75,
@@ -425,15 +425,11 @@
 },
 "oliver|can't": {
 "acc": 0.0,
-"heard": "Kant"
+"heard": "cont"
 },
 "oliver|boy": {
 "acc": 0.0,
 "heard": "Bye."
-},
-"oliver|zoo": {
-"acc": 0.0,
-"heard": "See you"
 },
 "oliver|OK. Where is my scarf?": {
 "acc": 0.8,
@@ -529,7 +525,7 @@
 },
 "kai|guard": {
 "acc": 0.0,
-"heard": "God."
+"heard": "God"
 },
 "kai|practise": {
 "acc": 0.0,
@@ -581,11 +577,11 @@
 },
 "kai|winds": {
 "acc": 0.0,
-"heard": "wins."
+"heard": "Wins."
 },
 "kai|Norgay": {
 "acc": 0.0,
-"heard": "Nage."
+"heard": "Nagae."
 },
 "kai|Tabei": {
 "acc": 0.0,
@@ -593,7 +589,7 @@
 },
 "kai|award": {
 "acc": 0.0,
-"heard": "a wide."
+"heard": "A wide."
 },
 "kai|I like award too.": {
 "acc": 0.75,
@@ -673,7 +669,7 @@
 },
 "kai|border": {
 "acc": 0.0,
-"heard": "Bada."
+"heard": "Bada"
 },
 "kai|I like hardship too.": {
 "acc": 0.75,
@@ -693,7 +689,7 @@
 },
 "kai|What's more": {
 "acc": 0.5,
-"heard": "What's my"
+"heard": "What's Ma"
 },
 "kai|No, I can't. Can you dance?": {
 "acc": 0.67,
@@ -849,7 +845,7 @@
 },
 "mia|Wuxi": {
 "acc": 0.0,
-"heard": "xi"
+"heard": "See"
 },
 "mia|Erquan": {
 "acc": 0.0,
@@ -857,7 +853,7 @@
 },
 "mia|Yingyue": {
 "acc": 0.0,
-"heard": "Ying Yu"
+"heard": "Yingyu"
 },
 "mia|cot": {
 "acc": 0.0,
@@ -883,17 +879,13 @@
 "acc": 0.75,
 "heard": "I'm from Hangeju, China."
 },
-"mia|mum": {
-"acc": 0.0,
-"heard": "mom"
-},
 "mia|piece": {
 "acc": 0.0,
 "heard": "Peace."
 },
 "mia|cube": {
 "acc": 0.0,
-"heard": "Cubie."
+"heard": "Cubie"
 },
 "max|I like schoolbag too.": {
 "acc": 0.75,
@@ -921,7 +913,7 @@
 },
 "max|are": {
 "acc": 0.0,
-"heard": "R."
+"heard": "R"
 },
 "max|Will robots do our homework?": {
 "acc": 0.8,
@@ -961,11 +953,11 @@
 },
 "max|an": {
 "acc": 0.0,
-"heard": "n."
+"heard": "n"
 },
 "max|Shennong": {
 "acc": 0.0,
-"heard": "Shenong."
+"heard": "Shenang."
 },
 "max|Yu": {
 "acc": 0.0,
@@ -973,7 +965,7 @@
 },
 "max|bought": {
 "acc": 0.0,
-"heard": "Bot"
+"heard": "bot"
 },
 "max|good bye": {
 "acc": 0.0,
@@ -1446,5 +1438,9 @@
 "zhkid|认识新的音": {
 "acc": 0.8,
 "heard": "认识新抖音"
+},
+"kai|square kilometre": {
+"acc": 0.5,
+"heard": "square kilometer."
 }
 }
