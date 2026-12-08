@@ -583,6 +583,306 @@
 "acc": 0.0,
 "heard": "nay"
 },
+"oliver|OK. Where is my scarf?": {
+"acc": 0.8,
+"heard": "Okay, where is my scov?"
+},
+"oliver|Wow! What's that?": {
+"acc": 0.67,
+"heard": "Well, what's that?"
+},
+"oliver|Don't forget your schoolbag!": {
+"acc": 0.75,
+"heard": "Don't forget your school bag."
+},
+"oliver|About 6,300 kilometres!": {
+"acc": 0.75,
+"heard": "about 6,300 kilometers."
+},
+"kai|I like ear too.": {
+"acc": 0.75,
+"heard": "I like you too."
+},
+"kai|I like arm too.": {
+"acc": 0.75,
+"heard": "I like Om too."
+},
+"kai|four": {
+"acc": 0.0,
+"heard": "Fire"
+},
+"kai|door": {
+"acc": 0.0,
+"heard": "DAW"
+},
+"kai|I like door too.": {
+"acc": 0.75,
+"heard": "I like Dot 2."
+},
+"kai|Where is Mum?": {
+"acc": 0.67,
+"heard": "Where is mom?"
+},
+"kai|I like river too.": {
+"acc": 0.75,
+"heard": "I like Riva too."
+},
+"kai|are": {
+"acc": 0.0,
+"heard": "I"
+},
+"kai|dark": {
+"acc": 0.0,
+"heard": "Dock."
+},
+"kai|ears": {
+"acc": 0.0,
+"heard": "[static]"
+},
+"kai|I like do kung fu too.": {
+"acc": 0.67,
+"heard": "I like Dukung Fu too."
+},
+"kai|Fish can not fly.": {
+"acc": 0.5,
+"heard": "fish cannot fly."
+},
+"kai|can't": {
+"acc": 0.0,
+"heard": "Kant"
+},
+"kai|Are pandas in danger?": {
+"acc": 0.75,
+"heard": "Our pandas in danger."
+},
+"kai|A panda eats bamboo.": {
+"acc": 0.75,
+"heard": "A pander eats bamboo."
+},
+"kai|born": {
+"acc": 0.0,
+"heard": "Bon."
+},
+"kai|I like passport too.": {
+"acc": 0.75,
+"heard": "I like PassBot 2."
+},
+"kai|sail": {
+"acc": 0.0,
+"heard": "sale."
+},
+"kai|York": {
+"acc": 0.0,
+"heard": "YAWK"
+},
+"kai|I like lost too.": {
+"acc": 0.75,
+"heard": "I like less too."
+},
+"kai|I like while too.": {
+"acc": 0.75,
+"heard": "I like well too."
+},
+"kai|guard": {
+"acc": 0.0,
+"heard": "God."
+},
+"kai|practise": {
+"acc": 0.0,
+"heard": "Practice."
+},
+"kai|I like practise too.": {
+"acc": 0.75,
+"heard": "I like practice too."
+},
+"kai|Li": {
+"acc": 0.0,
+"heard": "Lie."
+},
+"kai|Yes, I went to Guilin.": {
+"acc": 0.8,
+"heard": "Yes, I went to Gillan."
+},
+"kai|desert": {
+"acc": 0.0,
+"heard": "Does it?"
+},
+"kai|I like square kilometre too.": {
+"acc": 0.8,
+"heard": "I like square kilometer 2."
+},
+"kai|Qomolangma is 8,848.86 metres high.": {
+"acc": 0.71,
+"heard": "Kamalangmer is 8,848.86 meters high."
+},
+"kai|It's about 344,000 square kilometres.": {
+"acc": 0.83,
+"heard": "It's about 344,000 square kilometers."
+},
+"kai|About 6,300 kilometres!": {
+"acc": 0.75,
+"heard": "about 6,300 kilometers."
+},
+"kai|Thousands of students joined the event.": {
+"acc": 0.83,
+"heard": "Thousands of students join the event."
+},
+"kai|How high is Qomolangma? —8,848.86 metres.": {
+"acc": 0.75,
+"heard": "How high is Kamalangma? 8,848.86 meters."
+},
+"kai|Qomolangma": {
+"acc": 0.0,
+"heard": "Kamalangma."
+},
+"kai|winds": {
+"acc": 0.0,
+"heard": "wins."
+},
+"kai|Norgay": {
+"acc": 0.0,
+"heard": "Nage."
+},
+"kai|Tabei": {
+"acc": 0.0,
+"heard": "Tabay"
+},
+"kai|award": {
+"acc": 0.0,
+"heard": "a wide."
+},
+"kai|I like award too.": {
+"acc": 0.75,
+"heard": "I like a wad too."
+},
+"kai|Over fifty so far!": {
+"acc": 0.75,
+"heard": "over 50 so far."
+},
+"kai|high": {
+"acc": 0.0,
+"heard": "Hi."
+},
+"kai|I like eye too.": {
+"acc": 0.75,
+"heard": "I like i2."
+},
+"kai|I like mouth too.": {
+"acc": 0.75,
+"heard": "I like mouse too."
+},
+"kai|I like hand too.": {
+"acc": 0.75,
+"heard": "I like Han too."
+},
+"kai|arm": {
+"acc": 0.0,
+"heard": "Om"
+},
+"kai|I like flower too.": {
+"acc": 0.75,
+"heard": "I like flour too."
+},
+"kai|I like bear too.": {
+"acc": 0.5,
+"heard": "I like Baitu."
+},
+"kai|Wow! What's that?": {
+"acc": 0.67,
+"heard": "Well, what's that?"
+},
+"kai|I like fly a kite too.": {
+"acc": 0.67,
+"heard": "I like Flya Kite too."
+},
+"kai|Of course!": {
+"acc": 0.5,
+"heard": "of costs."
+},
+"kai|ago": {
+"acc": 0.0,
+"heard": "A go."
+},
+"kai|parks": {
+"acc": 0.0,
+"heard": "Pox."
+},
+"kai|I like surprised too.": {
+"acc": 0.75,
+"heard": "I like Surprise 2."
+},
+"kai|Yes! It's summer here. My friends are surfing right now.": {
+"acc": 0.8,
+"heard": "Yes, it's Samahia. My friends are surfing right now."
+},
+"kai|car": {
+"acc": 0.0,
+"heard": "Ka"
+},
+"kai|I like desert too.": {
+"acc": 0.75,
+"heard": "I like does it too."
+},
+"kai|I like wide too.": {
+"acc": 0.5,
+"heard": "I like Y2."
+},
+"kai|It's about 344,000 square kilometres. You can see it from space!": {
+"acc": 0.83,
+"heard": "It's about 3,000 and 44,000 square kilometers. You can see it from space."
+},
+"kai|border": {
+"acc": 0.0,
+"heard": "Bada."
+},
+"kai|hardship": {
+"acc": 0.0,
+"heard": "Hot Chip."
+},
+"kai|I like hardship too.": {
+"acc": 0.75,
+"heard": "I like hot ship too."
+},
+"kai|I like determined too.": {
+"acc": 0.75,
+"heard": "I like determines too."
+},
+"kai|year": {
+"acc": 0.0,
+"heard": "Yeah."
+},
+"kai|horse": {
+"acc": 0.0,
+"heard": "Haas."
+},
+"kai|blackboard": {
+"acc": 0.0,
+"heard": "Black Pod."
+},
+"kai|What's more": {
+"acc": 0.5,
+"heard": "What's my"
+},
+"kai|No, I can't. Can you dance?": {
+"acc": 0.67,
+"heard": "No icon can you dance."
+},
+"kai|I think there will be flying cars.": {
+"acc": 0.71,
+"heard": "I think they will be flying cause."
+},
+"kai|Yuan Longping. He was a famous scientist.": {
+"acc": 0.71,
+"heard": "You and Longbeng, he was a famous scientist."
+},
+"kai|I'll be a doctor. Maybe I'll work with robot nurses!": {
+"acc": 0.8,
+"heard": "Albeit doctor, maybe I'll work with robot nurses."
+},
+"kai|It's made of porcelain. It was made in Jingdezhen.": {
+"acc": 0.78,
+"heard": "It's made of pozzolin. It was made in Jingdazian."
+},
 "mia|o'clock": {
 "acc": 0.0,
 "heard": "clock"
@@ -1007,269 +1307,21 @@
 "acc": 0.75,
 "heard": "Your new aren't you?"
 },
-"kai|I like ear too.": {
-"acc": 0.75,
-"heard": "I like you too."
-},
-"kai|I like arm too.": {
-"acc": 0.75,
-"heard": "I like Om too."
-},
-"kai|four": {
+"max|Meow! Ha ha!": {
 "acc": 0.0,
-"heard": "Fire"
+"heard": "(speaking in foreign language)"
 },
-"kai|door": {
-"acc": 0.0,
-"heard": "DAW"
-},
-"kai|I like door too.": {
-"acc": 0.75,
-"heard": "I like Dot 2."
-},
-"kai|Where is Mum?": {
+"max|Yummy! Thank you!": {
 "acc": 0.67,
-"heard": "Where is mom?"
+"heard": "Yummy's thank you."
 },
-"kai|I like river too.": {
-"acc": 0.75,
-"heard": "I like Riva too."
-},
-"kai|are": {
-"acc": 0.0,
-"heard": "I"
-},
-"kai|dark": {
-"acc": 0.0,
-"heard": "Dock."
-},
-"kai|ears": {
-"acc": 0.0,
-"heard": "[static]"
-},
-"kai|I like do kung fu too.": {
-"acc": 0.67,
-"heard": "I like Dukung Fu too."
-},
-"kai|Fish can not fly.": {
-"acc": 0.5,
-"heard": "fish cannot fly."
-},
-"kai|can't": {
-"acc": 0.0,
-"heard": "Kant"
-},
-"kai|Are pandas in danger?": {
-"acc": 0.75,
-"heard": "Our pandas in danger."
-},
-"kai|A panda eats bamboo.": {
-"acc": 0.75,
-"heard": "A pander eats bamboo."
-},
-"kai|born": {
-"acc": 0.0,
-"heard": "Bon."
-},
-"kai|I like passport too.": {
-"acc": 0.75,
-"heard": "I like PassBot 2."
-},
-"kai|sail": {
-"acc": 0.0,
-"heard": "sale."
-},
-"kai|York": {
-"acc": 0.0,
-"heard": "YAWK"
-},
-"kai|I like lost too.": {
-"acc": 0.75,
-"heard": "I like less too."
-},
-"kai|I like while too.": {
-"acc": 0.75,
-"heard": "I like well too."
-},
-"kai|guard": {
-"acc": 0.0,
-"heard": "God."
-},
-"kai|practise": {
-"acc": 0.0,
-"heard": "Practice."
-},
-"kai|I like practise too.": {
-"acc": 0.75,
-"heard": "I like practice too."
-},
-"kai|Li": {
-"acc": 0.0,
-"heard": "Lie."
-},
-"kai|Yes, I went to Guilin.": {
-"acc": 0.8,
-"heard": "Yes, I went to Gillan."
-},
-"kai|desert": {
-"acc": 0.0,
-"heard": "Does it?"
-},
-"kai|I like square kilometre too.": {
-"acc": 0.8,
-"heard": "I like square kilometer 2."
-},
-"kai|Qomolangma is 8,848.86 metres high.": {
-"acc": 0.71,
-"heard": "Kamalangmer is 8,848.86 meters high."
-},
-"kai|It's about 344,000 square kilometres.": {
+"max|Got it. Thank you, Ms. Brown!": {
 "acc": 0.83,
-"heard": "It's about 344,000 square kilometers."
+"heard": "God it, thank you MS Brown."
 },
-"kai|About 6,300 kilometres!": {
+"max|OK, I'll try. Thanks!": {
 "acc": 0.75,
-"heard": "about 6,300 kilometers."
-},
-"kai|Thousands of students joined the event.": {
-"acc": 0.83,
-"heard": "Thousands of students join the event."
-},
-"kai|How high is Qomolangma? —8,848.86 metres.": {
-"acc": 0.75,
-"heard": "How high is Kamalangma? 8,848.86 meters."
-},
-"kai|Qomolangma": {
-"acc": 0.0,
-"heard": "Kamalangma."
-},
-"kai|winds": {
-"acc": 0.0,
-"heard": "wins."
-},
-"kai|Norgay": {
-"acc": 0.0,
-"heard": "Nage."
-},
-"kai|Tabei": {
-"acc": 0.0,
-"heard": "Tabay"
-},
-"kai|award": {
-"acc": 0.0,
-"heard": "a wide."
-},
-"kai|I like award too.": {
-"acc": 0.75,
-"heard": "I like a wad too."
-},
-"kai|Over fifty so far!": {
-"acc": 0.75,
-"heard": "over 50 so far."
-},
-"kai|high": {
-"acc": 0.0,
-"heard": "Hi."
-},
-"kai|I like eye too.": {
-"acc": 0.75,
-"heard": "I like i2."
-},
-"kai|I like mouth too.": {
-"acc": 0.75,
-"heard": "I like mouse too."
-},
-"kai|I like hand too.": {
-"acc": 0.75,
-"heard": "I like Han too."
-},
-"kai|arm": {
-"acc": 0.0,
-"heard": "Om"
-},
-"kai|I like flower too.": {
-"acc": 0.75,
-"heard": "I like flour too."
-},
-"kai|I like bear too.": {
-"acc": 0.5,
-"heard": "I like Baitu."
-},
-"kai|Wow! What's that?": {
-"acc": 0.67,
-"heard": "Well, what's that?"
-},
-"kai|I like fly a kite too.": {
-"acc": 0.67,
-"heard": "I like Flya Kite too."
-},
-"kai|Of course!": {
-"acc": 0.5,
-"heard": "of costs."
-},
-"kai|ago": {
-"acc": 0.0,
-"heard": "A go."
-},
-"kai|parks": {
-"acc": 0.0,
-"heard": "Pox."
-},
-"kai|I like surprised too.": {
-"acc": 0.75,
-"heard": "I like Surprise 2."
-},
-"kai|Yes! It's summer here. My friends are surfing right now.": {
-"acc": 0.8,
-"heard": "Yes, it's Samahia. My friends are surfing right now."
-},
-"kai|car": {
-"acc": 0.0,
-"heard": "Ka"
-},
-"kai|I like desert too.": {
-"acc": 0.75,
-"heard": "I like does it too."
-},
-"kai|I like wide too.": {
-"acc": 0.5,
-"heard": "I like Y2."
-},
-"kai|It's about 344,000 square kilometres. You can see it from space!": {
-"acc": 0.83,
-"heard": "It's about 3,000 and 44,000 square kilometers. You can see it from space."
-},
-"kai|border": {
-"acc": 0.0,
-"heard": "Bada."
-},
-"kai|hardship": {
-"acc": 0.0,
-"heard": "Hot Chip."
-},
-"kai|I like hardship too.": {
-"acc": 0.75,
-"heard": "I like hot ship too."
-},
-"kai|I like determined too.": {
-"acc": 0.75,
-"heard": "I like determines too."
-},
-"kai|year": {
-"acc": 0.0,
-"heard": "Yeah."
-},
-"kai|horse": {
-"acc": 0.0,
-"heard": "Haas."
-},
-"kai|blackboard": {
-"acc": 0.0,
-"heard": "Black Pod."
-},
-"kai|What's more": {
-"acc": 0.5,
-"heard": "What's my"
+"heard": "Okay I'll try"
 },
 "lily|boy": {
 "acc": 0.0,
@@ -1289,7 +1341,7 @@
 },
 "lily|Twelve dollars, please.": {
 "acc": 0.67,
-"heard": "$12 please."
+"heard": "$12, please."
 },
 "lily|I'd like some chips.": {
 "acc": 0.75,
@@ -1313,7 +1365,7 @@
 },
 "lily|They're in the bag.": {
 "acc": 0.75,
-"heard": "They are in the bag"
+"heard": "They are in the bag."
 },
 "lily|schoolbag": {
 "acc": 0.0,
@@ -1321,7 +1373,7 @@
 },
 "lily|I like played too.": {
 "acc": 0.75,
-"heard": "I like play 2."
+"heard": "I like play too."
 },
 "lily|I like watched too.": {
 "acc": 0.75,
@@ -1421,7 +1473,7 @@
 },
 "brown|Ten hens in a pen.": {
 "acc": 0.8,
-"heard": "10 hands in a pen"
+"heard": "10 hands in a pen."
 },
 "brown|Get in bed, Ted!": {
 "acc": 0.75,
@@ -1505,7 +1557,7 @@
 },
 "zh|八": {
 "acc": 0.0,
-"heard": "ba"
+"heard": "bug"
 },
 "zh|鱼": {
 "acc": 0.0,
@@ -1533,11 +1585,11 @@
 },
 "zh|椅子": {
 "acc": 0.0,
-"heard": "e 这"
+"heard": "e 字"
 },
 "zh|花": {
 "acc": 0.0,
-"heard": "hua"
+"heard": "画词"
 },
 "zh|十一": {
 "acc": 0.5,
@@ -1579,10 +1631,6 @@
 "acc": 0.5,
 "heard": "验出"
 },
-"zh|在公共场合": {
-"acc": 0.8,
-"heard": "在公共场河"
-},
 "zh|提醒；使想起": {
 "acc": 0.8,
 "heard": "提醒试想起"
@@ -1590,10 +1638,6 @@
 "zh|谜": {
 "acc": 0.0,
 "heard": "芈月"
-},
-"zh|坐（过去式）": {
-"acc": 0.75,
-"heard": "做过去式"
 },
 "zh|鸟巢": {
 "acc": 0.5,
@@ -1605,7 +1649,7 @@
 },
 "zh|包": {
 "acc": 0.0,
-"heard": "宝"
+"heard": "保"
 },
 "zh|围兜": {
 "acc": 0.5,
@@ -1613,7 +1657,7 @@
 },
 "zh|锅": {
 "acc": 0.0,
-"heard": "过啊"
+"heard": "过爱"
 },
 "zh|小虫": {
 "acc": 0.5,
@@ -1633,7 +1677,7 @@
 },
 "zh|哭": {
 "acc": 0.0,
-"heard": "苦我"
+"heard": "cool"
 },
 "zh|油": {
 "acc": 0.0,
@@ -1647,45 +1691,17 @@
 "acc": 0.75,
 "heard": "系过去式"
 },
-"zh|不开心的": {
-"acc": 0.75,
-"heard": "不开心得"
-},
-"zh|我喜欢它": {
-"acc": 0.75,
-"heard": "我喜欢他"
-},
 "zh|炸鱼薯条": {
 "acc": 0.75,
-"heard": "炸鱼竖条"
-},
-"zh|学前班": {
-"acc": 0.67,
-"heard": "学前办"
+"heard": "炸鱼树条"
 },
 "zh|吃得过多": {
 "acc": 0.75,
 "heard": "吃的过多"
 },
-"zh|她是个好学生": {
-"acc": 0.83,
-"heard": "他是个好学生"
-},
 "zh|买（过去分词）": {
 "acc": 0.8,
 "heard": "my 过去分词"
-},
-"zh|教（过去分词）": {
-"acc": 0.8,
-"heard": "叫过去分词"
-},
-"zh|她会游泳，对吧": {
-"acc": 0.83,
-"heard": "他会游泳对吧"
-},
-"zh|拒绝；调低": {
-"acc": 0.75,
-"heard": "拒绝掉低"
 },
 "zh|想出": {
 "acc": 0.5,
@@ -1709,7 +1725,7 @@
 },
 "zh|姐姐，向左转。": {
 "acc": 0.6,
-"heard": "结界向左转"
+"heard": "接界向左转"
 },
 "zh|我跳呀玩呀。": {
 "acc": 0.6,
@@ -1751,8 +1767,8 @@
 "acc": 0.5,
 "heard": "笑床"
 },
-"zhkid|用手指描一描": {
-"acc": 0.67,
-"heard": "用手指瞄一瞄"
+"zhkid|认识新的音": {
+"acc": 0.8,
+"heard": "认识新抖音"
 }
 }

@@ -531,9 +531,12 @@
           }
           var used = u.items.filter(function (it) { return new RegExp("\\b" + it.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(t); });
           var ch = K.pick(cheers);
-          var pre = used.length ? ch[0] + " I like " + used[0].en + " too. " : /\b(yes|yeah|sure|ok)\b/i.test(t) ? "Great! " : /\b(no|not|don't)\b/i.test(t) ? "Oh, I see. " : /\?$/.test(t) ? "Good question! I think so. " : ch[0] + " ";
+          // 只有孩子自己说了“I like / love … X”才回应“I like X too.”，避免出现 “I like played too.” 这类病句
+          var likes = used.length && new RegExp("\\bI\\s+(really\\s+)?(like|love)\\b.*\\b" + used[0].en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(t);
+          if (used.length && !likes && !fb && K.zhOn()) fb = "用上了学过的词 " + used[0].en + "，真棒！";
+          var pre = likes ? ch[0] + " I like " + used[0].en + " too. " : used.length ? ch[0] + " " : /\b(yes|yeah|sure|ok)\b/i.test(t) ? "Great! " : /\b(no|not|don't)\b/i.test(t) ? "Oh, I see. " : /\?$/.test(t) ? "Good question! I think so. " : ch[0] + " ";
           var q = qs[step % Math.max(1, qs.length)] || ["What do you like?", "你喜欢什么？"]; step++;
-          r = pre + q[0]; zh = (used.length ? ch[1] + "我也喜欢" + used[0].zh + "。" : "") + q[1];
+          r = pre + q[0]; zh = (likes ? ch[1] + "我也喜欢" + used[0].zh + "。" : used.length ? ch[1] : "") + q[1];
         }
         return { reply: r, translation: zh, feedback: K.zhOn() ? fb : "", better: better, hints: hints(), stars: text ? 2 : 0 };
       }

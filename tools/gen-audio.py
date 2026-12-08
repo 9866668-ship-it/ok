@@ -137,7 +137,7 @@ def main():
         c[-f:] *= np.linspace(1, 0, f); c[: int(0.005 * sr)] *= np.linspace(0, 1, int(0.005 * sr))
         return c
 
-    def synth(x, speed):
+    def synth(x, speed, mode="listen"):
         model, voice, st, lang, _ = VOICES[x["v"]]
         k = k10 if model == "v10" else k11
         if lang == "zh":
@@ -149,8 +149,9 @@ def main():
         else:
             t = re.sub(r"_{2,}", "...", re.sub(r"\s+/\s+", ", ", x["t"]))  # “A / B” 读成停顿；填空横线读成停顿，不念符号
             t = t if re.search(r"[.!?]$", t) else t + "."
-            if short(x, lang):  # 单独合成一个词，模型常在词前 / 词后带出多余元音（a-shin、fish-y）；放进“Listen... 词.”再按音素时间切出
-                aud, sr, tm = k.create_timed("Listen... " + t, voice=voice, speed=speed * 0.92, lang=lang)
+            if short(x, lang) and mode != "plain":  # 单独合成一个词，模型常在词前 / 词后带出多余元音（a-shin、fish-y）；放进“Listen... 词.”再按音素时间切出
+                lead = {"listen": "Listen... ", "say": "Now say... ", "word": "The next word is... "}[mode]  # 换引导语：个别词在某个引导语里会被弱读（an → n）
+                aud, sr, tm = k.create_timed(lead + t, voice=voice, speed=speed * 0.92, lang=lang)
                 if tm: return cut_word(aud, sr, tm, ".…"), sr, st
             aud, sr = k.create(t, voice=voice, speed=speed * (0.92 if len(x["t"].split()) <= 2 else 1), lang=lang)
         return aud, sr, st
@@ -217,11 +218,13 @@ def main():
         os.makedirs(os.path.dirname(out), exist_ok=True)
         base = VOICES[x["v"]][4]
         best = None
-        for sp in (base, base * 0.9, base * 1.05):  # 识别不一致时换语速再试
-            aud, sr, st = synth(x, sp)
+        sh_en = VOICES[x["v"]][3] != "zh" and short(x, VOICES[x["v"]][3])
+        tries = [(base, "listen"), (base * 0.9, "listen"), (base, "say"), (base, "word"), (base * 0.9, "plain")] if sh_en else [(base, "listen"), (base * 0.9, "listen"), (base * 1.05, "listen")]
+        for sp, mode in tries:  # 识别不一致时换语速 / 换引导语再试，留识别最准的一版
+            aud, sr, st = synth(x, sp, mode)
             acc, hyp = check(x, aud, sr, st)
             if best is None or acc > best[0]: best = (acc, hyp, aud, sr, st)
-            if acc >= 0.6: break  # 0.6 以上多为数字写法 / 同音词误报，不再重试
+            if acc >= (0.85 if sh_en else 0.6): break  # 长句 0.6 以上多为数字写法 / 同音词误报，不再重试
         acc, hyp, aud, sr, st = best
         if acc < 0.85: qa[x["v"] + "|" + x["t"]] = {"acc": round(acc, 2), "heard": hyp}
         else: qa.pop(x["v"] + "|" + x["t"], None)
