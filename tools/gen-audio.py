@@ -132,7 +132,8 @@ def main():
         j = next(n for n, t in enumerate(tm) if t.phoneme in marks)  # 引导语后的第一个停顿标点
         while tm[j].phoneme in marks: j += 1  # 从词前的空格音素开始切：擦音（s、sh）实际起音早于其标注时间
         last = max(n for n, t in enumerate(tm) if t.phoneme not in " .…!?,，。ˈˌː")
-        st, en = max(0, int((tm[j].start - 0.02) * sr)), min(len(aud), int((tm[last].end + (0.05 if marks == "：:" else 0.04)) * sr))
+        pre = min(0.09, max(0.02, (tm[j].start - tm[j - 1].start) * 0.5))  # 往前多留一点（落在引导语后的停顿里，只是静音）：英式发音的 s 连缀（space、skirt）起音更早
+        st, en = max(0, int((tm[j].start - pre) * sr)), min(len(aud), int((tm[last].end + (0.05 if marks == "：:" else 0.04)) * sr))
         c = np.array(aud[st:en], dtype=np.float32); f = int(0.03 * sr)
         c[-f:] *= np.linspace(1, 0, f); c[: int(0.005 * sr)] *= np.linspace(0, 1, int(0.005 * sr))
         return c

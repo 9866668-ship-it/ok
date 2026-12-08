@@ -35,17 +35,9 @@
 "acc": 0.0,
 "heard": "meat."
 },
-"emma|or": {
-"acc": 0.0,
-"heard": "Oh"
-},
 "emma|space": {
 "acc": 0.0,
 "heard": "base"
-},
-"emma|hall": {
-"acc": 0.0,
-"heard": "call."
 },
 "emma|We're both hard-working.": {
 "acc": 0.25,
@@ -59,14 +51,6 @@
 "acc": 0.0,
 "heard": "then."
 },
-"emma|We're": {
-"acc": 0.0,
-"heard": "We are"
-},
-"emma|we're": {
-"acc": 0.0,
-"heard": "We are"
-},
 "emma|mall": {
 "acc": 0.0,
 "heard": "[MOU"
@@ -75,29 +59,13 @@
 "acc": 0.75,
 "heard": "I like Mal 2."
 },
-"emma|spend": {
-"acc": 0.0,
-"heard": "Bend"
-},
-"emma|speak": {
-"acc": 0.0,
-"heard": "Beak"
-},
 "emma|Perfect! You are a star!": {
 "acc": 0.6,
 "heard": "Perfect, you are stah."
 },
-"emma|four": {
-"acc": 0.0,
-"heard": "far"
-},
 "emma|I like five too.": {
 "acc": 0.5,
 "heard": "I like 5'2."
-},
-"emma|Hi!": {
-"acc": 0.0,
-"heard": "high"
 },
 "emma|I like socks too.": {
 "acc": 0.75,
@@ -131,10 +99,6 @@
 "acc": 0.5,
 "heard": "I liked in a two."
 },
-"emma|school": {
-"acc": 0.0,
-"heard": "cool"
-},
 "emma|forty": {
 "acc": 0.0,
 "heard": "40."
@@ -145,7 +109,7 @@
 },
 "emma|art room": {
 "acc": 0.5,
-"heard": "OTT room."
+"heard": "O'od room."
 },
 "emma|I like art room too.": {
 "acc": 0.6,
@@ -163,10 +127,6 @@
 "acc": 0.8,
 "heard": "I like first flaw 2."
 },
-"emma|second floor": {
-"acc": 0.5,
-"heard": "second flaw."
-},
 "emma|I like second floor too.": {
 "acc": 0.8,
 "heard": "I like second flaw too."
@@ -174,10 +134,6 @@
 "emma|It's on the first floor.": {
 "acc": 0.8,
 "heard": "It's on the first flaw."
-},
-"emma|floor": {
-"acc": 0.0,
-"heard": "fly."
 },
 "emma|How much are these shoes?": {
 "acc": 0.8,
@@ -199,10 +155,6 @@
 "acc": 0.75,
 "heard": "What's your favorite festival?"
 },
-"emma|story": {
-"acc": 0.0,
-"heard": "Dory"
-},
 "emma|Chang'e": {
 "acc": 0.0,
 "heard": "Chang."
@@ -210,14 +162,6 @@
 "emma|I like share too.": {
 "acc": 0.75,
 "heard": "I like shea too."
-},
-"emma|normal": {
-"acc": 0.0,
-"heard": "Nomel."
-},
-"emma|your": {
-"acc": 0.0,
-"heard": "Yeah"
 },
 "emma|I like sugar too.": {
 "acc": 0.75,
@@ -229,11 +173,7 @@
 },
 "emma|course": {
 "acc": 0.0,
-"heard": "cause"
-},
-"emma|still": {
-"acc": 0.0,
-"heard": "Dill"
+"heard": "cause."
 },
 "emma|hard-working": {
 "acc": 0.0,
@@ -255,14 +195,6 @@
 "acc": 0.83,
 "heard": "What is used to make paper?"
 },
-"emma|started": {
-"acc": 0.0,
-"heard": "dotted"
-},
-"emma|request": {
-"acc": 0.0,
-"heard": "Quest"
-},
 "emma|I like wonder too.": {
 "acc": 0.75,
 "heard": "I like 1-2."
@@ -270,30 +202,6 @@
 "emma|normally": {
 "acc": 0.0,
 "heard": "Anomaly"
-},
-"emma|more": {
-"acc": 0.0,
-"heard": "my"
-},
-"emma|longer": {
-"acc": 0.0,
-"heard": "Longa."
-},
-"emma|skill": {
-"acc": 0.0,
-"heard": "Gill"
-},
-"emma|bored": {
-"acc": 0.0,
-"heard": "bard"
-},
-"emma|strengthen": {
-"acc": 0.0,
-"heard": "Drenthen"
-},
-"emma|inform": {
-"acc": 0.0,
-"heard": "in farm."
 },
 "oliver|car": {
 "acc": 0.0,
@@ -319,10 +227,6 @@
 "acc": 0.0,
 "heard": "Oh."
 },
-"oliver|o'clock": {
-"acc": 0.0,
-"heard": "A clock."
-},
 "oliver|metres": {
 "acc": 0.0,
 "heard": "meters."
@@ -333,7 +237,7 @@
 },
 "oliver|than": {
 "acc": 0.0,
-"heard": "Then..."
+"heard": "Then"
 },
 "oliver|I like born too.": {
 "acc": 0.75,
@@ -403,10 +307,6 @@
 "acc": 0.75,
 "heard": "Who's could it be?"
 },
-"oliver|what's": {
-"acc": 0.0,
-"heard": "What?"
-},
 "oliver|wrist": {
 "acc": 0.0,
 "heard": "rest."
@@ -422,10 +322,6 @@
 "oliver|toy": {
 "acc": 0.0,
 "heard": "Tie"
-},
-"oliver|warm": {
-"acc": 0.0,
-"heard": "Wom"
 },
 "oliver|board": {
 "acc": 0.0,
@@ -451,10 +347,6 @@
 "acc": 0.83,
 "heard": "I go to school, bye bye."
 },
-"oliver|weekend": {
-"acc": 0.0,
-"heard": "canned"
-},
 "oliver|I like shower too.": {
 "acc": 0.75,
 "heard": "I like Shawa 2."
@@ -462,10 +354,6 @@
 "oliver|Here's": {
 "acc": 0.0,
 "heard": "He is."
-},
-"oliver|straight": {
-"acc": 0.0,
-"heard": "DRAIT"
 },
 "oliver|I like star too.": {
 "acc": 0.75,
@@ -487,29 +375,9 @@
 "acc": 0.75,
 "heard": "I like paint too."
 },
-"oliver|studied": {
-"acc": 0.0,
-"heard": "dot ed."
-},
-"oliver|neighbourhood": {
-"acc": 0.0,
-"heard": "Neighborhood."
-},
-"oliver|street": {
-"acc": 0.0,
-"heard": "DREET"
-},
 "oliver|I like park too.": {
 "acc": 0.75,
 "heard": "I like POC 2."
-},
-"oliver|Street": {
-"acc": 0.0,
-"heard": "DREET"
-},
-"oliver|morning": {
-"acc": 0.0,
-"heard": "Monic."
 },
 "oliver|bored": {
 "acc": 0.0,
@@ -517,7 +385,7 @@
 },
 "oliver|porcelain": {
 "acc": 0.0,
-"heard": "Posulin"
+"heard": "Posselin."
 },
 "oliver|I like porcelain too.": {
 "acc": 0.75,
@@ -555,10 +423,6 @@
 "acc": 0.75,
 "heard": "it might be Allisis."
 },
-"oliver|Bellville": {
-"acc": 0.0,
-"heard": "Belleville."
-},
 "oliver|can't": {
 "acc": 0.0,
 "heard": "Kant"
@@ -567,21 +431,9 @@
 "acc": 0.0,
 "heard": "Bye."
 },
-"oliver|van": {
-"acc": 0.0,
-"heard": "Fan"
-},
 "oliver|zoo": {
 "acc": 0.0,
 "heard": "See you"
-},
-"oliver|spoon": {
-"acc": 0.0,
-"heard": "Boon"
-},
-"oliver|knee": {
-"acc": 0.0,
-"heard": "nay"
 },
 "oliver|OK. Where is my scarf?": {
 "acc": 0.8,
@@ -635,10 +487,6 @@
 "acc": 0.0,
 "heard": "Dock."
 },
-"kai|ears": {
-"acc": 0.0,
-"heard": "[static]"
-},
 "kai|I like do kung fu too.": {
 "acc": 0.67,
 "heard": "I like Dukung Fu too."
@@ -646,10 +494,6 @@
 "kai|Fish can not fly.": {
 "acc": 0.5,
 "heard": "fish cannot fly."
-},
-"kai|can't": {
-"acc": 0.0,
-"heard": "Kant"
 },
 "kai|Are pandas in danger?": {
 "acc": 0.75,
@@ -759,10 +603,6 @@
 "acc": 0.75,
 "heard": "over 50 so far."
 },
-"kai|high": {
-"acc": 0.0,
-"heard": "Hi."
-},
 "kai|I like eye too.": {
 "acc": 0.75,
 "heard": "I like i2."
@@ -777,7 +617,7 @@
 },
 "kai|arm": {
 "acc": 0.0,
-"heard": "Om"
+"heard": "om"
 },
 "kai|I like flower too.": {
 "acc": 0.75,
@@ -835,10 +675,6 @@
 "acc": 0.0,
 "heard": "Bada."
 },
-"kai|hardship": {
-"acc": 0.0,
-"heard": "Hot Chip."
-},
 "kai|I like hardship too.": {
 "acc": 0.75,
 "heard": "I like hot ship too."
@@ -847,17 +683,13 @@
 "acc": 0.75,
 "heard": "I like determines too."
 },
-"kai|year": {
-"acc": 0.0,
-"heard": "Yeah."
-},
 "kai|horse": {
 "acc": 0.0,
 "heard": "Haas."
 },
 "kai|blackboard": {
 "acc": 0.0,
-"heard": "Black Pod."
+"heard": "Blackbaud."
 },
 "kai|What's more": {
 "acc": 0.5,
@@ -993,7 +825,7 @@
 },
 "mia|Lei": {
 "acc": 0.0,
-"heard": "Play."
+"heard": "Play"
 },
 "mia|favourite": {
 "acc": 0.0,
@@ -1029,19 +861,11 @@
 },
 "mia|cot": {
 "acc": 0.0,
-"heard": "caught."
-},
-"mia|Your turn!": {
-"acc": 0.5,
-"heard": "turn"
-},
-"mia|Me too!": {
-"acc": 0.5,
-"heard": "to"
+"heard": "caught"
 },
 "mia|fourteen": {
 "acc": 0.0,
-"heard": "14."
+"heard": "14"
 },
 "mia|Mum": {
 "acc": 0.0,
@@ -1050,38 +874,6 @@
 "mia|skating": {
 "acc": 0.0,
 "heard": "Gating"
-},
-"mia|skiing": {
-"acc": 0.0,
-"heard": "gieng"
-},
-"mia|school": {
-"acc": 0.0,
-"heard": "Google"
-},
-"mia|spring": {
-"acc": 0.0,
-"heard": "Bring"
-},
-"mia|stamp": {
-"acc": 0.0,
-"heard": "DAMP"
-},
-"mia|UK": {
-"acc": 0.0,
-"heard": "K"
-},
-"mia|stories": {
-"acc": 0.0,
-"heard": "Doris"
-},
-"mia|That's terrible.": {
-"acc": 0.5,
-"heard": "It's terrible."
-},
-"mia|straws": {
-"acc": 0.0,
-"heard": "Draws"
 },
 "mia|pen pal": {
 "acc": 0.0,
@@ -1095,61 +887,21 @@
 "acc": 0.75,
 "heard": "I'm from Hangeju, China."
 },
-"mia|start": {
-"acc": 0.0,
-"heard": "Dart"
-},
-"mia|because": {
-"acc": 0.0,
-"heard": "'Cause"
-},
-"mia|storm": {
-"acc": 0.0,
-"heard": "dorm"
-},
 "mia|mum": {
 "acc": 0.0,
 "heard": "mom"
-},
-"mia|apart": {
-"acc": 0.0,
-"heard": "Part"
-},
-"mia|stick to": {
-"acc": 0.5,
-"heard": "Deck 2"
-},
-"mia|suppose": {
-"acc": 0.0,
-"heard": "pose"
 },
 "mia|piece": {
 "acc": 0.0,
 "heard": "Peace."
 },
-"mia|sense": {
-"acc": 0.0,
-"heard": "percents."
-},
 "mia|cube": {
 "acc": 0.0,
 "heard": "Cubie."
 },
-"mia|look at": {
-"acc": 0.0,
-"heard": "GAT"
-},
-"mia|make progress": {
-"acc": 0.5,
-"heard": "Progress."
-},
 "max|I like schoolbag too.": {
 "acc": 0.75,
 "heard": "I like school bag too."
-},
-"max|cook": {
-"acc": 0.0,
-"heard": "cocky."
 },
 "max|than": {
 "acc": 0.0,
@@ -1187,10 +939,6 @@
 "acc": 0.83,
 "heard": "We have PD on Monday afternoon."
 },
-"max|Yang": {
-"acc": 0.0,
-"heard": "Young."
-},
 "max|colours": {
 "acc": 0.0,
 "heard": "colors."
@@ -1207,10 +955,6 @@
 "acc": 0.75,
 "heard": "I like a broad too."
 },
-"max|been": {
-"acc": 0.0,
-"heard": "Ben."
-},
 "max|Tea was discovered by accident.": {
 "acc": 0.8,
 "heard": "T was discovered by accident."
@@ -1225,7 +969,7 @@
 },
 "max|Shennong": {
 "acc": 0.0,
-"heard": "Shenang."
+"heard": "Shenong."
 },
 "max|Yu": {
 "acc": 0.0,
@@ -1259,41 +1003,9 @@
 "acc": 0.67,
 "heard": "That's all about you."
 },
-"max|change": {
-"acc": 0.0,
-"heard": "changer"
-},
-"max|school": {
-"acc": 0.0,
-"heard": "Go on."
-},
-"max|still": {
-"acc": 0.0,
-"heard": "Dyln"
-},
 "max|I like IT too.": {
 "acc": 0.5,
 "heard": "I like IT2."
-},
-"max|picnic": {
-"acc": 0.0,
-"heard": "Picknacker."
-},
-"max|Willie": {
-"acc": 0.0,
-"heard": "Willy"
-},
-"max|meet": {
-"acc": 0.0,
-"heard": "Meat."
-},
-"max|bulb": {
-"acc": 0.0,
-"heard": "\"BALBI"
-},
-"max|scoop": {
-"acc": 0.0,
-"heard": "Goop-a"
 },
 "max|Who was it invented by?": {
 "acc": 0.8,
@@ -1327,10 +1039,6 @@
 "acc": 0.0,
 "heard": "Bye."
 },
-"lily|Ha ha!": {
-"acc": 0.0,
-"heard": "for four"
-},
 "lily|I like surprised too.": {
 "acc": 0.75,
 "heard": "I like surprise too."
@@ -1346,10 +1054,6 @@
 "lily|I'd like some chips.": {
 "acc": 0.75,
 "heard": "I like some chips."
-},
-"lily|be": {
-"acc": 0.0,
-"heard": "B"
 },
 "lily|They're on the table.": {
 "acc": 0.75,
@@ -1413,7 +1117,7 @@
 },
 "lily|an": {
 "acc": 0.0,
-"heard": "n."
+"heard": "[BU"
 },
 "lily|I like sweep the floor too.": {
 "acc": 0.83,
@@ -1431,17 +1135,9 @@
 "acc": 0.0,
 "heard": "Hi."
 },
-"lily|ago": {
-"acc": 0.0,
-"heard": "A go."
-},
 "lily|bought": {
 "acc": 0.0,
 "heard": "Bot"
-},
-"lily|lend": {
-"acc": 0.0,
-"heard": "Land"
 },
 "brown|Qomolangma, the highest mountain in the world, is on the border between China and Nepal. It is very dangerous to climb because of the freezing weather, strong winds and thin air. In 1953, Tenzing Norgay and Edmund Hillary became the first people to reach the top. In 1975, Junko Tabei from Japan became the first woman to do so. Why do people keep trying to climb it? One reason is that people want to challenge themselves in the face of difficulties. The spirit of these climbers shows us that we should never give up trying to achieve our dreams.": {
 "acc": 0.83,
@@ -1483,10 +1179,6 @@
 "acc": 0.67,
 "heard": "6 kids set"
 },
-"brown|cot": {
-"acc": 0.0,
-"heard": "Caught"
-},
 "brown|Mum got a red hat.": {
 "acc": 0.8,
 "heard": "Mom got a red hat."
@@ -1511,10 +1203,6 @@
 "acc": 0.75,
 "heard": "Read by the C."
 },
-"brown|high": {
-"acc": 0.0,
-"heard": "Hi."
-},
 "brown|soil": {
 "acc": 0.0,
 "heard": "style."
@@ -1537,19 +1225,11 @@
 },
 "brown|knot": {
 "acc": 0.0,
-"heard": "not"
+"heard": "not."
 },
 "brown|are": {
 "acc": 0.0,
 "heard": "R."
-},
-"brown|bee": {
-"acc": 0.0,
-"heard": "B."
-},
-"brown|an": {
-"acc": 0.0,
-"heard": "[static"
 },
 "brown|you're": {
 "acc": 0.0,
